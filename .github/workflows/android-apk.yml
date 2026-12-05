@@ -8,6 +8,9 @@ on:
       - "ClipperViewModel.kt"
       - "StudioModels.kt"
       - "AiEngineService.kt"
+      - "VideoProcessingEngine.kt"
+      - "CaptionPreviewOverlay.kt"
+      - "VelocityAssistantPanel.kt"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
@@ -61,6 +64,9 @@ jobs:
           install -D -m 0644 "$GITHUB_WORKSPACE/ClipperViewModel.kt" "$APP_SRC/ui/clipper/ClipperViewModel.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/StudioModels.kt" "$APP_SRC/data/model/StudioModels.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/AiEngineService.kt" "$APP_SRC/data/remote/AiEngineService.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/VideoProcessingEngine.kt" "$APP_SRC/data/media/VideoProcessingEngine.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/CaptionPreviewOverlay.kt" "$APP_SRC/ui/components/CaptionPreviewOverlay.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/VelocityAssistantPanel.kt" "$APP_SRC/ui/components/VelocityAssistantPanel.kt"
           echo "Applied the reviewed Kotlin source updates to the Android project."
 
       - name: Install updated Firebase configuration
@@ -95,84 +101,22 @@ jobs:
           cat > "$PROJECT_DIR/app/src/main/java/com/example/data/remote/AppCheckConfig.kt" <<'EOF'
           package com.example.data.remote
 
-          import android.content.ClipData
-          import android.content.ClipboardManager
           import android.content.Context
           import android.content.Intent
-          import android.os.Handler
-          import android.os.Looper
-          import android.widget.Toast
-          import android.app.AlertDialog
           import android.util.Log
-          import com.example.BuildConfig
           import com.google.firebase.FirebaseApp
           import com.google.firebase.appcheck.FirebaseAppCheck
-          import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
           import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
-          import java.util.UUID
 
           private const val TAG = "AppCheckInit"
-          private const val DEBUG_STORE_PREFIX = "com.google.firebase.appcheck.debug.store."
-          private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_SECRET"
 
           fun configureAppCheck(context: Context, intent: Intent?) {
               try {
-                  if (FirebaseApp.getApps(context).isEmpty()) {
-                      FirebaseApp.initializeApp(context)
-                  }
-                  val firebaseApp = FirebaseApp.getInstance()
-                  val appCheck = FirebaseAppCheck.getInstance(firebaseApp)
-
-                  if (BuildConfig.DEBUG) {
-                      // Keep one stable debug token on this installation. No dialogs,
-                      // clipboard prompts, or interruptions are shown to the user.
-                      val prefs = context.getSharedPreferences(
-                          DEBUG_STORE_PREFIX + firebaseApp.persistenceKey,
-                          Context.MODE_PRIVATE
-                      )
-                      var debugToken = prefs.getString(DEBUG_SECRET_KEY, null)
-                      if (debugToken.isNullOrBlank()) {
-                          debugToken = UUID.randomUUID().toString()
-                          val saved = prefs.edit().putString(DEBUG_SECRET_KEY, debugToken).commit()
-                          if (!saved) {
-                              throw IllegalStateException("Could not save Firebase App Check debug token.")
-                          }
-                      }
-
-                      appCheck.installAppCheckProviderFactory(
-                          DebugAppCheckProviderFactory.getInstance()
-                      )
-                      Log.i(TAG, "Firebase Debug App Check provider installed.")
-
-                      // Show a one-time setup prompt until the user confirms registration.
-                      // Video generation itself remains free of popups.
-                      if (!prefs.getBoolean("DEBUG_TOKEN_REGISTERED", false)) {
-                          Handler(Looper.getMainLooper()).post {
-                              AlertDialog.Builder(context)
-                                  .setTitle("One-time Firebase setup")
-                                  .setMessage(
-                                      "Copy this Firebase App Check debug token, then add it in " +
-                                      "Firebase Console > App Check > this Android app > Manage debug tokens.\n\n" +
-                                      debugToken
-                                  )
-                                  .setPositiveButton("Copy token") { _, _ ->
-                                      val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                      clipboard.setPrimaryClip(ClipData.newPlainText("Firebase App Check debug token", debugToken))
-                                      Toast.makeText(context, "Token copied. Paste it into Firebase Console.", Toast.LENGTH_LONG).show()
-                                  }
-                                  .setNeutralButton("I've registered it") { _, _ ->
-                                      prefs.edit().putBoolean("DEBUG_TOKEN_REGISTERED", true).apply()
-                                  }
-                                  .setNegativeButton("Later", null)
-                                  .show()
-                          }
-                      }
-                  } else {
-                      appCheck.installAppCheckProviderFactory(
-                          PlayIntegrityAppCheckProviderFactory.getInstance()
-                      )
-                      Log.i(TAG, "Play Integrity App Check provider installed.")
-                  }
+                  if (FirebaseApp.getApps(context).isEmpty()) FirebaseApp.initializeApp(context)
+                  FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
+                      PlayIntegrityAppCheckProviderFactory.getInstance()
+                  )
+                  Log.i(TAG, "Play Integrity App Check provider installed without debug-token prompts.")
               } catch (e: Exception) {
                   Log.e(TAG, "Failed to initialize Firebase App Check", e)
               }
@@ -181,30 +125,15 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import os
-
-          root = Path(os.environ["PROJECT_DIR"])
-          gradle = root / "app/build.gradle.kts"
+          gradle = Path(os.environ["PROJECT_DIR"]) / "app/build.gradle.kts"
           text = gradle.read_text()
-          # Use an explicit Maven coordinate so Kotlin's generated version-catalog
-          # accessor cannot be missing or misnamed.
-          if 'implementation("com.google.firebase:firebase-appcheck-playintegrity")' not in text:
-              text = text.replace(
-                  "dependencies {",
-                  'dependencies {\n    implementation("com.google.firebase:firebase-appcheck-playintegrity")',
-                  1,
-              )
-          if "implementation(libs.firebase.appcheck.debug)" not in text:
-              text = text.replace(
-                  "dependencies {",
-                  "dependencies {\n    implementation(libs.firebase.appcheck.debug)",
-                  1,
-              )
-          if 'implementation("com.google.firebase:firebase-appcheck-playintegrity")' not in text:
-              raise SystemExit("Play Integrity dependency insertion failed")
-          if "implementation(libs.firebase.appcheck.debug)" not in text:
-              raise SystemExit("Debug App Check dependency insertion failed")
+          dep = 'implementation("com.google.firebase:firebase-appcheck-playintegrity")'
+          if dep not in text:
+              text = text.replace("dependencies {", "dependencies {\n    " + dep, 1)
           gradle.write_text(text)
-          print("Configured Debug provider for debug APKs and Play Integrity for release builds.")
+          if dep not in text:
+              raise SystemExit("Play Integrity dependency insertion failed")
+          print("Configured automatic Play Integrity App Check.")
           PY
       - name: Restore persistent debug signing key
         uses: actions/cache@v4
