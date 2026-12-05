@@ -156,12 +156,15 @@ jobs:
           catalog = next(root.rglob("libs.versions.toml"))
           text = catalog.read_text()
           if "firebase-appcheck-playintegrity" not in text:
-              text = re.sub(
-                  r'^(firebase-appcheck-recaptcha\\s*=.*)$',
-                  r'\\1\\nfirebase-appcheck-playintegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }',
-                  text,
-                  flags=re.M,
-              )
+              marker = 'firebase-appcheck-recaptcha ='
+              lines = text.splitlines()
+              for i, line in enumerate(lines):
+                  if line.strip().startswith(marker):
+                      lines.insert(i + 1, 'firebase-appcheck-playintegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }')
+                      break
+              else:
+                  raise SystemExit("Could not find Firebase App Check alias location in version catalog")
+              text = "\\n".join(lines) + "\\n"
           catalog.write_text(text)
 
           gradle = root / "app/build.gradle.kts"
