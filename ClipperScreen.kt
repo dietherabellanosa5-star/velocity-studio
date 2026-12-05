@@ -116,16 +116,23 @@ fun ClipperScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var exportNeedsSource by remember { mutableStateOf(false) }
 
     val videoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
         if (uri != null) {
             if (isGuest) {
+                exportNeedsSource = false
                 onRequireSignIn(context.getString(R.string.guest_gate_message))
+            } else if (exportNeedsSource) {
+                exportNeedsSource = false
+                viewModel.attachVideoAndExport(context, uri)
             } else {
                 viewModel.importLocalVideo(context, uri)
             }
+        } else {
+            exportNeedsSource = false
         }
     }
 
@@ -813,7 +820,15 @@ fun ClipperScreen(
                                         if (isGuest) {
                                             onRequireSignIn(context.getString(R.string.guest_gate_message))
                                         } else {
-                                            viewModel.exportClipMp4(context)
+                                            val localPath = state.activeClip?.localVideoPath
+                                            if (localPath.isNullOrBlank() || !File(localPath).exists()) {
+                                                exportNeedsSource = true
+                                                videoPicker.launch(
+                                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)
+                                                )
+                                            } else {
+                                                viewModel.exportClipMp4(context)
+                                            }
                                         }
                                     },
                                     enabled = !state.isExporting && !state.isProcessing,
