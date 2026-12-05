@@ -143,38 +143,28 @@ jobs:
           import os
 
           root = Path(os.environ["PROJECT_DIR"])
-          catalog = next(root.rglob("libs.versions.toml"))
-          text = catalog.read_text()
-          if "firebase-appcheck-playintegrity" not in text:
-              marker = 'firebase-appcheck-recaptcha ='
-              lines = text.splitlines()
-              for i, line in enumerate(lines):
-                  if line.strip().startswith(marker):
-                      lines.insert(i + 1, 'firebase-appcheck-playintegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }')
-                      break
-              else:
-                  raise SystemExit("Could not find Firebase App Check alias location in version catalog")
-              text = "\n".join(lines) + "\n"
-          catalog.write_text(text)
-
           gradle = root / "app/build.gradle.kts"
-          text = gradle.read_text().replace(
-              "implementation(libs.firebase.appcheck.recaptcha)",
-              "implementation(libs.firebase.appcheck.playintegrity)",
-          )
+          text = gradle.read_text()
+          # Use an explicit Maven coordinate so Kotlin's generated version-catalog
+          # accessor cannot be missing or misnamed.
+          if 'implementation("com.google.firebase:firebase-appcheck-playintegrity")' not in text:
+              text = text.replace(
+                  "dependencies {",
+                  'dependencies {\n    implementation("com.google.firebase:firebase-appcheck-playintegrity")',
+                  1,
+              )
           if "implementation(libs.firebase.appcheck.debug)" not in text:
               text = text.replace(
                   "dependencies {",
                   "dependencies {\n    implementation(libs.firebase.appcheck.debug)",
                   1,
               )
-          if "implementation(libs.firebase.appcheck.playintegrity)" not in text:
+          if 'implementation("com.google.firebase:firebase-appcheck-playintegrity")' not in text:
               raise SystemExit("Play Integrity dependency insertion failed")
           if "implementation(libs.firebase.appcheck.debug)" not in text:
               raise SystemExit("Debug App Check dependency insertion failed")
           gradle.write_text(text)
           print("Configured Debug provider for debug APKs and Play Integrity for release builds.")
-          PY
       - name: Restore persistent debug signing key
         uses: actions/cache@v4
         with:
