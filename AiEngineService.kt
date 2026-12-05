@@ -487,9 +487,11 @@ class AiEngineService(
             Required Scene Count: $sceneCount scenes
 
             Write an engaging, high-retention script split into $sceneCount scenes.
+            Keep a clear visual identity across the entire video: recurring characters must retain the same appearance, clothing, age range, and defining features; locations and color palette should remain coherent unless the story changes them.
+            Make each scene visually distinct while preserving continuity. Use one clear focal subject, purposeful camera framing, readable foreground/background separation, and specific environmental details.
             For each scene provide:
-            - narration: punchy spoken sentence(s) timed cleanly for voiceover
-            - visualPrompt: vivid visual composition description tailored to "${visualStyle.title}" (do NOT include text overlays)
+            - narration: original, punchy spoken sentence(s) timed cleanly for voiceover
+            - visualPrompt: a detailed image-generation prompt tailored to "${visualStyle.title}" and its art direction; repeat key character appearance details when characters recur; describe camera angle, lighting, setting, action, and mood; do NOT include text, subtitles, logos, or watermarks
             - durationSec: integer seconds per scene summing near $targetDurationSec
         """.trimIndent()
 
