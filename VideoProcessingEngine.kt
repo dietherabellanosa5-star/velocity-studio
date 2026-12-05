@@ -256,7 +256,10 @@ class VideoProcessingEngine(
             val captionStyle = CaptionStyle.fromRaw(project.captionStyle)
             val persona = VoicePersona.fromRaw(project.voicePersona)
 
-            val sceneCount = project.scenes.size.coerceAtLeast(1)
+            if (project.scenes.isEmpty()) {
+                throw IllegalStateException("This project has no scenes to render. Generate the storyboard again.")
+            }
+            val sceneCount = project.scenes.size
             val sceneBitmaps = mutableListOf<Bitmap?>()
             val sceneWavFiles = mutableListOf<File?>()
             val sceneDurationsMs = mutableListOf<Long>()
@@ -274,15 +277,23 @@ class VideoProcessingEngine(
                 val imgRes = imageService.downloadSceneImage(context, scene.imageUrl, idx)
                 val bmp = imgRes.getOrNull()?.let { file ->
                     decodeScaledBitmap(file, width, height)
-                }
+                } ?: throw IllegalStateException(
+                    "Scene ${idx + 1} artwork could not be loaded. Please retry generation before rendering."
+                )
                 sceneBitmaps.add(bmp)
 
                 val wavFile = File(workDir, "voice_$idx.wav")
                 val ttsRes = ttsEngine.synthesizeToWavFile(scene.narration, persona, wavFile)
-                val validWav = ttsRes.getOrNull()
+                val validWav = ttsRes.getOrElse {
+                    throw IllegalStateException("Voiceover for scene ${idx + 1} failed: ${it.localizedMessage ?: "Text-to-speech unavailable"}")
+                }
+                if (validWav.length() <= 44L) {
+                    throw IllegalStateException("Voiceover for scene ${idx + 1} is empty. Check that a speech engine is installed and its English voice is downloaded.")
+                }
                 sceneWavFiles.add(validWav)
 
-                val wavDurMs = if (validWav != null) readWavDurationMs(validWav) else 0L
+                val wavDurMs = readWavDurationMs(validWav).takeIf { it > 0L }
+                    ?: throw IllegalStateException("Voiceover for scene ${idx + 1} has an invalid audio file.")
                 val targetMs = maxOf(wavDurMs + 450L, scene.durationSec * 1000L, 3000L)
                 sceneDurationsMs.add(targetMs)
             }
@@ -297,11 +308,8 @@ class VideoProcessingEngine(
             project.scenes.forEachIndexed { idx, scene ->
                 val durMs = sceneDurationsMs[idx]
                 val wav = sceneWavFiles[idx]
-                val pcmBytes = if (wav != null) {
-                    readWavPcmResampled(wav, targetSampleRate, durMs)
-                } else {
-                    ByteArray(((targetSampleRate * durMs) / 1000L).toInt() * 2)
-                }
+                val pcmBytes = wav?.let { readWavPcmResampled(it, targetSampleRate, durMs) }
+                    ?: throw IllegalStateException("Voiceover audio is missing for scene ${idx + 1}.")
                 mergedPcmStream.write(pcmBytes)
 
                 val tokens = scene.narration.split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -342,7 +350,10 @@ class VideoProcessingEngine(
                 onProgress(0.45f + renderFraction * 0.55f, "Encoding MP4 frames (${(renderFraction * 100).toInt()}%)...")
             }
 
-            sceneBitmaps.forEach { it?.recycle() }
+            if (!outMp4.exists() || outMp4.length() < 16_384L) {
+                throw IllegalStateException("The rendered MP4 is incomplete. Please try rendering again.")
+            }
+            sceneBitmaps.forEach { it.recycle() }
             workDir.deleteRecursively()
             onProgress(1f, "Render complete")
             Result.success(outMp4)
@@ -853,8 +864,14 @@ class VideoProcessingEngine(
                         if (isSpoken) Color.parseColor("#FACC15") else Color.WHITE
                     CaptionStyle.FROSTED_GLASS ->
                         if (isSpoken) Color.parseColor("#7DD3FC") else Color.parseColor("#E2E8F0")
-                    CaptionStyle.KARAOKE_BOUNCE ->
+                    CaptionStyle.KARAOKE_BOUNCE, CaptionStyle.NEON_OUTLINE ->
                         if (isSpoken) Color.parseColor("#38BDF8") else Color.parseColor("#CBD5E1")
+                    CaptionStyle.MINIMAL_CLEAN ->
+                        if (isSpoken) Color.WHITE else Color.parseColor("#E2E8F0")
+                    CaptionStyle.CREATOR_POP ->
+                        if (isSpoken) Color.parseColor("#FF9B71") else Color.WHITE
+                    CaptionStyle.COMIC_IMPACT ->
+                        if (isSpoken) Color.parseColor("#FACC15") else Color.WHITE
                 }
 
                 if (style == CaptionStyle.KARAOKE_BOUNCE && isSpoken) {
