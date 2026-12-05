@@ -55,7 +55,7 @@ jobs:
           keytool -genkeypair -v \
             -keystore "$PROJECT_DIR/debug.keystore" \
             -storepass android \
-            -alias upload \
+            -alias androiddebugkey \
             -keypass android \
             -dname "CN=Android Debug,O=Local Build,C=US" \
             -keyalg RSA -keysize 2048 -validity 10000
