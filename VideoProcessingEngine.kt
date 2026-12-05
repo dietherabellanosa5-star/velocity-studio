@@ -260,7 +260,7 @@ class VideoProcessingEngine(
                 throw IllegalStateException("This project has no scenes to render. Generate the storyboard again.")
             }
             val sceneCount = project.scenes.size
-            val sceneBitmaps = mutableListOf<Bitmap?>()
+            val sceneBitmaps = mutableListOf<Bitmap>()
             val sceneWavFiles = mutableListOf<File?>()
             val sceneDurationsMs = mutableListOf<Long>()
 
