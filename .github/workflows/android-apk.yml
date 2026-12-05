@@ -79,14 +79,8 @@ jobs:
 
       - name: Configure Firebase App Check for Play Integrity
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import os
-          import re
-
-          root = Path(os.environ["PROJECT_DIR"])
-          source = root / "app/src/main/java/com/example/data/remote/AppCheckConfig.kt"
-          source.write_text("""package com.example.data.remote
+          cat > "$PROJECT_DIR/app/src/main/java/com/example/data/remote/AppCheckConfig.kt" <<'EOF'
+          package com.example.data.remote
 
           import android.content.Context
           import android.content.Intent
@@ -110,69 +104,33 @@ jobs:
                   Log.e(TAG, "Failed to initialize Firebase App Check", e)
               }
           }
-          """, encoding="utf-8")
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import re
 
+          root = Path(os.environ["PROJECT_DIR"])
           catalog = next(root.rglob("libs.versions.toml"))
-          catalog_text = catalog.read_text()
-          if "firebase-appcheck-playintegrity" not in catalog_text:
-              catalog_text = re.sub(
-                  r'^(firebase-appcheck-recaptcha\s*=.*)        uses: actions/cache@v4
-        with:
-          path: .github-cache/velocity-debug.keystore
-          key: velocity-studio-debug-keystore-v1
-
-      - name: Create or reuse debug signing key
-        run: |
-          mkdir -p .github-cache
-          if [ ! -f .github-cache/velocity-debug.keystore ]; then
-            echo "No cached signing key found; creating the persistent debug key."
-            keytool -genkeypair -v \
-              -keystore .github-cache/velocity-debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -dname "CN=Velocity Studio Debug,O=Local Build,C=US" \
-              -keyalg RSA -keysize 2048 -validity 10000
-          else
-            echo "Reusing the cached debug signing key."
-          fi
-          cp .github-cache/velocity-debug.keystore "$PROJECT_DIR/debug.keystore"
-          echo "Signing certificate fingerprints:"
-          keytool -list -v \
-            -keystore .github-cache/velocity-debug.keystore \
-            -storepass android \
-            -alias androiddebugkey | grep -E "SHA1:|SHA256:"
-
-      - name: Build debug APK
-        working-directory: ${{ env.PROJECT_DIR }}
-        env:
-          KEYSTORE_PATH: ${{ env.PROJECT_DIR }}/debug.keystore
-          STORE_PASSWORD: android
-          KEY_PASSWORD: android
-        run: gradle :app:assembleDebug --stacktrace
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: velocity-studio-debug-apk
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
-,
+          text = catalog.read_text()
+          if "firebase-appcheck-playintegrity" not in text:
+              text = re.sub(
+                  r'^(firebase-appcheck-recaptcha\s*=.*)$',
                   r'\1\nfirebase-appcheck-playintegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }',
-                  catalog_text, flags=re.M
+                  text,
+                  flags=re.M,
               )
-          catalog.write_text(catalog_text)
+          catalog.write_text(text)
 
           gradle = root / "app/build.gradle.kts"
-          gradle_text = gradle.read_text().replace(
+          text = gradle.read_text().replace(
               "implementation(libs.firebase.appcheck.recaptcha)",
-              "implementation(libs.firebase.appcheck.playintegrity)"
+              "implementation(libs.firebase.appcheck.playintegrity)",
           )
-          if "implementation(libs.firebase.appcheck.playintegrity)" not in gradle_text:
+          if "implementation(libs.firebase.appcheck.playintegrity)" not in text:
               raise SystemExit("Play Integrity dependency insertion failed")
-          gradle.write_text(gradle_text)
-          print("Configured Play Integrity provider and dependency.")
+          gradle.write_text(text)
+          print("Configured Play Integrity App Check.")
           PY
 
       - name: Restore persistent debug signing key
