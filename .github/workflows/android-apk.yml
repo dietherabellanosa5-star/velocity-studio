@@ -59,6 +59,19 @@ jobs:
           cp google-services.json "$PROJECT_DIR/app/google-services.json"
           echo "Installed the updated Firebase configuration into the Android app."
 
+      - name: Inspect Firebase App Check integration
+        run: |
+          echo "--- Android app source files ---"
+          find "$PROJECT_DIR/app/src" -type f 2>/dev/null | sort | head -100 || true
+          echo "--- Firebase/App Check references ---"
+          grep -RInE 'AppCheck|FirebaseAI|firebase-appcheck|firebase-ai|Integrity' \\
+            "$PROJECT_DIR/app/src" "$PROJECT_DIR/app/build.gradle" "$PROJECT_DIR/app/build.gradle.kts" \\
+            "$PROJECT_DIR/build.gradle" "$PROJECT_DIR/build.gradle.kts" 2>/dev/null | head -160 || true
+          echo "--- App module Gradle dependencies ---"
+          for f in "$PROJECT_DIR/app/build.gradle" "$PROJECT_DIR/app/build.gradle.kts"; do
+            if [ -f "$f" ]; then sed -n '1,240p' "$f"; fi
+          done
+
       - name: Restore persistent debug signing key
         uses: actions/cache@v4
         with:
