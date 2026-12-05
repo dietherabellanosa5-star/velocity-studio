@@ -359,6 +359,66 @@ class ClipperViewModel(
         }
     }
 
+    /**
+     * Attaches a local source to the already-selected clip without rerunning AI analysis.
+     * Existing trim points, title, caption style, caption words, and caption edits are preserved.
+     */
+    fun attachVideoAndExport(context: Context, uri: Uri) {
+        val selectedClip = _uiState.value.activeClip ?: return
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isProcessing = true,
+                    pipelineStepLabel = "Attaching source video...",
+                    errorMessage = null,
+                    statusMessage = null
+                )
+            }
+            try {
+                val meta = linkExtractor.importLocalVideo(context, uri).getOrThrow()
+                val localPath = meta.localVideoPath
+                    ?: throw IllegalStateException("Local video path missing.")
+                val duration = meta.durationMs.coerceAtLeast(1000L)
+                val safeStart = selectedClip.startMs.coerceIn(0L, (duration - 1000L).coerceAtLeast(0L))
+                val safeEnd = selectedClip.endMs.coerceIn(safeStart + 1000L, duration.coerceAtLeast(safeStart + 1000L))
+                val attachedClip = selectedClip.copy(
+                    sourcePlatform = meta.platform.name,
+                    sourceUrl = meta.url,
+                    thumbnailUrl = meta.thumbnailUrl,
+                    localVideoPath = localPath,
+                    exportedVideoPath = null,
+                    startMs = safeStart,
+                    endMs = safeEnd
+                )
+
+                _uiState.update {
+                    it.copy(
+                        isProcessing = false,
+                        pipelineStepLabel = "",
+                        metadata = meta,
+                        activeClip = attachedClip,
+                        playbackPositionMs = safeStart,
+                        seekTriggerMs = safeStart,
+                        exportedFilePath = null,
+                        statusMessage = "Source video attached. Exporting your selected clip..."
+                    )
+                }
+                exportClipMp4(context)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Attaching source for clip export failed", e)
+                _uiState.update {
+                    it.copy(
+                        isProcessing = false,
+                        pipelineStepLabel = "",
+                        errorMessage = e.localizedMessage ?: "Could not attach the selected video."
+                    )
+                }
+            }
+        }
+    }
+
     fun exportClipMp4(context: Context) {
         val clip = _uiState.value.activeClip ?: return
         val localSource = clip.localVideoPath
