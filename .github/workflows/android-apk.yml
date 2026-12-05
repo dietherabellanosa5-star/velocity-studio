@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p extracted
           unzip -q velocity-studio.zip -d extracted
-          PROJECT_DIR="$(find "$GITHUB_WORKSPACE/extracted" -name settings.gradle.kts -printf '%h\\n' -quit)"
+          PROJECT_DIR="$(find "$GITHUB_WORKSPACE/extracted" -name settings.gradle.kts -printf '%h\n' -quit)"
           if [ -z "$PROJECT_DIR" ]; then
             echo "Could not find settings.gradle.kts inside velocity-studio.zip"
             find extracted -maxdepth 4 -type f | head -100
