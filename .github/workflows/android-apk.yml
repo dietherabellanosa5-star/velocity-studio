@@ -86,14 +86,16 @@ jobs:
           import android.content.ClipboardManager
           import android.content.Context
           import android.content.Intent
-          import android.util.Log
+          import android.app.Activity
           import android.app.AlertDialog
           import android.widget.Toast
+          import android.util.Log
           import com.example.BuildConfig
           import com.google.firebase.FirebaseApp
           import com.google.firebase.appcheck.FirebaseAppCheck
           import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
           import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
+          import java.util.UUID
 
           private const val TAG = "AppCheckInit"
           private const val DEBUG_STORE_PREFIX = "com.google.firebase.appcheck.debug.store."
@@ -104,38 +106,48 @@ jobs:
                   if (FirebaseApp.getApps(context).isEmpty()) {
                       FirebaseApp.initializeApp(context)
                   }
-                  val appCheck = FirebaseAppCheck.getInstance()
+                  val firebaseApp = FirebaseApp.getInstance()
+                  val appCheck = FirebaseAppCheck.getInstance(firebaseApp)
+
                   if (BuildConfig.DEBUG) {
-                      appCheck.installAppCheckProviderFactory(DebugAppCheckProviderFactory.getInstance())
-                      Log.i(TAG, "Debug App Check provider installed.")
-                      appCheck.getAppCheckToken(false)
-                          .addOnSuccessListener {
-                              val persistenceKey = FirebaseApp.getInstance().persistenceKey
-                              val prefs = context.getSharedPreferences(
-                                  "$DEBUG_STORE_PREFIX$persistenceKey",
-                                  Context.MODE_PRIVATE
-                              )
-                              val debugToken = prefs.getString(DEBUG_SECRET_KEY, null)
-                              if (!debugToken.isNullOrBlank()) {
-                                  (context as? android.app.Activity)?.runOnUiThread {
-                                      AlertDialog.Builder(context)
-                                          .setTitle("Register Firebase debug token")
-                                          .setMessage("Copy this token, then add it in Firebase Console > App Check > your Android app > Manage debug tokens.\n\n$debugToken")
-                                          .setPositiveButton("Copy token") { _, _ ->
-                                              val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                              clipboard.setPrimaryClip(ClipData.newPlainText("Firebase App Check debug token", debugToken))
-                                              Toast.makeText(context, "Debug token copied", Toast.LENGTH_LONG).show()
-                                          }
-                                          .setNegativeButton("Close", null)
-                                          .show()
+                      // Create and persist the debug secret BEFORE installing the provider.
+                      // This avoids depending on asynchronous token generation to reveal it.
+                      val prefs = context.getSharedPreferences(
+                          DEBUG_STORE_PREFIX + firebaseApp.persistenceKey,
+                          Context.MODE_PRIVATE
+                      )
+                      var debugToken = prefs.getString(DEBUG_SECRET_KEY, null)
+                      if (debugToken.isNullOrBlank()) {
+                          debugToken = UUID.randomUUID().toString()
+                          val saved = prefs.edit().putString(DEBUG_SECRET_KEY, debugToken).commit()
+                          if (!saved) {
+                              throw IllegalStateException("Could not save Firebase App Check debug token.")
+                          }
+                      }
+
+                      appCheck.installAppCheckProviderFactory(
+                          DebugAppCheckProviderFactory.getInstance()
+                      )
+                      Log.i(TAG, "Firebase Debug App Check provider installed.")
+
+                      val tokenToShow = debugToken
+                      val activity = context as? Activity
+                      if (activity != null && !activity.isFinishing && !activity.isDestroyed) {
+                          activity.runOnUiThread {
+                              AlertDialog.Builder(activity)
+                                  .setTitle("Register Firebase debug token")
+                                  .setMessage("Copy this token, then add it in Firebase Console > App Check > your Android app > Manage debug tokens.\n\n$tokenToShow")
+                                  .setPositiveButton("Copy token") { _, _ ->
+                                      val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                      clipboard.setPrimaryClip(ClipData.newPlainText("Firebase App Check debug token", tokenToShow))
+                                      Toast.makeText(activity, "Debug token copied", Toast.LENGTH_LONG).show()
                                   }
-                              } else {
-                                  Log.e(TAG, "Debug token was not found in App Check preferences.")
-                              }
+                                  .setNegativeButton("Close", null)
+                                  .show()
                           }
-                          .addOnFailureListener { e ->
-                              Log.e(TAG, "Could not obtain initial debug App Check token", e)
-                          }
+                      } else {
+                          Log.e(TAG, "Cannot display debug token: startup context is not an Activity.")
+                      }
                   } else {
                       appCheck.installAppCheckProviderFactory(
                           PlayIntegrityAppCheckProviderFactory.getInstance()
@@ -150,7 +162,6 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import os
-          import re
 
           root = Path(os.environ["PROJECT_DIR"])
           catalog = next(root.rglob("libs.versions.toml"))
@@ -173,7 +184,6 @@ jobs:
               "implementation(libs.firebase.appcheck.playintegrity)",
           )
           if "implementation(libs.firebase.appcheck.debug)" not in text:
-              text += "\n"
               text = text.replace(
                   "dependencies {",
                   "dependencies {\n    implementation(libs.firebase.appcheck.debug)",
