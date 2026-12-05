@@ -50,6 +50,15 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Install updated Firebase configuration
+        run: |
+          if [ ! -f google-services.json ]; then
+            echo "google-services.json was not found in the repository root."
+            exit 1
+          fi
+          cp google-services.json "$PROJECT_DIR/app/google-services.json"
+          echo "Installed the updated Firebase configuration into the Android app."
+
       - name: Restore persistent debug signing key
         uses: actions/cache@v4
         with:
