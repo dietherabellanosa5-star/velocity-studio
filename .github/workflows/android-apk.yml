@@ -164,7 +164,7 @@ jobs:
                       break
               else:
                   raise SystemExit("Could not find Firebase App Check alias location in version catalog")
-              text = "\\n".join(lines) + "\\n"
+              text = "\n".join(lines) + "\n"
           catalog.write_text(text)
 
           gradle = root / "app/build.gradle.kts"
@@ -173,10 +173,10 @@ jobs:
               "implementation(libs.firebase.appcheck.playintegrity)",
           )
           if "implementation(libs.firebase.appcheck.debug)" not in text:
-              text += "\\n"
+              text += "\n"
               text = text.replace(
                   "dependencies {",
-                  "dependencies {\\n    implementation(libs.firebase.appcheck.debug)",
+                  "dependencies {\n    implementation(libs.firebase.appcheck.debug)",
                   1,
               )
           if "implementation(libs.firebase.appcheck.playintegrity)" not in text:
