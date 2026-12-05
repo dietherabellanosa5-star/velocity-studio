@@ -61,21 +61,21 @@ jobs:
           mkdir -p .github-cache
           if [ ! -f .github-cache/velocity-debug.keystore ]; then
             echo "No cached signing key found; creating the persistent debug key."
-            keytool -genkeypair -v \\
-              -keystore .github-cache/velocity-debug.keystore \\
-              -storepass android \\
-              -alias androiddebugkey \\
-              -keypass android \\
-              -dname "CN=Velocity Studio Debug,O=Local Build,C=US" \\
+            keytool -genkeypair -v \
+              -keystore .github-cache/velocity-debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -dname "CN=Velocity Studio Debug,O=Local Build,C=US" \
               -keyalg RSA -keysize 2048 -validity 10000
           else
             echo "Reusing the cached debug signing key."
           fi
           cp .github-cache/velocity-debug.keystore "$PROJECT_DIR/debug.keystore"
           echo "Signing certificate fingerprints:"
-          keytool -list -v \\
-            -keystore .github-cache/velocity-debug.keystore \\
-            -storepass android \\
+          keytool -list -v \
+            -keystore .github-cache/velocity-debug.keystore \
+            -storepass android \
             -alias androiddebugkey | grep -E "SHA1:|SHA256:"
 
       - name: Build debug APK
