@@ -195,6 +195,9 @@ class ClipperViewModel(
 
                 _uiState.update { it.copy(pipelineStepLabel = "Detecting top viral moments & scoring hooks...") }
                 val candidates = aiEngine.detectViralMoments(meta, _uiState.value.clipPreference).getOrThrow()
+                if (candidates.isEmpty()) {
+                    throw IllegalStateException("No usable clip moments were returned. Try a different video or preference.")
+                }
                 val first = candidates.first()
                 val initialClip = candidateToSavedClip(first, meta)
 
