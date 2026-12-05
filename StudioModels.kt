@@ -93,8 +93,14 @@ enum class VoicePersona(
     val description: String
 ) {
     ENERGETIC_MALE("Energetic Male", 1.04f, 1.16f, "Fast-paced viral narrator"),
-    DEEP_STORYTELLER("Deep Storyteller", 0.80f, 0.94f, "Suspenseful baritone voice"),
-    CASUAL_GENZ("Casual Gen-Z", 1.12f, 1.08f, "Natural conversational tone");
+    DEEP_STORYTELLER("Deep Storyteller", 0.80f, 0.94f, "Lower-pitched suspenseful narration"),
+    CASUAL_GENZ("Casual Gen-Z", 1.12f, 1.08f, "Bright, conversational delivery"),
+    CINEMATIC_TRAILER("Cinematic Trailer", 0.88f, 0.90f, "Measured dramatic delivery with strong pauses"),
+    WARM_FRIENDLY("Warm & Friendly", 1.02f, 0.96f, "Relaxed, welcoming conversational delivery"),
+    BRIGHT_EXPRESSIVE("Bright & Expressive", 1.18f, 1.12f, "Lively, upbeat delivery for animated stories"),
+    DOCUMENTARY("Documentary Narrator", 0.94f, 0.98f, "Clear, steady explanatory narration"),
+    MYSTERY_SUSPENSE("Mystery & Suspense", 0.76f, 0.86f, "Slower, lower-pitched suspenseful delivery"),
+    PUNCHY_SHORTS("Punchy Shorts", 1.10f, 1.25f, "Quick, energetic short-form narration");
 
     companion object {
         fun fromRaw(raw: String?): VoicePersona =
@@ -161,6 +167,11 @@ enum class VisualStyle(
         "Paper-Cut Animation",
         "Paper Cutout",
         "layered paper-cut animation artwork, handcrafted paper textures, dimensional cutout characters, layered diorama scenery, soft directional shadows, playful cinematic composition"
+    ),
+    NARRATED_ANIMATED_STORY(
+        "Narrated Animated Story",
+        "Animated Story",
+        "polished original animated short-film frame for narrated social storytelling, expressive stylized 2D-and-3D hybrid characters with consistent recognizable designs, clear silhouettes and readable facial expressions, richly layered cinematic environments, purposeful staging, dynamic perspective, dramatic but coherent lighting, story-driven color palette, handcrafted animation-film finish; create a distinct storyboard keyframe, not a generic static slideshow image"
     );
 
     companion object {
