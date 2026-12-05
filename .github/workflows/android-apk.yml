@@ -70,6 +70,12 @@ jobs:
           for f in "$PROJECT_DIR/app/build.gradle" "$PROJECT_DIR/app/build.gradle.kts"; do
             if [ -f "$f" ]; then sed -n '1,240p' "$f"; fi
           done
+          echo "--- AppCheckConfig.kt ---"
+          find "$PROJECT_DIR" -path '*/AppCheckConfig.kt' -exec sh -c 'echo "FILE: $1"; sed -n "1,240p" "$1"' _ {} \;
+          echo "--- MainActivity.kt ---"
+          find "$PROJECT_DIR" -path '*/MainActivity.kt' -exec sh -c 'echo "FILE: $1"; sed -n "1,220p" "$1"' _ {} \;
+          echo "--- Version catalog Firebase dependencies ---"
+          find "$PROJECT_DIR" -path '*/libs.versions.toml' -exec grep -nEi 'firebase|appcheck|integrity' {} \;
 
       - name: Restore persistent debug signing key
         uses: actions/cache@v4
