@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p extracted
           unzip -q velocity-studio.zip -d extracted
-          PROJECT_DIR="$(find "$GITHUB_WORKSPACE/extracted" -name settings.gradle.kts -printf '%h\n' -quit)"
+          PROJECT_DIR="$(find "$GITHUB_WORKSPACE/extracted" -name settings.gradle.kts -printf '%h\\n' -quit)"
           if [ -z "$PROJECT_DIR" ]; then
             echo "Could not find settings.gradle.kts inside velocity-studio.zip"
             find extracted -maxdepth 4 -type f | head -100
@@ -50,15 +50,33 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Prepare local debug signing key
+      - name: Restore persistent debug signing key
+        uses: actions/cache@v4
+        with:
+          path: .github-cache/velocity-debug.keystore
+          key: velocity-studio-debug-keystore-v1
+
+      - name: Create or reuse debug signing key
         run: |
-          keytool -genkeypair -v \
-            -keystore "$PROJECT_DIR/debug.keystore" \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Android Debug,O=Local Build,C=US" \
-            -keyalg RSA -keysize 2048 -validity 10000
+          mkdir -p .github-cache
+          if [ ! -f .github-cache/velocity-debug.keystore ]; then
+            echo "No cached signing key found; creating the persistent debug key."
+            keytool -genkeypair -v \\
+              -keystore .github-cache/velocity-debug.keystore \\
+              -storepass android \\
+              -alias androiddebugkey \\
+              -keypass android \\
+              -dname "CN=Velocity Studio Debug,O=Local Build,C=US" \\
+              -keyalg RSA -keysize 2048 -validity 10000
+          else
+            echo "Reusing the cached debug signing key."
+          fi
+          cp .github-cache/velocity-debug.keystore "$PROJECT_DIR/debug.keystore"
+          echo "Signing certificate fingerprints:"
+          keytool -list -v \\
+            -keystore .github-cache/velocity-debug.keystore \\
+            -storepass android \\
+            -alias androiddebugkey | grep -E "SHA1:|SHA256:"
 
       - name: Build debug APK
         working-directory: ${{ env.PROJECT_DIR }}
