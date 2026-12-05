@@ -130,7 +130,37 @@ enum class VisualStyle(
     STYLIZED_3D(
         "3D Stylized Cinema",
         "3D Cinema",
-        "smooth stylized 3D animated cinema still, Pixar-inspired expressive character lighting, volumetric atmosphere, rich depth of field"
+        "smooth stylized 3D animated cinema still, expressive original character design, cinematic lighting, volumetric atmosphere, rich depth of field"
+    ),
+    CINEMATIC_AI_STORY(
+        "Cinematic AI Storytelling",
+        "AI Story",
+        "polished cinematic short-form story frame, dramatic film lighting, strong foreground subject, expressive original characters, intentional camera angle, rich environmental detail, coherent color grade, subtle depth of field"
+    ),
+    REALISTIC_FILM(
+        "Photorealistic Film",
+        "Realistic Film",
+        "photorealistic live-action film still, natural material and skin textures, believable environments, dramatic but realistic lighting, cinematic lens composition, documentary-level detail"
+    ),
+    ILLUSTRATED_STORY(
+        "Illustrated Storybook",
+        "Storybook",
+        "beautiful hand-painted 2D story illustration, expressive original characters, painterly textures, layered backgrounds, warm cinematic color palette, carefully composed narrative frame"
+    ),
+    COMIC_MOTION(
+        "Comic Book Motion",
+        "Comic Motion",
+        "dynamic graphic-novel illustration, bold clean ink lines, expressive original characters, selective halftone texture, dramatic perspective, energetic action composition, rich limited color palette"
+    ),
+    CLAY_STOP_MOTION(
+        "Clay Stop-Motion",
+        "Clay Motion",
+        "tactile handcrafted clay stop-motion animation still, original sculpted characters, visible clay texture, miniature practical sets, soft studio lighting, charming cinematic composition"
+    ),
+    PAPER_CUTOUT(
+        "Paper-Cut Animation",
+        "Paper Cutout",
+        "layered paper-cut animation artwork, handcrafted paper textures, dimensional cutout characters, layered diorama scenery, soft directional shadows, playful cinematic composition"
     );
 
     companion object {
