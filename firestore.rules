@@ -1,0 +1,173 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCaptionStyle(style) {
+      return style in ['VELOCITY_ICE', 'HORMOZI_PUNCH', 'FROSTED_GLASS', 'KARAOKE_BOUNCE'];
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             data.email is string && data.email.size() <= 200 &&
+             (!('avatarUrl' in data) || data.avatarUrl == null || (data.avatarUrl is string && data.avatarUrl.size() <= 500));
+    }
+
+    function isValidSavedClip(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.sourcePlatform in ['YOUTUBE', 'TIKTOK', 'INSTAGRAM', 'LOCAL_UPLOAD'] &&
+             data.sourceUrl is string && data.sourceUrl.size() <= 1000 &&
+             (!('thumbnailUrl' in data) || data.thumbnailUrl == null || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 1000)) &&
+             (!('localVideoPath' in data) || data.localVideoPath == null || (data.localVideoPath is string && data.localVideoPath.size() <= 500)) &&
+             (!('exportedVideoPath' in data) || data.exportedVideoPath == null || (data.exportedVideoPath is string && data.exportedVideoPath.size() <= 500)) &&
+             data.viralityScore is int && data.viralityScore >= 1 && data.viralityScore <= 100 &&
+             data.hookReason is string && data.hookReason.size() <= 500 &&
+             isValidCaptionStyle(data.captionStyle) &&
+             data.captionsEnabled is bool &&
+             data.startMs is int && data.startMs >= 0 &&
+             data.endMs is int && data.endMs > data.startMs &&
+             data.segments is list && data.segments.size() <= 250 &&
+             (data.segments.size() == 0 || data.segments[0] is map);
+    }
+
+    function isValidStudioProject(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.mode in ['IDEA_TO_VIDEO', 'REMIX_FROM_LINK'] &&
+             data.promptText is string && data.promptText.size() >= 1 && data.promptText.size() <= 2000 &&
+             (!('referenceUrl' in data) || data.referenceUrl == null || (data.referenceUrl is string && data.referenceUrl.size() <= 1000)) &&
+             data.aspectRatio in ['PORTRAIT_9_16', 'LANDSCAPE_16_9'] &&
+             data.targetDurationSec is int && data.targetDurationSec >= 15 && data.targetDurationSec <= 300 &&
+             data.voicePersona in ['ENERGETIC_MALE', 'DEEP_STORYTELLER', 'CASUAL_GENZ'] &&
+             data.visualStyle in ['BLOCKY_3D', 'STICKMAN_2D', 'STORY_SPLIT', 'DARK_ANIME', 'STYLIZED_3D'] &&
+             isValidCaptionStyle(data.captionStyle) &&
+             (!('exportedVideoPath' in data) || data.exportedVideoPath == null || (data.exportedVideoPath is string && data.exportedVideoPath.size() <= 500)) &&
+             data.scenes is list && data.scenes.size() <= 24 &&
+             (data.scenes.size() == 0 || data.scenes[0] is map);
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'email', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'avatarUrl', 'createdAt', 'updatedAt']) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'avatarUrl', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      match /clips/{clipId} {
+        allow get: if isSignedIn() && isValidId(clipId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(clipId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'sourcePlatform', 'sourceUrl',
+                           'viralityScore', 'hookReason', 'captionStyle',
+                           'captionsEnabled', 'startMs', 'endMs', 'segments',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'sourcePlatform', 'sourceUrl',
+                           'thumbnailUrl', 'localVideoPath', 'exportedVideoPath',
+                           'viralityScore', 'hookReason', 'captionStyle',
+                           'captionsEnabled', 'startMs', 'endMs', 'segments',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidSavedClip(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(clipId) &&
+                         request.auth.uid == userId &&
+                         isValidSavedClip(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'captionStyle', 'captionsEnabled', 'startMs',
+                           'endMs', 'segments', 'exportedVideoPath', 'localVideoPath',
+                           'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() && isValidId(clipId) && request.auth.uid == userId;
+      }
+
+      match /studioProjects/{projectId} {
+        allow get: if isSignedIn() && isValidId(projectId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(projectId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'mode', 'promptText',
+                           'aspectRatio', 'targetDurationSec', 'voicePersona',
+                           'visualStyle', 'captionStyle', 'scenes',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'mode', 'promptText', 'referenceUrl',
+                           'aspectRatio', 'targetDurationSec', 'voicePersona',
+                           'visualStyle', 'captionStyle', 'scenes',
+                           'exportedVideoPath', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidStudioProject(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(projectId) &&
+                         request.auth.uid == userId &&
+                         isValidStudioProject(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'promptText', 'voicePersona', 'visualStyle',
+                           'captionStyle', 'scenes', 'exportedVideoPath', 'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() && isValidId(projectId) && request.auth.uid == userId;
+      }
+    }
+  }
+}

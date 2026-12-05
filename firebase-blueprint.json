@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated creator account profile for Velocity Studio.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedClip": {
+      "title": "SavedClip",
+      "description": "AI Video Clipper output clip with virality score, trim range, and editable caption segments.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Viral clip title."
+        },
+        "sourcePlatform": {
+          "type": "string",
+          "enum": ["YOUTUBE", "TIKTOK", "INSTAGRAM", "LOCAL_UPLOAD"],
+          "description": "Validated source platform or local upload."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Original pasted URL or local file label."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Optional thumbnail URL."
+        },
+        "localVideoPath": {
+          "type": "string",
+          "description": "Optional on-device path to source video."
+        },
+        "exportedVideoPath": {
+          "type": "string",
+          "description": "Optional on-device path to exported MP4."
+        },
+        "viralityScore": {
+          "type": "integer",
+          "description": "AI-scored virality rating from 1 to 100."
+        },
+        "hookReason": {
+          "type": "string",
+          "description": "Why the AI selected this moment."
+        },
+        "captionStyle": {
+          "type": "string",
+          "enum": ["VELOCITY_ICE", "HORMOZI_PUNCH", "FROSTED_GLASS", "KARAOKE_BOUNCE"],
+          "description": "Selected caption preset."
+        },
+        "captionsEnabled": {
+          "type": "boolean",
+          "description": "Whether captions are enabled."
+        },
+        "startMs": {
+          "type": "integer",
+          "description": "Clip start timestamp in milliseconds."
+        },
+        "endMs": {
+          "type": "integer",
+          "description": "Clip end timestamp in milliseconds."
+        },
+        "segments": {
+          "type": "array",
+          "description": "Word-level timestamped caption segments."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when clip was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when clip was updated."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "sourcePlatform",
+        "sourceUrl",
+        "viralityScore",
+        "hookReason",
+        "captionStyle",
+        "captionsEnabled",
+        "startMs",
+        "endMs",
+        "segments",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "YouTube Automation Studio project with generated scenes, visual style, voiceover persona, and exported video path.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Generated video project title."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["IDEA_TO_VIDEO", "REMIX_FROM_LINK"],
+          "description": "Creation mode."
+        },
+        "promptText": {
+          "type": "string",
+          "description": "Idea or twist scenario prompt."
+        },
+        "referenceUrl": {
+          "type": "string",
+          "description": "Optional reference URL when remixing."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["PORTRAIT_9_16", "LANDSCAPE_16_9"],
+          "description": "Output aspect ratio."
+        },
+        "targetDurationSec": {
+          "type": "integer",
+          "description": "Target video length in seconds."
+        },
+        "voicePersona": {
+          "type": "string",
+          "enum": ["ENERGETIC_MALE", "DEEP_STORYTELLER", "CASUAL_GENZ"],
+          "description": "Selected voiceover persona."
+        },
+        "visualStyle": {
+          "type": "string",
+          "enum": ["BLOCKY_3D", "STICKMAN_2D", "STORY_SPLIT", "DARK_ANIME", "STYLIZED_3D"],
+          "description": "Selected visual style preset."
+        },
+        "captionStyle": {
+          "type": "string",
+          "enum": ["VELOCITY_ICE", "HORMOZI_PUNCH", "FROSTED_GLASS", "KARAOKE_BOUNCE"],
+          "description": "Selected caption preset."
+        },
+        "scenes": {
+          "type": "array",
+          "description": "Ordered storyboard scenes with narration and image prompts."
+        },
+        "exportedVideoPath": {
+          "type": "string",
+          "description": "Optional on-device path to exported MP4."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project was updated."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mode",
+        "promptText",
+        "aspectRatio",
+        "targetDurationSec",
+        "voicePersona",
+        "visualStyle",
+        "captionStyle",
+        "scenes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile document isolated by Firebase Auth UID."
+    },
+    "/users/{userId}/clips/{clipId}": {
+      "schema": { "$ref": "#/entities/SavedClip" },
+      "description": "User-isolated AI Video Clipper saved clips."
+    },
+    "/users/{userId}/studioProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "User-isolated YouTube Automation Studio projects."
+    }
+  }
+}

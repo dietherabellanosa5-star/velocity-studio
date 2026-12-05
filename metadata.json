@@ -1,0 +1,6 @@
+{
+  "name": "Velocity Studio",
+  "description": "AI video clipping and YouTube automation studio powered by Velocity Academy, featuring viral hook detection, editable word-level captions, and AI script-to-video creation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

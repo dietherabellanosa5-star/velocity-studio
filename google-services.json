@@ -14,14 +14,6 @@
       },
       "oauth_client": [
         {
-          "client_id": "500347802285-2itkv06aftsg80nkcpkf75gmeeei39bc.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.aistudio.velocitystudio.kxqmpz",
-            "certificate_hash": "6a4f25979324515c7eade4ca242bda0ec92b68ee"
-          }
-        },
-        {
           "client_id": "500347802285-v5hq9pj983deg759lftv6h775plhh08c.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
