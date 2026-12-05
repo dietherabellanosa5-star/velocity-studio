@@ -1,0 +1,1035 @@
+package com.example.ui.clipper
+
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ClosedCaption
+import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.UploadFile
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+import com.example.R
+import com.example.data.media.VideoProcessingEngine
+import com.example.data.model.CaptionStyle
+import com.example.data.model.CaptionWord
+import com.example.data.model.SavedClip
+import com.example.data.model.ViralMomentCandidate
+import com.example.ui.components.CaptionPreviewOverlay
+import com.example.ui.components.ExoPlayerPreview
+import com.example.ui.components.ProcessingQueuePanel
+import com.example.ui.components.VelocityAssistantPanel
+import com.example.ui.theme.CoolMutedGray
+import com.example.ui.theme.CrimsonError
+import com.example.ui.theme.CrispBorder
+import com.example.ui.theme.CrispWhite
+import com.example.ui.theme.DeepCyanContainer
+import com.example.ui.theme.ElectricLightBlue
+import com.example.ui.theme.ElevatedSlate
+import com.example.ui.theme.EmeraldSuccess
+import com.example.ui.theme.IceBlue
+import com.example.ui.theme.ObsidianBg
+import com.example.ui.theme.SurfaceContainerHigh
+import java.io.File
+import java.util.Locale
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ClipperScreen(
+    viewModel: ClipperViewModel,
+    isGuest: Boolean,
+    onRequireSignIn: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    val videoPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            if (isGuest) {
+                onRequireSignIn(context.getString(R.string.guest_gate_message))
+            } else {
+                viewModel.importLocalVideo(context, uri)
+            }
+        }
+    }
+
+    var editingWordIndex by remember { mutableStateOf<Int?>(null) }
+    var editingWordText by remember { mutableStateOf("") }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(ObsidianBg),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .widthIn(max = 760.dp)
+                .fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Header Card
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(R.string.clipper_title),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = CrispWhite
+                    )
+                    Text(
+                        text = stringResource(R.string.clipper_subtitle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = CoolMutedGray
+                    )
+                }
+            }
+
+            item {
+                ProcessingQueuePanel(
+                    title = "CLIPPER PROCESSING QUEUE",
+                    active = state.isProcessing || state.isExporting,
+                    detail = if (state.isExporting) "Exporting your selected clip…" else state.pipelineStepLabel
+                )
+            }
+            item { VelocityAssistantPanel(workspace = "Clipper") }
+
+            // Link Input & File Upload Card
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
+                    border = BorderStroke(1.dp, CrispBorder),
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Link,
+                                    contentDescription = null,
+                                    tint = ElectricLightBlue,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Text(
+                                    text = "Paste YouTube, TikTok, or Instagram URL",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = CrispWhite
+                                )
+                            }
+                            if (state.detectedPlatform != null) {
+                                Surface(
+                                    color = ElectricLightBlue.copy(alpha = 0.14f),
+                                    border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.6f)),
+                                    shape = RoundedCornerShape(999.dp)
+                                ) {
+                                    Text(
+                                        text = state.detectedPlatform!!.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = IceBlue,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        OutlinedTextField(
+                            value = state.urlInput,
+                            onValueChange = viewModel::onUrlChanged,
+                            placeholder = {
+                                Text(
+                                    text = "https://youtube.com/watch?v=... or TikTok / Reels URL",
+                                    color = CoolMutedGray.copy(alpha = 0.6f)
+                                )
+                            },
+                            singleLine = true,
+                            isError = state.urlValidationError != null,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = ElectricLightBlue,
+                                unfocusedBorderColor = CrispBorder,
+                                errorBorderColor = CrimsonError,
+                                focusedTextColor = CrispWhite,
+                                unfocusedTextColor = CrispWhite,
+                                cursorColor = ElectricLightBlue
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("clipper_url_input")
+                        )
+
+                        AnimatedVisibility(visible = state.urlValidationError != null) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Warning,
+                                    contentDescription = null,
+                                    tint = CrimsonError,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = state.urlValidationError.orEmpty(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = CrimsonError
+                                )
+                            }
+                        }
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Button(
+                                onClick = {
+                                    if (isGuest) {
+                                        onRequireSignIn(context.getString(R.string.guest_gate_message))
+                                    } else {
+                                        viewModel.analyzePastedLink(context)
+                                    }
+                                },
+                                enabled = !state.isProcessing && state.urlInput.isNotBlank() && state.urlValidationError == null,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = ElectricLightBlue,
+                                    contentColor = ObsidianBg
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("analyze_clip_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.AutoAwesome,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "Find Viral Clips",
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+
+                            OutlinedButton(
+                                onClick = {
+                                    videoPicker.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)
+                                    )
+                                },
+                                enabled = !state.isProcessing,
+                                border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.6f)),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag("upload_mp4_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.UploadFile,
+                                    contentDescription = "Upload MP4/MOV",
+                                    tint = IceBlue,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "MP4 / MOV",
+                                    color = IceBlue
+                                )
+                            }
+                        }
+
+                        // AI discovery preferences: this only changes clip analysis instructions.
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("AI CLIP GOAL", style = MaterialTheme.typography.labelLarge, color = CrispWhite)
+                            Text("Tell the AI what kind of moments to look for.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
+                            val clipModes = listOf(
+                                "Find the most hilarious moments",
+                                "Find the most surprising reactions",
+                                "Find the strongest hooks for short-form videos",
+                                "Find the most useful educational highlights",
+                                "Find the best gaming moments",
+                                "Find the most engaging podcast moments",
+                                "Create a TOP 5 funniest moments of [person]"
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                                clipModes.forEach { mode ->
+                                    FilterChip(
+                                        selected = state.clipPreference == mode,
+                                        onClick = { viewModel.onClipPreferenceChanged(mode) },
+                                        label = { Text(mode, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = DeepCyanContainer,
+                                            selectedLabelColor = IceBlue,
+                                            containerColor = SurfaceContainerHigh,
+                                            labelColor = CoolMutedGray
+                                        )
+                                    )
+                                }
+                            }
+                            OutlinedTextField(
+                                value = state.clipPreference,
+                                onValueChange = viewModel::onClipPreferenceChanged,
+                                label = { Text("Custom clipping instructions") },
+                                placeholder = { Text("Example: make a top 5 funniest clips of the guest") },
+                                minLines = 2,
+                                maxLines = 3,
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = ElectricLightBlue,
+                                    unfocusedBorderColor = CrispBorder,
+                                    focusedTextColor = CrispWhite,
+                                    unfocusedTextColor = CrispWhite,
+                                    cursorColor = ElectricLightBlue
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+
+                        if (state.isProcessing) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                LinearProgressIndicator(
+                                    color = ElectricLightBlue,
+                                    trackColor = SurfaceContainerHigh,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(999.dp))
+                                )
+                                Text(
+                                    text = state.pipelineStepLabel,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = IceBlue
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Status / Error Banner
+            if (!state.errorMessage.isNullOrBlank() || !state.statusMessage.isNullOrBlank()) {
+                item {
+                    val isErr = !state.errorMessage.isNullOrBlank()
+                    Surface(
+                        color = if (isErr) CrimsonError.copy(alpha = 0.14f) else EmeraldSuccess.copy(alpha = 0.12f),
+                        border = BorderStroke(
+                            1.dp,
+                            if (isErr) CrimsonError.copy(alpha = 0.5f) else EmeraldSuccess.copy(alpha = 0.5f)
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = state.errorMessage ?: state.statusMessage.orEmpty(),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (isErr) CrimsonError else EmeraldSuccess,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = viewModel::clearBanner) {
+                                Text("Dismiss", color = CrispWhite)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Real Extracted Source Metadata Card
+            if (state.metadata != null) {
+                val meta = state.metadata!!
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
+                        border = BorderStroke(1.dp, CrispBorder),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            if (!meta.thumbnailUrl.isNullOrBlank()) {
+                                AsyncImage(
+                                    model = meta.thumbnailUrl,
+                                    contentDescription = meta.title,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(width = 96.dp, height = 60.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                            } else {
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = 96.dp, height = 60.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(SurfaceContainerHigh),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.ContentCut,
+                                        contentDescription = null,
+                                        tint = ElectricLightBlue
+                                    )
+                                }
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = meta.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = CrispWhite,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "${meta.authorName} • ${meta.platform.label} • ${formatMs(meta.durationMs)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = CoolMutedGray
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Viral Moments Horizontal Selector
+            if (state.candidates.isNotEmpty()) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = "Top AI-Detected Viral Moments",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = CrispWhite
+                        )
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            items(state.candidates, key = { it.id }) { candidate ->
+                                val selected = state.activeClip?.title == candidate.title &&
+                                    state.activeClip?.startMs == candidate.startMs
+                                ViralCandidateCard(
+                                    candidate = candidate,
+                                    isSelected = selected,
+                                    onClick = { viewModel.selectCandidate(candidate) }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Workable 9:16 Video Player + Live Caption Burn-in Preview + Timeline Editor
+            if (state.activeClip != null) {
+                val clip = state.activeClip!!
+                val totalDuration = state.metadata?.durationMs?.coerceAtLeast(clip.endMs) ?: clip.endMs.coerceAtLeast(30_000L)
+                val captionStyle = CaptionStyle.fromRaw(clip.captionStyle)
+                val playableSource = clip.exportedVideoPath ?: clip.localVideoPath ?: state.metadata?.playableStreamUrl
+
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
+                        border = BorderStroke(1.dp, CrispBorder),
+                        shape = RoundedCornerShape(20.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            // 9:16 Vertical Preview Frame
+                            Box(
+                                modifier = Modifier
+                                    .widthIn(max = 270.dp)
+                                    .fillMaxWidth()
+                                    .aspectRatio(9f / 16f)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(ObsidianBg)
+                                    .clickable { viewModel.togglePlayback() },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (!playableSource.isNullOrBlank()) {
+                                    ExoPlayerPreview(
+                                        mediaUriString = playableSource,
+                                        clipStartMs = clip.startMs,
+                                        clipEndMs = clip.endMs,
+                                        isPlaying = state.isPlaying,
+                                        seekTriggerMs = state.seekTriggerMs,
+                                        onPositionUpdate = viewModel::onPlaybackPositionUpdate,
+                                        onPlayingChanged = viewModel::onPlayingChanged,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                } else if (!clip.thumbnailUrl.isNullOrBlank()) {
+                                    AsyncImage(
+                                        model = clip.thumbnailUrl,
+                                        contentDescription = clip.title,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+
+                                // Live Caption Overlay
+                                CaptionPreviewOverlay(
+                                    words = clip.segments,
+                                    currentPositionMs = state.playbackPositionMs,
+                                    captionStyle = captionStyle,
+                                    enabled = clip.captionsEnabled,
+                                    modifier = Modifier
+                                        .align(Alignment.BottomCenter)
+                                        .padding(bottom = 36.dp, start = 12.dp, end = 12.dp)
+                                )
+
+                                // Center Play/Pause indicator when paused
+                                if (!state.isPlaying) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(56.dp)
+                                            .clip(CircleShape)
+                                            .background(ObsidianBg.copy(alpha = 0.72f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.PlayArrow,
+                                            contentDescription = "Play Clip",
+                                            tint = ElectricLightBlue,
+                                            modifier = Modifier.size(32.dp)
+                                        )
+                                    }
+                                }
+
+                                // Virality Badge Overlay
+                                Surface(
+                                    color = ObsidianBg.copy(alpha = 0.8f),
+                                    border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.65f)),
+                                    shape = RoundedCornerShape(999.dp),
+                                    modifier = Modifier
+                                        .align(Alignment.TopStart)
+                                        .padding(10.dp)
+                                ) {
+                                    Text(
+                                        text = "Score ${clip.viralityScore}/100",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = ElectricLightBlue,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+
+                            // Playback & Timeline Controls
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                IconButton(
+                                    onClick = viewModel::togglePlayback,
+                                    modifier = Modifier.testTag("clip_play_pause_button")
+                                ) {
+                                    Icon(
+                                        imageVector = if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                        contentDescription = "Toggle Playback",
+                                        tint = ElectricLightBlue
+                                    )
+                                }
+                                Text(
+                                    text = "${formatMs(state.playbackPositionMs)}  •  Trim ${formatMs(clip.startMs)} → ${formatMs(clip.endMs)}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = IceBlue
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Filled.ClosedCaption,
+                                        contentDescription = null,
+                                        tint = CoolMutedGray,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Switch(
+                                        checked = clip.captionsEnabled,
+                                        onCheckedChange = viewModel::toggleCaptions,
+                                        colors = SwitchDefaults.colors(
+                                            checkedThumbColor = ObsidianBg,
+                                            checkedTrackColor = ElectricLightBlue
+                                        ),
+                                        modifier = Modifier.testTag("captions_toggle_switch")
+                                    )
+                                }
+                            }
+
+                            // Trim Range Slider
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                Text(
+                                    text = "Timeline Trim Handles",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = CrispWhite
+                                )
+                                val maxRange = totalDuration.toFloat().coerceAtLeast(2000f)
+                                val sliderRange = clip.startMs.toFloat().coerceIn(0f, maxRange - 1000f)..
+                                    clip.endMs.toFloat().coerceIn(clip.startMs.toFloat() + 1000f, maxRange)
+                                RangeSlider(
+                                    value = sliderRange,
+                                    onValueChange = { range ->
+                                        viewModel.updateTrimRange(range.start.toLong(), range.endInclusive.toLong())
+                                    },
+                                    valueRange = 0f..maxRange,
+                                    colors = SliderDefaults.colors(
+                                        thumbColor = ElectricLightBlue,
+                                        activeTrackColor = ElectricLightBlue,
+                                        inactiveTrackColor = SurfaceContainerHigh
+                                    ),
+                                    modifier = Modifier.testTag("timeline_trim_slider")
+                                )
+                            }
+
+                            // Selectable Caption Designs
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "Caption Design Preset",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = CrispWhite
+                                )
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    CaptionStyle.entries.forEach { preset ->
+                                        val isSelected = preset == captionStyle
+                                        FilterChip(
+                                            selected = isSelected,
+                                            onClick = { viewModel.updateCaptionStyle(preset) },
+                                            label = { Text(preset.displayName) },
+                                            colors = FilterChipDefaults.filterChipColors(
+                                                selectedContainerColor = DeepCyanContainer,
+                                                selectedLabelColor = IceBlue,
+                                                containerColor = SurfaceContainerHigh,
+                                                labelColor = CoolMutedGray
+                                            ),
+                                            border = BorderStroke(
+                                                1.dp,
+                                                if (isSelected) ElectricLightBlue else CrispBorder
+                                            ),
+                                            modifier = Modifier.testTag("caption_style_${preset.name.lowercase()}")
+                                        )
+                                    }
+                                }
+                            }
+
+                            // Word-by-Word Editable Transcript
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Edit,
+                                        contentDescription = null,
+                                        tint = ElectricLightBlue,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = "Tap any word to edit or jump playhead",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = CrispWhite
+                                    )
+                                }
+
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    clip.segments.forEachIndexed { idx, word ->
+                                        val isActive = state.playbackPositionMs in word.startMs..word.endMs
+                                        Surface(
+                                            onClick = {
+                                                viewModel.seekTo(word.startMs)
+                                                editingWordIndex = idx
+                                                editingWordText = word.text
+                                            },
+                                            color = if (isActive) ElectricLightBlue.copy(alpha = 0.22f) else SurfaceContainerHigh,
+                                            border = BorderStroke(
+                                                1.dp,
+                                                if (isActive) ElectricLightBlue else CrispBorder
+                                            ),
+                                            shape = RoundedCornerShape(8.dp)
+                                        ) {
+                                            Text(
+                                                text = word.text,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = if (isActive) IceBlue else CrispWhite,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            if (state.isExporting) {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    LinearProgressIndicator(
+                                        progress = { state.exportProgress.coerceIn(0f, 1f) },
+                                        color = ElectricLightBlue,
+                                        trackColor = SurfaceContainerHigh,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    Text(
+                                        text = "Burning captions & encoding 9:16 MP4 (${(state.exportProgress * 100).toInt()}%)...",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = IceBlue
+                                    )
+                                }
+                            }
+
+                            // Action Row: Save to Vault & Export MP4
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                OutlinedButton(
+                                    onClick = {
+                                        if (isGuest) {
+                                            onRequireSignIn(context.getString(R.string.guest_gate_message))
+                                        } else {
+                                            viewModel.saveClipToVault()
+                                        }
+                                    },
+                                    enabled = !state.isProcessing && !state.isExporting,
+                                    border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.6f)),
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp)
+                                        .testTag("save_clip_vault_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.BookmarkAdd,
+                                        contentDescription = null,
+                                        tint = IceBlue,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text("Save Vault", color = IceBlue)
+                                }
+
+                                Button(
+                                    onClick = {
+                                        if (isGuest) {
+                                            onRequireSignIn(context.getString(R.string.guest_gate_message))
+                                        } else {
+                                            viewModel.exportClipMp4(context)
+                                        }
+                                    },
+                                    enabled = !state.isExporting && !state.isProcessing,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = ElectricLightBlue,
+                                        contentColor = ObsidianBg
+                                    ),
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp)
+                                        .testTag("export_clip_mp4_button")
+                                ) {
+                                    if (state.isExporting) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(18.dp),
+                                            color = ObsidianBg,
+                                            strokeWidth = 2.dp
+                                        )
+                                    } else {
+                                        Icon(
+                                            imageVector = Icons.Filled.Download,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("Export MP4", fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+
+                            if (!state.exportedFilePath.isNullOrBlank()) {
+                                val outFile = File(state.exportedFilePath!!)
+                                if (outFile.exists()) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            val shareUri = VideoProcessingEngine().getShareUri(context, outFile)
+                                            val intent = Intent(Intent.ACTION_SEND).apply {
+                                                type = "video/mp4"
+                                                putExtra(Intent.EXTRA_STREAM, shareUri)
+                                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                            }
+                                            context.startActivity(Intent.createChooser(intent, "Share Exported MP4"))
+                                        },
+                                        border = BorderStroke(1.dp, EmeraldSuccess.copy(alpha = 0.6f)),
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.CheckCircle,
+                                            contentDescription = null,
+                                            tint = EmeraldSuccess,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Icon(
+                                            imageVector = Icons.Filled.Share,
+                                            contentDescription = null,
+                                            tint = EmeraldSuccess,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("Share Exported MP4", color = EmeraldSuccess)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (!state.isProcessing) {
+                // Empty state guide
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = ElevatedSlate.copy(alpha = 0.7f)),
+                        border = BorderStroke(1.dp, CrispBorder),
+                        shape = RoundedCornerShape(18.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(28.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.ContentCut,
+                                contentDescription = null,
+                                tint = ElectricLightBlue,
+                                modifier = Modifier.size(40.dp)
+                            )
+                            Text(
+                                text = "Ready to Extract Viral Hooks",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = CrispWhite
+                            )
+                            Text(
+                                text = "Paste a YouTube, TikTok, or Instagram URL above—or upload an MP4/MOV video directly—to transcribe word timestamps, score viral moments, and burn in custom captions.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = CoolMutedGray
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (editingWordIndex != null) {
+        AlertDialog(
+            onDismissRequest = { editingWordIndex = null },
+            containerColor = ElevatedSlate,
+            title = { Text("Edit Caption Word", color = CrispWhite) },
+            text = {
+                OutlinedTextField(
+                    value = editingWordText,
+                    onValueChange = { editingWordText = it },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = ElectricLightBlue,
+                        unfocusedBorderColor = CrispBorder,
+                        focusedTextColor = CrispWhite,
+                        unfocusedTextColor = CrispWhite
+                    )
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.updateCaptionWord(editingWordIndex!!, editingWordText)
+                        editingWordIndex = null
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = ElectricLightBlue,
+                        contentColor = ObsidianBg
+                    )
+                ) {
+                    Text("Save", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { editingWordIndex = null }) {
+                    Text("Cancel", color = CoolMutedGray)
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun ViralCandidateCard(
+    candidate: ViralMomentCandidate,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    Card(
+        onClick = onClick,
+        colors = CardDefaults.cardColors(
+            containerColor = if (isSelected) DeepCyanContainer else ElevatedSlate
+        ),
+        border = BorderStroke(
+            1.dp,
+            if (isSelected) ElectricLightBlue else CrispBorder
+        ),
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier
+            .width(235.dp)
+            .testTag("viral_candidate_${candidate.id}")
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    color = ElectricLightBlue.copy(alpha = 0.16f),
+                    shape = RoundedCornerShape(999.dp)
+                ) {
+                    Text(
+                        text = "Virality ${candidate.viralityScore}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = ElectricLightBlue,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
+                }
+                Text(
+                    text = "${formatMs(candidate.startMs)}-${formatMs(candidate.endMs)}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = CoolMutedGray
+                )
+            }
+            Text(
+                text = candidate.title,
+                style = MaterialTheme.typography.titleSmall,
+                color = CrispWhite,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = candidate.hookReason,
+                style = MaterialTheme.typography.bodySmall,
+                color = CoolMutedGray,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+private fun formatMs(ms: Long): String {
+    val totalSec = (ms / 1000L).coerceAtLeast(0L)
+    val mins = totalSec / 60L
+    val secs = totalSec % 60L
+    return String.format(Locale.US, "%d:%02d", mins, secs)
+}

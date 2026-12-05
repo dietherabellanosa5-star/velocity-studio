@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Velocity Studio</string>
+    <string name="powered_by_velocity">Powered by Velocity Academy</string>
+    <string name="studio_tagline">Obsidian AI Video Clipper &amp; YouTube Automation Engine</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="preview_as_guest">Preview Studio as Guest</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_clipper">Clipper</string>
+    <string name="nav_studio">Auto Studio</string>
+    <string name="nav_vault">Vault</string>
+    <string name="clipper_title">AI Video Clipper</string>
+    <string name="clipper_subtitle">Link-to-Shorts Engine • YouTube, TikTok &amp; Instagram</string>
+    <string name="studio_title">YouTube Automation Studio</string>
+    <string name="studio_subtitle">Idea-to-Video &amp; Viral Link Remix Engine</string>
+    <string name="vault_title">Project Vault</string>
+    <string name="vault_subtitle">Your Saved Clips, Remixes &amp; Exported MP4s</string>
+    <string name="invalid_platform_url">Only YouTube (videos, Shorts, live), TikTok, and Instagram Reels/Video URLs are supported.</string>
+    <string name="guest_gate_message">Sign in with Google to run AI processing, export MP4s, and save to your Project Vault.</string>
+</resources>
