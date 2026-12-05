@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - "velocity-studio.zip"
+      - "ClipperScreen.kt"
+      - "ClipperViewModel.kt"
+      - "StudioModels.kt"
+      - "AiEngineService.kt"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
@@ -49,6 +53,15 @@ jobs:
             exit 1
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Overlay updated Kotlin sources
+        run: |
+          APP_SRC="$PROJECT_DIR/app/src/main/java/com/example"
+          install -D -m 0644 "$GITHUB_WORKSPACE/ClipperScreen.kt" "$APP_SRC/ui/clipper/ClipperScreen.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/ClipperViewModel.kt" "$APP_SRC/ui/clipper/ClipperViewModel.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/StudioModels.kt" "$APP_SRC/data/model/StudioModels.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/AiEngineService.kt" "$APP_SRC/data/remote/AiEngineService.kt"
+          echo "Applied the reviewed Kotlin source updates to the Android project."
 
       - name: Install updated Firebase configuration
         run: |
