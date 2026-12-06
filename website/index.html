@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
-<meta name="description" content="Velocity Studio — a creator workspace and learning movement built to help ideas become real projects.">
+<meta name="description" content="Velocity Studio is a mobile-first creator workspace for video clipping, AI-assisted video production, project organization and creative learning.">
 <title>Velocity Studio — Create Without Standing Still</title>
 <style>
 :root{color-scheme:dark;--bg:#080b12;--panel:#111927;--panel2:#0d1420;--line:#273448;--white:#f4f7fb;--muted:#9baabd;--cyan:#69d9ff;--lime:#b7ffce;--gold:#ffd78a;--max:1220px}
@@ -133,15 +133,63 @@ footer .wrap{min-width:0}
  .card,.person,.step,.download-panel,.founder{transition:none}
 }
 
+
+/* 2026 visual refresh — stronger product identity and clearer hierarchy */
+:root{--bg:#070a12;--panel:#101a2b;--panel2:#0b1320;--line:#263b52;--cyan:#65dcff;--lime:#b8ffd4;--violet:#a99bff;--max:1280px}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 72% 3%,#164d6650 0,transparent 36%),radial-gradient(ellipse at 8% 22%,#433c8b30 0,transparent 32%),linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;background-position:center,center,-1px -1px,-1px -1px}
+header{background:#070a12e8;border-bottom-color:#8bdfff22}
+.nav{height:82px}.mark{border-radius:13px;background:linear-gradient(145deg,#6be4ff,#a99bff 65%,#b8ffd4);box-shadow:0 0 32px #65dcff35}
+.brand{font-size:15px}.links{gap:28px;font-weight:650}.nav-cta{border-radius:999px;padding:11px 19px;box-shadow:0 6px 24px #65dcff25}
+.hero{padding:112px 0 100px;gap:64px;grid-template-columns:1.08fr .92fr}
+.pill{background:#101e2dbb;border-color:#65dcff45;color:#dff6ff;box-shadow:inset 0 0 22px #65dcff0c}
+h1{font-size:clamp(58px,7.6vw,104px);letter-spacing:-.085em;line-height:.91;margin:25px 0 28px}
+h1 span,.gradient{background:linear-gradient(100deg,#65dcff 0%,#a99bff 52%,#b8ffd4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;line-height:1.7;color:#c0d0e1;max-width:600px}
+.btn{border-radius:999px;padding:15px 23px}.primary{background:linear-gradient(110deg,#65dcff,#a99bff 58%,#b8ffd4);box-shadow:0 10px 30px #65dcff20}
+.hero-art{min-height:510px;border-radius:32px;padding:26px;background:linear-gradient(145deg,#152c43eF,#101626 62%,#17152c);border-color:#8bdfff40;box-shadow:0 40px 110px #0009,0 0 70px #65dcff0b}
+.app-window{border-radius:22px;padding:22px;background:linear-gradient(145deg,#0b1422f5,#080e18f5);border-color:#8bdfff32}
+.windowbar{font-weight:800}.project{background:linear-gradient(135deg,#142a3b,#111a2a);border-color:#65dcff30;border-radius:16px}
+.fake-video{height:190px;background:radial-gradient(ellipse at 50% 42%,#5acbe655,transparent 34%),linear-gradient(135deg,#1b526b,#262c58 58%,#101a2a)}
+.fake-video:before{width:210px;height:210px;border-color:#c2f5ff45;box-shadow:0 0 0 32px #ffffff08,0 0 0 64px #ffffff05}
+.play{box-shadow:0 0 35px #65dcff60}
+.float-tag{border-radius:15px;background:#0c1725f2;border-color:#65dcff44;backdrop-filter:blur(12px)}
+.tag-a{right:-5px;top:38px}.tag-b{left:-5px;bottom:30px}
+.trust{background:#0b1420aa;border-color:#ffffff18}.trust-row{font-size:12px;letter-spacing:.13em}
+section{padding:108px 0;border-top-color:#ffffff14}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.22em}
+h2{font-size:clamp(38px,4.8vw,62px);letter-spacing:-.07em}
+.section-head{max-width:760px}.section-head p{font-size:17px;line-height:1.7}
+.grid{gap:19px}.card{position:relative;overflow:hidden;min-height:230px;border-radius:22px;padding:29px;background:linear-gradient(145deg,#142337,#0c1421 78%);border-color:#31445c}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#65dcff99,#a99bff77,transparent);opacity:.65}
+.card:hover{border-color:#65dcff9c;box-shadow:0 20px 44px #0005,0 0 35px #65dcff0d}
+.icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#65dcff24,#a99bff20);border:1px solid #65dcff28;color:#a8eaff}
+.card h3{font-size:21px;letter-spacing:-.035em}.card p{font-size:14px;line-height:1.75;color:#aebed0}
+.tagline{color:#a99bff}
+.academy-box{border-radius:30px;border-color:#65dcff3d;background:radial-gradient(circle at 85% 15%,#245e7c 0,transparent 46%),radial-gradient(circle at 0 100%,#51418a55,transparent 42%),linear-gradient(145deg,#172c42,#0b1421);box-shadow:0 30px 80px #0005}
+.academy-symbol{color:var(--lime);text-shadow:0 0 45px #65dcff55}
+.step{background:#101c2c;border-color:#ffffff1b;border-radius:15px;padding:17px}
+.workflow{gap:15px}.workflow .card{min-height:190px}
+.founder{border-radius:28px;border-color:#65dcff36;background:radial-gradient(ellipse at 90% 10%,#334c7950,transparent 45%),linear-gradient(120deg,#172a40,#0d1421);padding:42px}
+.founder h3{font-size:34px}.signature .scribble{color:#b8ffd4;text-shadow:0 0 30px #b8ffd433}
+.team{gap:14px}.person{border-radius:18px;padding:22px;background:linear-gradient(145deg,#142236,#0c1420);border-color:#2b4058}
+.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#65dcff,#a99bff 65%,#b8ffd4);box-shadow:0 7px 20px #65dcff20}
+.download-panel{border-radius:32px;border-color:#65dcff70;background:radial-gradient(ellipse at 90% 0%,#286b80 0,transparent 45%),radial-gradient(ellipse at 0 100%,#51418a60 0,transparent 48%),linear-gradient(120deg,#152e43,#10201f 78%);box-shadow:0 35px 100px #0007,0 0 55px #65dcff10}
+.download-panel:after{color:#ffffff0b}
+.meta-chip{border-radius:999px;background:#08141b9c;border-color:#ffffff32;padding:9px 14px}
+footer{border-top-color:#ffffff1a}
+@media(max-width:850px){.hero{padding:78px 0 72px;gap:38px}.hero-art{min-height:440px}section{padding:82px 0}}
+@media(max-width:600px){.nav{height:auto;min-height:70px}.hero{padding:58px 0 54px}.hero-art{min-height:350px}.fake-video{height:130px}section{padding:65px 0}.card{border-radius:18px}.founder{padding:26px}.download-panel{border-radius:23px}}
+@media(max-width:380px){h1{font-size:43px}.hero-art{min-height:290px}.fake-video{height:105px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top"><span class="mark">V</span> VELOCITY <em>STUDIO</em></a><nav class="links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#academy">Academy</a><a href="#story">Our story</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get the app ↗</a></nav></div></header>
 <main id="top">
-<div class="wrap hero"><div><div class="pill"><i class="pulse"></i> CREATOR WORKSPACE • BUILT TO KEEP MOVING</div><h1>Ideas into action.<br><span>Momentum into work.</span></h1><p class="lead">Velocity Studio brings creative tools, video workflows, and practical learning together — giving creators a place to plan, make, refine, and keep moving.</p><div class="actions"><a class="btn primary" href="#download">Explore the app <span>↗</span></a><a class="btn" href="#platform">Explore the platform ↓</a></div><p class="subnote">A growing project. Built around creativity, consistency, and learning by doing.</p></div>
+<div class="wrap hero"><div><div class="pill"><i class="pulse"></i> THE CREATOR WORKSPACE / ANDROID</div><h1>Make more.<br><span>Move faster.</span></h1><p class="lead">One focused workspace for video clipping, AI-assisted creation, and project organization. Build an idea, shape the video, and keep your creative work moving.</p><div class="actions"><a class="btn primary" href="#download">Explore the app <span>↗</span></a><a class="btn" href="#platform">Explore the platform ↓</a></div><p class="subnote">Designed for creators who would rather make something than just talk about it.</p></div>
 <div class="hero-art" aria-label="Illustration of the Velocity Studio creator workspace"><div class="float-tag tag-a"><b>CREATE</b>Turn an idea into a project</div><div class="app-window"><div class="windowbar"><span>VELOCITY / DASHBOARD</span><span class="dots"><i></i><i></i><i></i></span></div><div class="dash-title">Your creative space.<small>MAKE SOMETHING THAT MOVES.</small></div><div class="project"><div class="project-top"><span>FEATURED PROJECT</span><span>IN PROGRESS</span></div><div class="fake-video"><div class="play">▶</div></div><div class="timeline"><i style="--h:12px"></i><i style="--h:25px"></i><i style="--h:34px"></i><i style="--h:21px"></i><i style="--h:30px"></i><i style="--h:35px"></i><i style="--h:18px"></i><i style="--h:27px"></i><i style="--h:34px"></i><i style="--h:22px"></i><i style="--h:31px"></i><i style="--h:14px"></i><i style="--h:29px"></i><i style="--h:35px"></i><i style="--h:20px"></i><i style="--h:31px"></i><i style="--h:24px"></i><i style="--h:34px"></i><i style="--h:17px"></i><i style="--h:29px"></i></div></div><div class="dash-foot"><span>IDEA → CREATE → REFINE</span><span>VS / 001</span></div></div><div class="float-tag tag-b"><b>KEEP LEARNING</b>Build skills with every project</div></div></div>
 <div class="trust"><div class="wrap trust-row"><span><strong>CREATE</strong> with intention</span><span><strong>REFINE</strong> with purpose</span><span><strong>LEARN</strong> by doing</span><span><strong>MOVE</strong> with momentum</span></div></div>
-<section id="platform"><div class="wrap"><div class="section-head"><div class="eyebrow">Inside Velocity</div><h2>A workspace for the whole creative process.</h2><p>From the first rough idea to a finished export, Velocity is being shaped around a clear, approachable workflow. Explore the main parts of the platform.</p></div><div class="grid">
+<section id="platform"><div class="wrap"><div class="section-head"><div class="eyebrow">Inside Velocity</div><h2>A workspace for the whole creative process.</h2><p>Move between focused tools without losing sight of the project. Each workspace has a clear job, from finding a moment to organizing the finished work.</p></div><div class="grid">
 <article class="card"><div class="icon">✦</div><div class="tagline">01 / Generate</div><h3>Auto Studio</h3><p>Turn a concept into a video workflow with AI-assisted ideas, scripts, scene planning, narration, and visual styles. Review the result and refine it before exporting.</p></article>
 <article class="card"><div class="icon">⌁</div><div class="tagline">02 / Discover</div><h3>Clipper</h3><p>Work with source footage, identify moments worth developing, shape captions, and prepare clips for export. Source availability and permissions matter.</p></article>
 <article class="card"><div class="icon">▤</div><div class="tagline">03 / Organize</div><h3>Project Vault</h3><p>Keep creative work and saved projects organized in one place, making it easier to return to an idea and continue where you left off.</p></article>
@@ -161,7 +209,7 @@ footer .wrap{min-width:0}
 <div class="person"><div class="avatar">K</div><strong>Kyle</strong><span>Team Member</span></div>
 <div class="person"><div class="avatar">D</div><strong>Diego</strong><span>Team Member</span></div>
 </div></div></section>
-<section id="download"><div class="wrap"><div class="download-panel"><div class="download-content"><div class="eyebrow">Velocity Studio for Android</div><h2>Make room for your next big idea.</h2><p>Bring the creator workspace with you. Get the latest available Android APK from the official Velocity Studio GitHub release page.</p><div class="download-meta"><span class="meta-chip">ANDROID APK</span><span class="meta-chip">OFFICIAL RELEASE</span><span class="meta-chip">FREE TO DOWNLOAD</span></div><div class="download-actions"><a class="btn primary" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases/latest/download/velocity-studio.apk">⬇ Download Velocity Studio <span>↗</span></a><a class="btn" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases">View release details</a></div><p class="fineprint">Android may ask you to approve installation from your browser. Only install builds from the official project release page. Availability of features may vary by build; an internet connection is required for online features.</p></div></div></div></section>
+<section id="download"><div class="wrap"><div class="download-panel"><div class="download-content"><div class="eyebrow">Velocity Studio for Android</div><h2>Make room for your next big idea.</h2><p>Get the newest successfully published Android build. The download button below always points to the latest Velocity Studio release, so the website does not need a new APK link every time the app is updated.</p><div class="download-meta"><span class="meta-chip">ANDROID APK</span><span class="meta-chip">OFFICIAL RELEASE</span><span class="meta-chip">FREE TO DOWNLOAD</span></div><div class="download-actions"><a class="btn primary" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases/latest/download/velocity-studio.apk">⬇ Download Velocity Studio <span>↗</span></a><a class="btn" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases">View release details</a></div><p class="fineprint">This link is kept in sync with the latest published APK. Android may ask you to approve installation from your browser. Only install builds from the official project release page. Some features require an internet connection.</p></div></div></div></section>
 </main>
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span class="footer-brand">VELOCITY STUDIO</span><span>© <span id="year"></span> Velocity Studio. Keep moving forward.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
 <script>
