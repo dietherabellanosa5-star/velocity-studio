@@ -756,7 +756,11 @@ class VideoProcessingEngine(
 
     suspend fun saveVideoToGallery(context: Context, sourceMp4: File, title: String): Result<Uri> =
         withContext(Dispatchers.IO) {
+            var insertedUri: Uri? = null
             try {
+                if (!sourceMp4.isFile || sourceMp4.length() <= 0L) {
+                    throw IllegalStateException("The exported MP4 is missing or empty.")
+                }
                 val safeTitle = title.replace(Regex("[^a-zA-Z0-9 _-]"), "").take(48).ifBlank { "Velocity_Export" }
                 val values = ContentValues().apply {
                     put(MediaStore.Video.Media.DISPLAY_NAME, "${safeTitle}_${System.currentTimeMillis()}.mp4")
@@ -768,21 +772,32 @@ class VideoProcessingEngine(
                 }
                 val resolver = context.contentResolver
                 val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
-                    ?: return@withContext Result.failure(IllegalStateException("Unable to create MediaStore video entry."))
+                    ?: throw IllegalStateException("Unable to create MediaStore video entry.")
+                insertedUri = uri
 
-                resolver.openOutputStream(uri)?.use { out ->
-                    FileInputStream(sourceMp4).use { input ->
-                        input.copyTo(out)
-                    }
+                val output = resolver.openOutputStream(uri)
+                    ?: throw IllegalStateException("Android could not open the gallery output stream.")
+                output.use { out ->
+                    FileInputStream(sourceMp4).use { input -> input.copyTo(out) }
                 }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    values.clear()
-                    values.put(MediaStore.Video.Media.IS_PENDING, 0)
-                    resolver.update(uri, values, null, null)
+                    val publishValues = ContentValues().apply {
+                        put(MediaStore.Video.Media.IS_PENDING, 0)
+                    }
+                    val updatedRows = resolver.update(uri, publishValues, null, null)
+                    if (updatedRows <= 0) {
+                        throw IllegalStateException("Android could not publish the exported video in the gallery.")
+                    }
                 }
                 Result.success(uri)
             } catch (e: Exception) {
+                insertedUri?.let { uri ->
+                    try { context.contentResolver.delete(uri, null, null) }
+                    catch (cleanupError: Exception) {
+                        Log.w(TAG, "Failed to remove incomplete gallery entry", cleanupError)
+                    }
+                }
                 Log.e(TAG, "Failed saving MP4 to gallery", e)
                 Result.failure(e)
             }
