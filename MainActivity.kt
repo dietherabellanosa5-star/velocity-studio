@@ -186,6 +186,9 @@ object AppUiPreferences {
     private const val CONFIRM_DELETE = "confirm_delete"
     private const val KEEP_AWAKE = "keep_screen_awake"
     private const val START_CLIPPER = "start_in_clipper"
+    private const val NAV_ICONS = "show_workspace_icons"
+    private const val NAV_LABELS = "show_workspace_labels"
+    private const val REDUCE_MOTION = "reduce_motion"
 
     var compactLayout by mutableStateOf(false)
         private set
@@ -197,6 +200,12 @@ object AppUiPreferences {
         private set
     var startInClipper by mutableStateOf(true)
         private set
+    var showWorkspaceIcons by mutableStateOf(true)
+        private set
+    var showWorkspaceLabels by mutableStateOf(true)
+        private set
+    var reduceMotion by mutableStateOf(false)
+        private set
 
     fun initialize(context: Context) {
         val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -205,6 +214,9 @@ object AppUiPreferences {
         confirmDelete = p.getBoolean(CONFIRM_DELETE, true)
         keepScreenAwake = p.getBoolean(KEEP_AWAKE, false)
         startInClipper = p.getBoolean(START_CLIPPER, true)
+        showWorkspaceIcons = p.getBoolean(NAV_ICONS, true)
+        showWorkspaceLabels = p.getBoolean(NAV_LABELS, true)
+        reduceMotion = p.getBoolean(REDUCE_MOTION, false)
     }
 
     fun set(context: Context, key: String, value: Boolean) {
@@ -215,6 +227,9 @@ object AppUiPreferences {
             CONFIRM_DELETE -> confirmDelete = value
             KEEP_AWAKE -> keepScreenAwake = value
             START_CLIPPER -> startInClipper = value
+            NAV_ICONS -> showWorkspaceIcons = value
+            NAV_LABELS -> showWorkspaceLabels = value
+            REDUCE_MOTION -> reduceMotion = value
         }
     }
 
@@ -223,6 +238,9 @@ object AppUiPreferences {
     const val CONFIRM_DELETE_KEY = CONFIRM_DELETE
     const val KEEP_AWAKE_KEY = KEEP_AWAKE
     const val START_CLIPPER_KEY = START_CLIPPER
+    const val NAV_ICONS_KEY = NAV_ICONS
+    const val NAV_LABELS_KEY = NAV_LABELS
+    const val REDUCE_MOTION_KEY = REDUCE_MOTION
 }
 
 class MainActivity : ComponentActivity() {
@@ -368,6 +386,12 @@ private fun VelocitySettingsWorkspace() {
                 SettingsToggle("Keep screen awake", "Prevent your phone from sleeping while Velocity is open.", AppUiPreferences.keepScreenAwake, "settings_keep_awake") { AppUiPreferences.set(context, AppUiPreferences.KEEP_AWAKE_KEY, it) }
                 HorizontalDivider(color = CrispBorder)
                 SettingsToggle("Open Clipper on launch", "Start in the Clipper workspace whenever the app opens.", AppUiPreferences.startInClipper, "settings_start_clipper") { AppUiPreferences.set(context, AppUiPreferences.START_CLIPPER_KEY, it) }
+                HorizontalDivider(color = CrispBorder)
+                SettingsToggle("Show workspace icons", "Show or hide icons in the top workspace tabs.", AppUiPreferences.showWorkspaceIcons, "settings_nav_icons") { AppUiPreferences.set(context, AppUiPreferences.NAV_ICONS_KEY, it) }
+                HorizontalDivider(color = CrispBorder)
+                SettingsToggle("Show workspace labels", "Show or hide tab names to make the navigation more compact.", AppUiPreferences.showWorkspaceLabels, "settings_nav_labels") { AppUiPreferences.set(context, AppUiPreferences.NAV_LABELS_KEY, it) }
+                HorizontalDivider(color = CrispBorder)
+                SettingsToggle("Reduce animations", "Use simpler, faster workspace transitions.", AppUiPreferences.reduceMotion, "settings_reduce_motion") { AppUiPreferences.set(context, AppUiPreferences.REDUCE_MOTION_KEY, it) }
             }
         }
         item {
@@ -666,7 +690,7 @@ private fun StudioAdaptiveScaffold(
                     StudioWorkspace.entries.forEach { dest ->
                         val selected = dest == activeWorkspace
                         val tabScale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0.975f, animationSpec = tween(180), label = "tab_scale_" + dest.name)
-                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) DeepCyanContainer else Color(0xFF172231), animationSpec = tween(220), label = "tab_color_" + dest.name)
+                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFFF1F1F3) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
                         val label = when (dest) {
                             StudioWorkspace.CLIPPER -> "Clipper"
                             StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
@@ -682,23 +706,23 @@ private fun StudioAdaptiveScaffold(
                             contentColor = if (selected) IceBlue else CoolMutedGray,
                             border = BorderStroke(
                                 width = 1.dp,
-                                color = if (selected) ElectricLightBlue.copy(alpha = 0.8f) else CrispBorder
+                                color = if (selected) CrispBorderBright else CrispBorder
                             ),
-                            tonalElevation = if (selected) 5.dp else 0.dp,
-                            shadowElevation = if (selected) 3.dp else 0.dp
+                            tonalElevation = 0.dp,
+                            shadowElevation = 0.dp
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
                                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                             ) {
-                                Icon(
+                                if (AppUiPreferences.showWorkspaceIcons) Icon(
                                     imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                     contentDescription = null,
                                     tint = if (selected) ElectricLightBlue else CoolMutedGray,
                                     modifier = Modifier.height(18.dp)
                                 )
-                                Text(
+                                if (AppUiPreferences.showWorkspaceLabels) Text(
                                     text = label,
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
@@ -725,15 +749,15 @@ private fun StudioAdaptiveScaffold(
                 targetState = activeWorkspace,
                 transitionSpec = {
                     (androidx.compose.animation.fadeIn(
-                        animationSpec = androidx.compose.animation.core.tween(230)
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 230)
                     ) + androidx.compose.animation.slideInHorizontally(
-                        animationSpec = androidx.compose.animation.core.tween(260),
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 260),
                         initialOffsetX = { it / 14 }
                     )) togetherWith
                     (androidx.compose.animation.fadeOut(
-                        animationSpec = androidx.compose.animation.core.tween(150)
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 150)
                     ) + androidx.compose.animation.slideOutHorizontally(
-                        animationSpec = androidx.compose.animation.core.tween(190),
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 190),
                         targetOffsetX = { -it / 20 }
                     ))
                 },
