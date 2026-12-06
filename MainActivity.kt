@@ -250,7 +250,7 @@ class MainActivity : ComponentActivity() {
         AppUiPreferences.initialize(this)
 
         // STEP 1: Mandatory App Check setup with launch intent before any UI or ViewModels
-        configureAppCheck(this, intent)
+        configureAppCheck(this)
 
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(Color.White.toArgb(), Color.White.toArgb()),
