@@ -12,6 +12,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,6 +21,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,15 +39,10 @@ import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.FolderSpecial
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
@@ -473,19 +472,21 @@ private fun StudioAdaptiveScaffold(
     onSignOutClick: () -> Unit,
     content: @Composable () -> Unit
 ) {
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ObsidianBg)
-    ) {
-        val useRail = maxWidth >= 600.dp
-
-        Scaffold(
-            containerColor = ObsidianBg,
-            contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            topBar = {
+    Scaffold(
+        containerColor = ObsidianBg,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        topBar = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(ObsidianBg)
+            ) {
                 VelocityTopBar(
-                    workspaceTitle = when (activeWorkspace) { StudioWorkspace.AI_ASSISTANT -> "Velocity AI"; StudioWorkspace.SETTINGS -> "Settings & Feedback"; else -> stringResource(activeWorkspace.titleRes) },
+                    workspaceTitle = when (activeWorkspace) {
+                        StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
+                        StudioWorkspace.SETTINGS -> "Settings & Feedback"
+                        else -> stringResource(activeWorkspace.titleRes)
+                    },
                     userName = userName,
                     userEmail = userEmail,
                     userPhotoUrl = userPhotoUrl,
@@ -493,108 +494,90 @@ private fun StudioAdaptiveScaffold(
                     onSignInClick = onSignInClick,
                     onSignOutClick = onSignOutClick
                 )
-            },
-            bottomBar = {
-                if (!useRail) {
-                    NavigationBar(
-                        containerColor = ElevatedSlate,
-                        contentColor = IceBlue,
-                        modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
-                    ) {
-                        StudioWorkspace.entries.forEach { dest ->
-                            val selected = dest == activeWorkspace
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { onSelectWorkspace(dest) },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = stringResource(dest.navLabelRes)
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = when (dest) { StudioWorkspace.AI_ASSISTANT -> "AI"; StudioWorkspace.SETTINGS -> "Settings"; else -> stringResource(dest.navLabelRes) },
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
-                                },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = ElectricLightBlue,
-                                    selectedTextColor = IceBlue,
-                                    indicatorColor = DeepCyanContainer,
-                                    unselectedIconColor = CoolMutedGray,
-                                    unselectedTextColor = CoolMutedGray
-                                ),
-                                modifier = Modifier.testTag("nav_bar_${dest.name.lowercase()}")
-                            )
-                        }
-                    }
-                }
-            }
-        ) { innerPadding ->
-            if (useRail) {
+
                 Row(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
+                        .fillMaxWidth()
+                        .background(ElevatedSlate)
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(9.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                 ) {
-                    NavigationRail(
-                        containerColor = ElevatedSlate,
-                        contentColor = IceBlue,
-                        modifier = Modifier.fillMaxHeight()
-                    ) {
-                        StudioWorkspace.entries.forEach { dest ->
-                            val selected = dest == activeWorkspace
-                            NavigationRailItem(
-                                selected = selected,
-                                onClick = { onSelectWorkspace(dest) },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = stringResource(dest.navLabelRes)
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = stringResource(dest.navLabelRes),
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
-                                },
-                                colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = ElectricLightBlue,
-                                    selectedTextColor = IceBlue,
-                                    indicatorColor = DeepCyanContainer,
-                                    unselectedIconColor = CoolMutedGray,
-                                    unselectedTextColor = CoolMutedGray
-                                ),
-                                modifier = Modifier.testTag("nav_rail_${dest.name.lowercase()}")
-                            )
+                    StudioWorkspace.entries.forEach { dest ->
+                        val selected = dest == activeWorkspace
+                        val label = when (dest) {
+                            StudioWorkspace.CLIPPER -> "Clipper"
+                            StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
+                            StudioWorkspace.PROJECT_VAULT -> "Project Vault"
+                            StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
+                            StudioWorkspace.SETTINGS -> "Settings"
+                        }
+                        Surface(
+                            onClick = { onSelectWorkspace(dest) },
+                            modifier = Modifier.testTag("nav_tab_${dest.name.lowercase()}"),
+                            shape = RoundedCornerShape(14.dp),
+                            color = if (selected) DeepCyanContainer else Color(0xFF172231),
+                            contentColor = if (selected) IceBlue else CoolMutedGray,
+                            border = BorderStroke(
+                                width = 1.dp,
+                                color = if (selected) ElectricLightBlue.copy(alpha = 0.8f) else CrispBorder
+                            ),
+                            tonalElevation = if (selected) 5.dp else 0.dp,
+                            shadowElevation = if (selected) 3.dp else 0.dp
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                                    contentDescription = null,
+                                    tint = if (selected) ElectricLightBlue else CoolMutedGray,
+                                    modifier = Modifier.height(18.dp)
+                                )
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) CrispWhite else CoolMutedGray
+                                )
+                            }
                         }
                     }
-                    VerticalDivider(color = CrispBorder, thickness = 1.dp)
-                    Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                        androidx.compose.animation.AnimatedContent(
-                            targetState = activeWorkspace,
-                            transitionSpec = {
-                                androidx.compose.animation.fadeIn(
-                                    animationSpec = androidx.compose.animation.core.tween(190)
-                                ) togetherWith androidx.compose.animation.fadeOut(
-                                    animationSpec = androidx.compose.animation.core.tween(130)
-                                )
-                            },
-                            label = "workspace_transition"
-                        ) { content() }
-                    }
                 }
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                ) {
-                    androidx.compose.animation.AnimatedContent(targetState = activeWorkspace, label = "workspace_transition") { content() }
-                }
+                androidx.compose.material3.HorizontalDivider(
+                    color = CrispBorder.copy(alpha = 0.75f),
+                    thickness = 1.dp
+                )
             }
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+        ) {
+            androidx.compose.animation.AnimatedContent(
+                targetState = activeWorkspace,
+                transitionSpec = {
+                    (androidx.compose.animation.fadeIn(
+                        animationSpec = androidx.compose.animation.core.tween(230)
+                    ) + androidx.compose.animation.slideInHorizontally(
+                        animationSpec = androidx.compose.animation.core.tween(260),
+                        initialOffsetX = { it / 14 }
+                    )) togetherWith
+                    (androidx.compose.animation.fadeOut(
+                        animationSpec = androidx.compose.animation.core.tween(150)
+                    ) + androidx.compose.animation.slideOutHorizontally(
+                        animationSpec = androidx.compose.animation.core.tween(190),
+                        targetOffsetX = { -it / 20 }
+                    ))
+                },
+                label = "workspace_transition"
+            ) { content() }
         }
     }
 }
