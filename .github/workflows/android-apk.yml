@@ -204,6 +204,14 @@ jobs:
           KEY_PASSWORD: android
         run: gradle :app:assembleDebug --stacktrace
 
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: velocity-studio-debug-apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Prepare production signing keystore
         env:
           VELOCITY_KEYSTORE_BASE64: ${{ secrets.VELOCITY_KEYSTORE_BASE64 }}
@@ -277,10 +285,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: velocity-studio-debug-apk
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
