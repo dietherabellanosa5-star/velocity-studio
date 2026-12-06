@@ -221,6 +221,79 @@ jobs:
           KEY_PASSWORD: android
         run: gradle :app:assembleDebug --stacktrace
 
+      - name: Prepare production signing keystore
+        env:
+          VELOCITY_KEYSTORE_BASE64: ${{ secrets.VELOCITY_KEYSTORE_BASE64 }}
+          VELOCITY_KEYSTORE_PASSWORD: ${{ secrets.VELOCITY_KEYSTORE_PASSWORD }}
+          VELOCITY_KEY_ALIAS: ${{ secrets.VELOCITY_KEY_ALIAS }}
+          VELOCITY_KEY_PASSWORD: ${{ secrets.VELOCITY_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$VELOCITY_KEYSTORE_BASE64"
+          test -n "$VELOCITY_KEYSTORE_PASSWORD"
+          test -n "$VELOCITY_KEY_ALIAS"
+          test -n "$VELOCITY_KEY_PASSWORD"
+          printf '%s' "$VELOCITY_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/velocity-release.jks"
+          chmod 600 "$RUNNER_TEMP/velocity-release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/velocity-release.jks" \
+            -storepass:env VELOCITY_KEYSTORE_PASSWORD \
+            -alias "$VELOCITY_KEY_ALIAS" >/dev/null
+          echo "Production keystore decoded and alias verified."
+
+      - name: Configure production APK signing
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          VELOCITY_KEYSTORE_PATH: ${{ runner.temp }}/velocity-release.jks
+        run: |
+          cat >> app/build.gradle.kts <<'EOF'
+
+          // Injected by the protected GitHub Actions release workflow.
+          android {
+              signingConfigs {
+                  create("velocityProduction") {
+                      storeFile = file(System.getenv("VELOCITY_KEYSTORE_PATH")!!)
+                      storePassword = System.getenv("VELOCITY_KEYSTORE_PASSWORD")!!
+                      keyAlias = System.getenv("VELOCITY_KEY_ALIAS")!!
+                      keyPassword = System.getenv("VELOCITY_KEY_PASSWORD")!!
+                  }
+              }
+              buildTypes {
+                  getByName("release") {
+                      signingConfig = signingConfigs.getByName("velocityProduction")
+                  }
+              }
+          }
+          EOF
+
+      - name: Build production-signed APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          VELOCITY_KEYSTORE_PATH: ${{ runner.temp }}/velocity-release.jks
+          VELOCITY_KEYSTORE_PASSWORD: ${{ secrets.VELOCITY_KEYSTORE_PASSWORD }}
+          VELOCITY_KEY_ALIAS: ${{ secrets.VELOCITY_KEY_ALIAS }}
+          VELOCITY_KEY_PASSWORD: ${{ secrets.VELOCITY_KEY_PASSWORD }}
+        run: gradle :app:assembleRelease --stacktrace
+
+      - name: Verify production APK signature
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/release -type f -name '*.apk' -print -quit)"
+          test -n "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          mkdir -p "$GITHUB_WORKSPACE/release-output"
+          cp "$APK" "$GITHUB_WORKSPACE/release-output/velocity-studio.apk"
+
+      - name: Upload production release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: velocity-studio-release-apk
+          path: release-output/velocity-studio.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
