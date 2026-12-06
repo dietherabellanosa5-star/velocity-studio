@@ -274,6 +274,18 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose --print-certs "$APK"
+          CERT_SHA256="$("$APKSIGNER" verify --print-certs "$APK" | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1)"
+          if [ -z "$CERT_SHA256" ]; then
+            echo "Could not extract the production signing SHA-256 fingerprint."
+            exit 1
+          fi
+          {
+            echo "## Production signing certificate"
+            echo ""
+            echo "- Package: com.aistudio.velocitystudio.kxqmpz"
+            echo "- SHA-256: $CERT_SHA256"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Production SHA-256 fingerprint recorded in the workflow summary."
           mkdir -p "$GITHUB_WORKSPACE/release-output"
           cp "$APK" "$GITHUB_WORKSPACE/release-output/velocity-studio.apk"
 
