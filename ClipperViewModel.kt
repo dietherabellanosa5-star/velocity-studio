@@ -431,7 +431,7 @@ class ClipperViewModel(
         if (localSource.isNullOrBlank() || !File(localSource).exists()) {
             _uiState.update {
                 it.copy(
-                    errorMessage = "Attach a local MP4/MOV video (or use a direct playable stream) to physically render and burn captions into an MP4 file."
+                    errorMessage = "This link can be analyzed, but it is not an exportable video file. Import an MP4/MOV copy that you own or have permission to use, then export your edited clip."
                 )
             }
             return
