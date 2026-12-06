@@ -572,7 +572,17 @@ private fun StudioAdaptiveScaffold(
                     }
                     VerticalDivider(color = CrispBorder, thickness = 1.dp)
                     Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                        androidx.compose.animation.AnimatedContent(targetState = activeWorkspace, label = "workspace_transition") { content() }
+                        androidx.compose.animation.AnimatedContent(
+                            targetState = activeWorkspace,
+                            transitionSpec = {
+                                androidx.compose.animation.fadeIn(
+                                    animationSpec = androidx.compose.animation.core.tween(190)
+                                ) togetherWith androidx.compose.animation.fadeOut(
+                                    animationSpec = androidx.compose.animation.core.tween(130)
+                                )
+                            },
+                            label = "workspace_transition"
+                        ) { content() }
                     }
                 }
             } else {

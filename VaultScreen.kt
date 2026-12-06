@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -153,6 +154,7 @@ fun VaultScreen(
     val projectsState by viewModel.projectsState.collectAsStateWithLifecycle()
     val actionMsg by viewModel.actionMessage.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val compactLayout = LocalConfiguration.current.screenWidthDp < 380
 
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -166,7 +168,7 @@ fun VaultScreen(
             modifier = Modifier
                 .widthIn(max = 760.dp)
                 .fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = if (compactLayout) 12.dp else 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
