@@ -195,6 +195,48 @@ test("Owner can create, list, update, and delete studioProjects", async () => {
   await assertSucceeds(projRef.delete());
 });
 
+test("All app-supported caption, voice, and visual presets are accepted", async () => {
+  const db = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const projectRef = db.collection("users").doc(ALICE_UID).collection("studioProjects");
+  const clipRef = db.collection("users").doc(ALICE_UID).collection("clips");
+
+  const visualStyles = [
+    "BLOCKY_3D", "STICKMAN_2D", "STORY_SPLIT", "DARK_ANIME", "STYLIZED_3D",
+    "CINEMATIC_AI_STORY", "REALISTIC_FILM", "ILLUSTRATED_STORY", "COMIC_MOTION",
+    "CLAY_STOP_MOTION", "PAPER_CUTOUT", "NARRATED_ANIMATED_STORY", "LOW_POLY_3D",
+    "TOON_PUPPETS", "BATTLE_3D", "STICK_FIGURES", "FLAT_GLOW", "HD_2D_PIXEL",
+    "THREE_D_MAP", "GLOSSY_SPACE", "SKETCHBOOK"
+  ];
+  const voicePersonas = [
+    "ENERGETIC_MALE", "DEEP_STORYTELLER", "CASUAL_GENZ", "CINEMATIC_TRAILER",
+    "WARM_FRIENDLY", "BRIGHT_EXPRESSIVE", "DOCUMENTARY", "MYSTERY_SUSPENSE",
+    "PUNCHY_SHORTS"
+  ];
+  const captionStyles = [
+    "VELOCITY_ICE", "HORMOZI_PUNCH", "FROSTED_GLASS", "KARAOKE_BOUNCE",
+    "MINIMAL_CLEAN", "CREATOR_POP", "NEON_OUTLINE", "COMIC_IMPACT"
+  ];
+
+  for (const [index, visualStyle] of visualStyles.entries()) {
+    await assertSucceeds(projectRef.doc(`visual_${index}`).set(
+      buildStudioProjectPayload(ALICE_UID, { visualStyle })
+    ));
+  }
+  for (const [index, voicePersona] of voicePersonas.entries()) {
+    await assertSucceeds(projectRef.doc(`voice_${index}`).set(
+      buildStudioProjectPayload(ALICE_UID, { voicePersona })
+    ));
+  }
+  for (const [index, captionStyle] of captionStyles.entries()) {
+    await assertSucceeds(projectRef.doc(`project_caption_${index}`).set(
+      buildStudioProjectPayload(ALICE_UID, { captionStyle })
+    ));
+    await assertSucceeds(clipRef.doc(`clip_caption_${index}`).set(
+      buildClipPayload(ALICE_UID, { captionStyle })
+    ));
+  }
+});
+
 test("Cross-user access to clips and studioProjects is strictly denied", async () => {
   await testEnv.withSecurityRulesDisabled(async (ctx) => {
     const adminDb = ctx.firestore();
