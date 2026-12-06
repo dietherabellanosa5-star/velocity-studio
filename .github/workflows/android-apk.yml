@@ -82,6 +82,27 @@ jobs:
           RES="$PROJECT_DIR/app/src/main/res"
           install -D -m 0644 "$GITHUB_WORKSPACE/ic_launcher_foreground.xml" "$RES/drawable/ic_launcher_foreground.xml"
           install -D -m 0644 "$GITHUB_WORKSPACE/ic_launcher_background.xml" "$RES/drawable/ic_launcher_background.xml"
+          # Android launcher icons are resolved from mipmap resources, not drawable/.
+          mkdir -p "$RES/mipmap-anydpi-v26" "$RES/mipmap-anydpi"
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'ICON'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          ICON
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          cat > "$RES/mipmap-anydpi/ic_launcher.xml" <<'ICON'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z" />
+              <path android:fillColor="#55DFFF" android:fillType="evenOdd"
+                  android:pathData="M5,13 L29,22 L37,42 L23,35 L56,68 L49,77 Z M16,22 L30,27 L32,32 L11,18 Z M103,13 L79,22 L71,42 L85,35 L52,68 L59,77 Z M92,22 L78,27 L76,32 L97,18 Z M26,8 L47,17 L64,59 L56,75 L37,27 L31,24 Z M34,18 L42,22 L56,57 L55,61 L42,27 L35,24 Z M82,8 L61,17 L44,59 L52,75 L71,27 L77,24 Z M74,18 L66,22 L52,57 L53,61 L66,27 L73,24 Z M39,61 L54,76 L69,61 L54,104 Z M48,72 L54,78 L60,72 L54,91 Z" />
+          </vector>
+          ICON
+          cp "$RES/mipmap-anydpi/ic_launcher.xml" "$RES/mipmap-anydpi/ic_launcher_round.xml"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           if ! grep -q "android.permission.ACCESS_NETWORK_STATE" "$MANIFEST"; then
             sed -i '/<application/i\    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />' "$MANIFEST"
