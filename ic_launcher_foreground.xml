@@ -4,38 +4,20 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-
-    <!-- Centered safe-area artwork: fits Android's adaptive launcher icon mask without clipping. -->
-    <group
-        android:scaleX="0.68"
-        android:scaleY="0.68"
-        android:translateX="17.28"
-        android:translateY="17.28">
-
-        <!-- Original angular outer wings -->
-        <path
-            android:fillColor="#55DFFF"
-            android:fillType="evenOdd"
-            android:pathData="M5,13 L29,22 L37,42 L23,35 L56,68 L49,77 Z M16,22 L30,27 L32,32 L11,18 Z" />
-        <path
-            android:fillColor="#55DFFF"
-            android:fillType="evenOdd"
-            android:pathData="M103,13 L79,22 L71,42 L85,35 L52,68 L59,77 Z M92,22 L78,27 L76,32 L97,18 Z" />
-
-        <!-- Tall folded inner strokes and central V -->
-        <path
-            android:fillColor="#55DFFF"
-            android:fillType="evenOdd"
-            android:pathData="M26,8 L47,17 L64,59 L56,75 L37,27 L31,24 Z M34,18 L42,22 L56,57 L55,61 L42,27 L35,24 Z" />
-        <path
-            android:fillColor="#55DFFF"
-            android:fillType="evenOdd"
-            android:pathData="M82,8 L61,17 L44,59 L52,75 L71,27 L77,24 Z M74,18 L66,22 L52,57 L53,61 L66,27 L73,24 Z" />
-
+    <!-- White Velocity emblem, centered in the adaptive-icon safe zone. -->
+    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="15.12" android:translateY="15.12">
+        <!-- Angular outer wings -->
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M8,18 L29,25 L37,43 L23,35 L54,68 L64,84 L54,75 L44,84 Z" />
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M100,18 L79,25 L71,43 L85,35 L54,68 L44,84 L54,75 L64,84 Z" />
+        <!-- Distinct tall V-shaped crown, with a clean black inner channel -->
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M27,8 L45,16 L54,51 L63,16 L81,8 L67,50 L54,70 L41,50 Z
+                              M37,20 L44,24 L54,57 L64,24 L71,20 L61,52 L54,63 L47,52 Z" />
         <!-- Lower pointed V tail -->
-        <path
-            android:fillColor="#55DFFF"
-            android:fillType="evenOdd"
-            android:pathData="M39,61 L54,76 L69,61 L54,104 Z M48,72 L54,78 L60,72 L54,91 Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M40,62 L54,76 L68,62 L54,104 Z
+                              M48,72 L54,78 L60,72 L54,91 Z" />
     </group>
 </vector>
