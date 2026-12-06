@@ -113,6 +113,7 @@ import com.example.ui.studio.StudioViewModel
 import com.example.ui.theme.CoolMutedGray
 import com.example.ui.theme.CrispWhite
 import com.example.ui.theme.CrispBorder
+import com.example.ui.theme.CrispBorderBright
 import com.example.ui.theme.DeepCyanContainer
 import com.example.ui.theme.ElectricLightBlue
 import com.example.ui.theme.ElevatedSlate
