@@ -1,6 +1,8 @@
 package com.example
 
 import android.os.Bundle
+import android.app.Activity
+import android.view.WindowManager
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -49,9 +51,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -168,9 +172,58 @@ internal fun FirebaseAuth.authStateFlow(): Flow<FirebaseUser?> = callbackFlow {
     awaitClose { removeAuthStateListener(listener) }
 }
 
+
+/** Persisted app preferences shared by the Settings screen and the workspaces. */
+object AppUiPreferences {
+    private const val FILE = "velocity_ui_preferences"
+    private const val COMPACT = "compact_layout"
+    private const val QUEUE = "show_processing_queue"
+    private const val CONFIRM_DELETE = "confirm_delete"
+    private const val KEEP_AWAKE = "keep_screen_awake"
+    private const val START_CLIPPER = "start_in_clipper"
+
+    var compactLayout by mutableStateOf(false)
+        private set
+    var showProcessingQueue by mutableStateOf(true)
+        private set
+    var confirmDelete by mutableStateOf(true)
+        private set
+    var keepScreenAwake by mutableStateOf(false)
+        private set
+    var startInClipper by mutableStateOf(true)
+        private set
+
+    fun initialize(context: Context) {
+        val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        compactLayout = p.getBoolean(COMPACT, false)
+        showProcessingQueue = p.getBoolean(QUEUE, true)
+        confirmDelete = p.getBoolean(CONFIRM_DELETE, true)
+        keepScreenAwake = p.getBoolean(KEEP_AWAKE, false)
+        startInClipper = p.getBoolean(START_CLIPPER, true)
+    }
+
+    fun set(context: Context, key: String, value: Boolean) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(key, value).apply()
+        when (key) {
+            COMPACT -> compactLayout = value
+            QUEUE -> showProcessingQueue = value
+            CONFIRM_DELETE -> confirmDelete = value
+            KEEP_AWAKE -> keepScreenAwake = value
+            START_CLIPPER -> startInClipper = value
+        }
+    }
+
+    const val COMPACT_KEY = COMPACT
+    const val QUEUE_KEY = QUEUE
+    const val CONFIRM_DELETE_KEY = CONFIRM_DELETE
+    const val KEEP_AWAKE_KEY = KEEP_AWAKE
+    const val START_CLIPPER_KEY = START_CLIPPER
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppUiPreferences.initialize(this)
 
         // STEP 1: Mandatory App Check setup with launch intent before any UI or ViewModels
         configureAppCheck(this, intent)
@@ -182,6 +235,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             VelocityStudioTheme {
+                SideEffect {
+                    if (AppUiPreferences.keepScreenAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
                 Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
                     AppNavigation()
                     VelocityLaunchOverlay()
@@ -281,26 +338,71 @@ private fun VelocityAiWorkspace() {
 private fun VelocitySettingsWorkspace() {
     val context = LocalContext.current
     var feedback by remember { mutableStateOf("") }
-    Column(modifier = androidx.compose.ui.Modifier.fillMaxSize().padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp)) {
-        Text("SETTINGS & FEEDBACK", style = MaterialTheme.typography.headlineMedium, color = CrispWhite, fontWeight = FontWeight.Black)
-        Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), shape = RoundedCornerShape(16.dp)) {
-            Column(Modifier.padding(18.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-                Text("VELOCITY STUDIO", color = ElectricLightBlue, fontWeight = FontWeight.Bold)
-                Text("Creator workspace • Android", color = CrispWhite)
-                Text("An internet connection is required to enter the app. Keep the app updated from the official Velocity download page.", color = CoolMutedGray)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp)
+    ) {
+        item {
+            Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
+                Text("SETTINGS", style = MaterialTheme.typography.headlineMedium, color = CrispWhite, fontWeight = FontWeight.Black)
+                Text("Make your workspace work the way you do.", color = CoolMutedGray, style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), shape = RoundedCornerShape(16.dp)) {
-            Column(Modifier.padding(18.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
-                Text("SEND FEEDBACK", color = CrispWhite, fontWeight = FontWeight.Bold)
-                Text("Tell the Velocity team about a bug or suggest an improvement.", color = CoolMutedGray)
-                OutlinedTextField(value = feedback, onValueChange = { feedback = it.take(2500) }, modifier = Modifier.fillMaxWidth(), minLines = 4, placeholder = { Text("Describe your feedback…") })
+        item {
+            SettingsGroup("WORKSPACE APPEARANCE", "Layout preferences") {
+                SettingsToggle("Compact layout", "Tighter spacing and more content on screen.", AppUiPreferences.compactLayout, "settings_compact") { AppUiPreferences.set(context, AppUiPreferences.COMPACT_KEY, it) }
+                HorizontalDivider(color = CrispBorder)
+                SettingsToggle("Show processing queue", "Display the Auto Studio queue while creating videos.", AppUiPreferences.showProcessingQueue, "settings_queue") { AppUiPreferences.set(context, AppUiPreferences.QUEUE_KEY, it) }
+            }
+        }
+        item {
+            SettingsGroup("WORKFLOW", "Behavior and convenience") {
+                SettingsToggle("Confirm before deleting", "Ask before permanently removing a saved clip or project.", AppUiPreferences.confirmDelete, "settings_confirm_delete") { AppUiPreferences.set(context, AppUiPreferences.CONFIRM_DELETE_KEY, it) }
+                HorizontalDivider(color = CrispBorder)
+                SettingsToggle("Keep screen awake", "Prevent your phone from sleeping while Velocity is open.", AppUiPreferences.keepScreenAwake, "settings_keep_awake") { AppUiPreferences.set(context, AppUiPreferences.KEEP_AWAKE_KEY, it) }
+                HorizontalDivider(color = CrispBorder)
+                SettingsToggle("Open Clipper on launch", "Start in the Clipper workspace whenever the app opens.", AppUiPreferences.startInClipper, "settings_start_clipper") { AppUiPreferences.set(context, AppUiPreferences.START_CLIPPER_KEY, it) }
+            }
+        }
+        item {
+            SettingsGroup("ABOUT VELOCITY", "Your creator workspace") {
+                Text("Velocity Studio", color = CrispWhite, fontWeight = FontWeight.Bold)
+                Text("Clipping • Video automation • AI assistant • Project vault", color = CoolMutedGray, style = MaterialTheme.typography.bodySmall)
+                Text("Your settings are saved on this device.", color = CoolMutedGray, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        item {
+            SettingsGroup("SEND FEEDBACK", "Report a bug or suggest an improvement") {
+                OutlinedTextField(value = feedback, onValueChange = { feedback = it.take(2500) }, modifier = Modifier.fillMaxWidth(), minLines = 3, placeholder = { Text("Describe your feedback…") })
                 Button(onClick = {
                     val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_SUBJECT, "Velocity Studio feedback"); putExtra(Intent.EXTRA_TEXT, feedback.trim()) }
                     context.startActivity(Intent.createChooser(send, "Send Velocity feedback"))
                 }, enabled = feedback.isNotBlank(), colors = ButtonDefaults.buttonColors(containerColor = ElectricLightBlue, contentColor = ObsidianBg)) { Text("Share feedback", fontWeight = FontWeight.Bold) }
             }
         }
+    }
+}
+
+@Composable
+private fun SettingsGroup(title: String, subtitle: String, content: @Composable Column.() -> Unit) {
+    Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), border = BorderStroke(1.dp, CrispBorder), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+            Text(title, color = ElectricLightBlue, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
+            Text(subtitle, color = CoolMutedGray, style = MaterialTheme.typography.bodySmall)
+            content()
+        }
+    }
+}
+
+@Composable
+private fun SettingsToggle(title: String, description: String, checked: Boolean, tag: String, onCheckedChange: (Boolean) -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(2.dp)) {
+            Text(title, color = CrispWhite, fontWeight = FontWeight.SemiBold)
+            Text(description, color = CoolMutedGray, style = MaterialTheme.typography.bodySmall)
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = Modifier.testTag(tag))
     }
 }
 
@@ -347,7 +449,7 @@ private fun GuestStudioShell(
     onRequireSignIn: (String) -> Unit
 ) {
     val context = LocalContext.current
-    var activeWorkspace by rememberSaveable { mutableStateOf(StudioWorkspace.CLIPPER) }
+    var activeWorkspace by rememberSaveable { mutableStateOf(if (AppUiPreferences.startInClipper) StudioWorkspace.CLIPPER else StudioWorkspace.AUTOMATION_STUDIO) }
 
     if (activeWorkspace != StudioWorkspace.CLIPPER) {
         BackHandler { activeWorkspace = StudioWorkspace.CLIPPER }

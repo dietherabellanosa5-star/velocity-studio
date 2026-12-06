@@ -74,6 +74,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.AppUiPreferences
 import com.example.data.media.VideoProcessingEngine
 import com.example.data.model.CaptionStyle
 import com.example.data.model.CreationMode
@@ -106,7 +107,7 @@ fun StudioScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val compactLayout = LocalConfiguration.current.screenWidthDp < 380
+    val compactLayout = AppUiPreferences.compactLayout || LocalConfiguration.current.screenWidthDp < 380
 
     Box(
         modifier = modifier
@@ -137,7 +138,7 @@ fun StudioScreen(
                 }
             }
 
-            item {
+            if (AppUiPreferences.showProcessingQueue) item {
                 ProcessingQueuePanel(
                     title = "AUTO STUDIO PROCESSING QUEUE",
                     active = state.isGeneratingScript || state.isRenderingMp4,

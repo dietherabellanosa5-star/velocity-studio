@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MovieCreation
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -61,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.AppUiPreferences
 import com.example.data.media.VideoProcessingEngine
 import com.example.data.model.CaptionStyle
 import com.example.data.model.SavedClip
@@ -154,10 +156,21 @@ fun VaultScreen(
     val projectsState by viewModel.projectsState.collectAsStateWithLifecycle()
     val actionMsg by viewModel.actionMessage.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val compactLayout = LocalConfiguration.current.screenWidthDp < 380
+    val compactLayout = AppUiPreferences.compactLayout || LocalConfiguration.current.screenWidthDp < 380
 
     var selectedTab by remember { mutableIntStateOf(0) }
+    var pendingDelete by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var pendingDeleteLabel by remember { mutableStateOf("") }
 
+    if (pendingDelete != null) {
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Delete permanently?") },
+            text = { Text("Are you sure you want to delete $pendingDeleteLabel? This cannot be undone.") },
+            confirmButton = { TextButton(onClick = { pendingDelete?.invoke(); pendingDelete = null }) { Text("Delete", color = CrimsonError) } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text("Cancel") } }
+        )
+    }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -271,7 +284,7 @@ fun VaultScreen(
                                         }
                                         context.startActivity(Intent.createChooser(intent, "Share Clip MP4"))
                                     },
-                                    onDelete = { viewModel.deleteClip(clip.id) }
+                                    onDelete = { if (AppUiPreferences.confirmDelete) { pendingDelete = { viewModel.deleteClip(clip.id) }; pendingDeleteLabel = "this saved clip" } else viewModel.deleteClip(clip.id) }
                                 )
                             }
                         }
@@ -314,7 +327,7 @@ fun VaultScreen(
                                         }
                                         context.startActivity(Intent.createChooser(intent, "Share Studio Video"))
                                     },
-                                    onDelete = { viewModel.deleteProject(project.id) }
+                                    onDelete = { if (AppUiPreferences.confirmDelete) { pendingDelete = { viewModel.deleteProject(project.id) }; pendingDeleteLabel = "this project" } else viewModel.deleteProject(project.id) }
                                 )
                             }
                         }
