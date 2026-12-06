@@ -18,6 +18,7 @@ on:
       - "MainActivity.kt"
       - "AppCheckConfig.kt"
       - "StudioScreen.kt"
+      - "VaultScreen.kt"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
