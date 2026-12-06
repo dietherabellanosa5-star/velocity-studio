@@ -154,7 +154,7 @@ jobs:
           text = "\\n".join(
               line for line in text.splitlines()
               if 'implementation("com.google.firebase:firebase-appcheck-playintegrity")' not in line
-              and 'debugImplementation("com.google.firebase:firebase-appcheck-debug")' not in line
+              and 'implementation("com.google.firebase:firebase-appcheck-debug")' not in line
               and 'releaseImplementation("com.google.firebase:firebase-appcheck-playintegrity")' not in line
           ) + "\\n"
           if "dependencies {" not in text:
