@@ -32,7 +32,13 @@
           "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
         }
       },
-      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
     },
     "SavedClip": {
       "title": "SavedClip",
@@ -49,7 +55,12 @@
         },
         "sourcePlatform": {
           "type": "string",
-          "enum": ["YOUTUBE", "TIKTOK", "INSTAGRAM", "LOCAL_UPLOAD"],
+          "enum": [
+            "YOUTUBE",
+            "TIKTOK",
+            "INSTAGRAM",
+            "LOCAL_UPLOAD"
+          ],
           "description": "Validated source platform or local upload."
         },
         "sourceUrl": {
@@ -78,7 +89,16 @@
         },
         "captionStyle": {
           "type": "string",
-          "enum": ["VELOCITY_ICE", "HORMOZI_PUNCH", "FROSTED_GLASS", "KARAOKE_BOUNCE"],
+          "enum": [
+            "VELOCITY_ICE",
+            "HORMOZI_PUNCH",
+            "FROSTED_GLASS",
+            "KARAOKE_BOUNCE",
+            "MINIMAL_CLEAN",
+            "CREATOR_POP",
+            "NEON_OUTLINE",
+            "COMIC_IMPACT"
+          ],
           "description": "Selected caption preset."
         },
         "captionsEnabled": {
@@ -139,7 +159,10 @@
         },
         "mode": {
           "type": "string",
-          "enum": ["IDEA_TO_VIDEO", "REMIX_FROM_LINK"],
+          "enum": [
+            "IDEA_TO_VIDEO",
+            "REMIX_FROM_LINK"
+          ],
           "description": "Creation mode."
         },
         "promptText": {
@@ -152,7 +175,10 @@
         },
         "aspectRatio": {
           "type": "string",
-          "enum": ["PORTRAIT_9_16", "LANDSCAPE_16_9"],
+          "enum": [
+            "PORTRAIT_9_16",
+            "LANDSCAPE_16_9"
+          ],
           "description": "Output aspect ratio."
         },
         "targetDurationSec": {
@@ -161,17 +187,58 @@
         },
         "voicePersona": {
           "type": "string",
-          "enum": ["ENERGETIC_MALE", "DEEP_STORYTELLER", "CASUAL_GENZ"],
+          "enum": [
+            "ENERGETIC_MALE",
+            "DEEP_STORYTELLER",
+            "CASUAL_GENZ",
+            "CINEMATIC_TRAILER",
+            "WARM_FRIENDLY",
+            "BRIGHT_EXPRESSIVE",
+            "DOCUMENTARY",
+            "MYSTERY_SUSPENSE",
+            "PUNCHY_SHORTS"
+          ],
           "description": "Selected voiceover persona."
         },
         "visualStyle": {
           "type": "string",
-          "enum": ["BLOCKY_3D", "STICKMAN_2D", "STORY_SPLIT", "DARK_ANIME", "STYLIZED_3D"],
+          "enum": [
+            "BLOCKY_3D",
+            "STICKMAN_2D",
+            "STORY_SPLIT",
+            "DARK_ANIME",
+            "STYLIZED_3D",
+            "CINEMATIC_AI_STORY",
+            "REALISTIC_FILM",
+            "ILLUSTRATED_STORY",
+            "COMIC_MOTION",
+            "CLAY_STOP_MOTION",
+            "PAPER_CUTOUT",
+            "NARRATED_ANIMATED_STORY",
+            "LOW_POLY_3D",
+            "TOON_PUPPETS",
+            "BATTLE_3D",
+            "STICK_FIGURES",
+            "FLAT_GLOW",
+            "HD_2D_PIXEL",
+            "THREE_D_MAP",
+            "GLOSSY_SPACE",
+            "SKETCHBOOK"
+          ],
           "description": "Selected visual style preset."
         },
         "captionStyle": {
           "type": "string",
-          "enum": ["VELOCITY_ICE", "HORMOZI_PUNCH", "FROSTED_GLASS", "KARAOKE_BOUNCE"],
+          "enum": [
+            "VELOCITY_ICE",
+            "HORMOZI_PUNCH",
+            "FROSTED_GLASS",
+            "KARAOKE_BOUNCE",
+            "MINIMAL_CLEAN",
+            "CREATOR_POP",
+            "NEON_OUTLINE",
+            "COMIC_IMPACT"
+          ],
           "description": "Selected caption preset."
         },
         "scenes": {
@@ -211,15 +278,21 @@
   },
   "firestore": {
     "/users/{userId}": {
-      "schema": { "$ref": "#/entities/UserProfile" },
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
       "description": "Per-user profile document isolated by Firebase Auth UID."
     },
     "/users/{userId}/clips/{clipId}": {
-      "schema": { "$ref": "#/entities/SavedClip" },
+      "schema": {
+        "$ref": "#/entities/SavedClip"
+      },
       "description": "User-isolated AI Video Clipper saved clips."
     },
     "/users/{userId}/studioProjects/{projectId}": {
-      "schema": { "$ref": "#/entities/StudioProject" },
+      "schema": {
+        "$ref": "#/entities/StudioProject"
+      },
       "description": "User-isolated YouTube Automation Studio projects."
     }
   }
