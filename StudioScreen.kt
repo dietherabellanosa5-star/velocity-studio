@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -95,6 +96,8 @@ import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.IceBlue
 import com.example.ui.theme.ObsidianBg
 import com.example.ui.theme.SurfaceContainerHigh
+import kotlin.math.cos
+import kotlin.math.sin
 import java.io.File
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -361,51 +364,56 @@ fun StudioScreen(
                             }
                         }
 
-                        // Step 2: Visual Style Selector (5 Distinct Art Engines)
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                text = "Visual Art Engine (Pollinations.ai)",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = CrispWhite
-                            )
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                items(VisualStyle.entries, key = { it.name }) { style ->
-                                    val selected = state.visualStyle == style
-                                    Card(
-                                        onClick = { viewModel.setVisualStyle(style) },
-                                        colors = CardDefaults.cardColors(
-                                            containerColor = if (selected) DeepCyanContainer else SurfaceContainerHigh
-                                        ),
-                                        border = BorderStroke(
-                                            1.dp,
-                                            if (selected) ElectricLightBlue else CrispBorder
-                                        ),
-                                        shape = RoundedCornerShape(14.dp),
-                                        modifier = Modifier
-                                            .width(172.dp)
-                                            .testTag("visual_style_${style.name.lowercase()}")
+                        // Visual style is revealed only after the creator taps Continue.
+                        var showVisualStyleWheel by remember { mutableStateOf(false) }
+                        Button(
+                            onClick = { showVisualStyleWheel = true },
+                            enabled = state.promptInput.isNotBlank() && !state.isGeneratingScript && !state.isRenderingMp4,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = SurfaceContainerHigh,
+                                contentColor = IceBlue
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().height(46.dp)
+                        ) {
+                            Text(if (showVisualStyleWheel) "Style selection opened" else "Continue to style selection")
+                        }
+
+                        AnimatedVisibility(visible = showVisualStyleWheel) {
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(
+                                    text = "STYLE PREVIEW",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = CrispWhite
+                                )
+                                Card(
+                                    colors = CardDefaults.cardColors(containerColor = SurfaceContainerHigh),
+                                    border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.65f)),
+                                    shape = RoundedCornerShape(16.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        Column(
-                                            modifier = Modifier.padding(12.dp),
-                                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                                        ) {
-                                            Text(
-                                                text = style.title,
-                                                style = MaterialTheme.typography.titleSmall,
-                                                color = if (selected) IceBlue else CrispWhite,
-                                                maxLines = 2,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                            Text(
-                                                text = style.promptDirective,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = CoolMutedGray,
-                                                maxLines = 2,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
+                                        Text(state.visualStyle.title, color = IceBlue, style = MaterialTheme.typography.titleMedium)
+                                        Text(
+                                            state.visualStyle.promptDirective,
+                                            color = CoolMutedGray,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                        Text(
+                                            "Preview description updates with your selected animation style.",
+                                            color = CoolMutedGray,
+                                            style = MaterialTheme.typography.labelSmall
+                                        )
                                     }
                                 }
+                                Text("ANIMATION STYLE WHEEL", color = CrispWhite, style = MaterialTheme.typography.labelLarge)
+                                VisualStyleWheel(
+                                    selected = state.visualStyle,
+                                    onSelect = viewModel::setVisualStyle
+                                )
                             }
                         }
 
@@ -882,3 +890,65 @@ private fun StudioSceneCard(
         }
     }
 }
+
+@Composable
+private fun VisualStyleWheel(
+    selected: VisualStyle,
+    onSelect: (VisualStyle) -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(292.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            modifier = Modifier.size(118.dp),
+            shape = CircleShape,
+            color = DeepCyanContainer,
+            border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.7f))
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = IceBlue)
+                    Text("STYLE", color = IceBlue, style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
+        VisualStyle.entries.forEachIndexed { index, style ->
+            val angle = (2.0 * Math.PI * index / VisualStyle.entries.size) - (Math.PI / 2.0)
+            val x = (cos(angle) * 112.0).dp
+            val y = (sin(angle) * 112.0).dp
+            Card(
+                onClick = { onSelect(style) },
+                modifier = Modifier
+                    .offset(x = x, y = y)
+                    .width(108.dp)
+                    .height(48.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (selected == style) DeepCyanContainer else ElevatedSlate
+                ),
+                border = BorderStroke(
+                    1.dp,
+                    if (selected == style) ElectricLightBlue else CrispBorder
+                ),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 5.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        style.shortLabel,
+                        color = if (selected == style) IceBlue else CrispWhite,
+                        style = MaterialTheme.typography.labelSmall,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+}
+
