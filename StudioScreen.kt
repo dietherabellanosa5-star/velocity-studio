@@ -414,6 +414,25 @@ fun StudioScreen(
                                     selected = state.visualStyle,
                                     onSelect = viewModel::setVisualStyle
                                 )
+                                Text("EXISTING CLASSIC STYLES", color = CrispWhite, style = MaterialTheme.typography.labelLarge)
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    items(
+                                        VisualStyle.entries.filter { it !in animationReferenceStyles },
+                                        key = { it.name }
+                                    ) { classic ->
+                                        FilterChip(
+                                            selected = state.visualStyle == classic,
+                                            onClick = { viewModel.setVisualStyle(classic) },
+                                            label = { Text(classic.shortLabel) },
+                                            colors = FilterChipDefaults.filterChipColors(
+                                                selectedContainerColor = DeepCyanContainer,
+                                                selectedLabelColor = IceBlue,
+                                                containerColor = SurfaceContainerHigh,
+                                                labelColor = CoolMutedGray
+                                            )
+                                        )
+                                    }
+                                }
                             }
                         }
 
@@ -891,6 +910,18 @@ private fun StudioSceneCard(
     }
 }
 
+private val animationReferenceStyles = listOf(
+    VisualStyle.LOW_POLY_3D,
+    VisualStyle.TOON_PUPPETS,
+    VisualStyle.BATTLE_3D,
+    VisualStyle.STICK_FIGURES,
+    VisualStyle.FLAT_GLOW,
+    VisualStyle.HD_2D_PIXEL,
+    VisualStyle.THREE_D_MAP,
+    VisualStyle.GLOSSY_SPACE,
+    VisualStyle.SKETCHBOOK
+)
+
 @Composable
 private fun VisualStyleWheel(
     selected: VisualStyle,
@@ -915,8 +946,8 @@ private fun VisualStyleWheel(
                 }
             }
         }
-        VisualStyle.entries.forEachIndexed { index, style ->
-            val angle = (2.0 * Math.PI * index / VisualStyle.entries.size) - (Math.PI / 2.0)
+        animationReferenceStyles.forEachIndexed { index, style ->
+            val angle = (2.0 * Math.PI * index / animationReferenceStyles.size) - (Math.PI / 2.0)
             val x = (cos(angle) * 112.0).dp
             val y = (sin(angle) * 112.0).dp
             Card(
