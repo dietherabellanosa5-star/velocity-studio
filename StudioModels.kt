@@ -172,9 +172,7 @@ enum class VisualStyle(
         "Narrated Animated Story",
         "Animated Story",
         "polished original animated short-film frame for narrated social storytelling, expressive stylized 2D-and-3D hybrid characters with consistent recognizable designs, clear silhouettes and readable facial expressions, richly layered cinematic environments, purposeful staging, dynamic perspective, dramatic but coherent lighting, story-driven color palette, handcrafted animation-film finish; create a distinct storyboard keyframe, not a generic static slideshow image"
-    );
-
-    ,
+    ),
     LOW_POLY_3D(
         "3D Low-Poly",
         "Low-Poly",
