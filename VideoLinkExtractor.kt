@@ -62,7 +62,7 @@ class VideoLinkExtractor(
                 host == "vt.tiktok.com" -> SourcePlatform.TIKTOK
 
             (host == "instagram.com" || host == "instagr.am") &&
-                (path.contains("/reel") || path.contains("/p/") || path.contains("/tv/") || path.isNotEmpty()) ->
+                (path.startsWith("/reel/") || path.startsWith("/reels/") || path.startsWith("/p/") || path.startsWith("/tv/")) ->
                 SourcePlatform.INSTAGRAM
 
             else -> null
