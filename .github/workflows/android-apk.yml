@@ -76,6 +76,11 @@ jobs:
           install -D -m 0644 "$GITHUB_WORKSPACE/MainActivity.kt" "$APP_SRC/MainActivity.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/AppCheckConfig.kt" "$APP_SRC/data/remote/AppCheckConfig.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/StudioScreen.kt" "$APP_SRC/ui/studio/StudioScreen.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/Color.kt" "$APP_SRC/ui/theme/Color.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/Theme.kt" "$APP_SRC/ui/theme/Theme.kt"
+          RES="$PROJECT_DIR/app/src/main/res"
+          install -D -m 0644 "$GITHUB_WORKSPACE/ic_launcher_foreground.xml" "$RES/drawable/ic_launcher_foreground.xml"
+          install -D -m 0644 "$GITHUB_WORKSPACE/ic_launcher_background.xml" "$RES/drawable/ic_launcher_background.xml"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           if ! grep -q "android.permission.ACCESS_NETWORK_STATE" "$MANIFEST"; then
             sed -i '/<application/i\    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />' "$MANIFEST"
