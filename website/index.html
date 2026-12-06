@@ -273,6 +273,73 @@ h1 span,.gradient{background:linear-gradient(100deg,#55dfff,#268cff);-webkit-bac
 #how-it-works .card{min-height:260px}
 #how-it-works .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){#how-it-works .steps{grid-template-columns:minmax(0,1fr)}}
+
+/* 2026-12-06 brand refresh: clean white, graphite, and a restrained red accent */
+:root{
+ --bg:#ffffff;--panel:#ffffff;--panel2:#f7f7f8;--line:#e5e5e7;
+ --white:#191a1d;--muted:#70737a;--cyan:#292b30;--lime:#cc3344;
+ --gold:#cc3344;--violet:#cc3344;--max:1280px
+}
+body{
+ color:var(--white);
+ background:#fff;
+ background-image:radial-gradient(ellipse at 78% 0%,#f4f4f5 0,transparent 38%),radial-gradient(ellipse at 8% 45%,#faf1f2 0,transparent 34%);
+}
+header{background:#fffffff0;border-bottom:1px solid #e8e8ea}
+.brand em{color:#cc3344}
+.mark{position:relative;background:#fff;border:1px solid #e5e5e7;color:#24262a;box-shadow:0 5px 18px #17181b0d}
+.mark:after{content:"×";position:absolute;left:50%;top:50%;transform:translate(-50%,-51%);font-size:17px;line-height:1;font-weight:1000;color:#cc3344;text-shadow:0 1px #fff}
+.links{color:#6f737a}
+.links a:hover{color:#cc3344}
+.nav-cta{background:#202226;color:#fff;box-shadow:none}
+.eyebrow,.tagline,.num,.step b{color:#cc3344}
+.pill{background:#fafafa;border-color:#e7e7e9;color:#555960;box-shadow:none}
+.pulse{background:#cc3344;box-shadow:0 0 9px #cc334433}
+h1 span,.gradient{background:linear-gradient(100deg,#292b30,#cc3344);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead,.section-head p,.card p,.academy-copy p,.founder p,.person span{color:#666a72}
+.btn{border-color:#dedee1;color:#24262a;background:#fff}
+.btn:hover{border-color:#cc3344;box-shadow:0 10px 26px #17181b0c}
+.primary{background:#222429;color:#fff;border:0;box-shadow:0 8px 22px #17181b14}
+.primary:hover{background:#303238;border-color:transparent}
+.hero-art{background:linear-gradient(145deg,#fafafa,#f1f1f3);border-color:#e5e5e7;box-shadow:0 25px 70px #17181b0c}
+.hero-art:before{background:#cc334410}
+.hero-art:after{background:#292b3008}
+.app-window{background:#fff;border-color:#e5e5e7;box-shadow:0 12px 35px #17181b0a}
+.windowbar,.dash-title small,.project-top,.dash-foot{color:#777b82}
+.project{background:#f7f7f8;border-color:#e7e7e9}
+.fake-video{background:linear-gradient(135deg,#e9e9eb,#f6f6f7 58%,#e6e6e8)}
+.fake-video:before{border-color:#ffffffcc;box-shadow:0 0 0 25px #22222205,0 0 0 50px #22222203}
+.play{background:#222429;color:#fff;box-shadow:0 5px 16px #17181b20}
+.timeline i{background:linear-gradient(#cc3344,#bfc0c4)}
+.float-tag{background:#fff;border-color:#e5e5e7;color:#666a72;box-shadow:0 10px 26px #17181b0c}
+.float-tag b{color:#cc3344}
+.trust{background:#fafafa;border-color:#e9e9eb}
+.trust-row{color:#777b82}
+.trust-row strong{color:#24262a}
+section{border-top-color:#ededee}
+.card,.person{background:#fff;border-color:#e6e6e8;box-shadow:0 8px 24px #17181b05}
+.card:before{background:linear-gradient(90deg,transparent,#cc334455,transparent);opacity:.8}
+.card:hover,.person:hover{border-color:#cc334466;box-shadow:0 15px 32px #17181b0b}
+.icon,.avatar{background:#f7f7f8;border:1px solid #ececee;color:#cc3344}
+.academy-box{background:linear-gradient(145deg,#fafafa,#f1f1f3);border-color:#e5e5e7;box-shadow:0 18px 45px #17181b08}
+.academy-symbol{color:#292b30;text-shadow:none}
+.academy-symbol span{color:#cc3344!important}
+.academy-box blockquote{color:#24262a}
+.academy-box small,.signature small{color:#777b82}
+.step{background:#fafafa;border-color:#e8e8ea}
+.step span{color:#555960}
+.founder{background:linear-gradient(120deg,#fafafa,#f3f3f4);border-color:#e5e5e7}
+.signature .scribble{color:#cc3344;text-shadow:none}
+.download-panel{background:linear-gradient(120deg,#fafafa,#f2f2f3);border-color:#e5e5e7;box-shadow:0 22px 60px #17181b0a}
+.download-panel:after{color:#22222208}
+.download-content p{color:#666a72}
+.meta-chip{background:#fff;border-color:#e5e5e7;color:#666a72}
+.fineprint{color:#777b82!important}
+footer{border-top-color:#e8e8ea;color:#777b82}
+.footer-brand{color:#24262a}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid #cc3344;outline-offset:4px}
+@media(max-width:520px){.links .nav-cta{background:none;color:#cc3344}}
+
 </style>
 </head>
 <body>
