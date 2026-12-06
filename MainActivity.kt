@@ -22,10 +22,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -390,7 +390,7 @@ private fun VelocitySettingsWorkspace() {
 }
 
 @Composable
-private fun SettingsGroup(title: String, subtitle: String, content: @Composable Column.() -> Unit) {
+private fun SettingsGroup(title: String, subtitle: String, content: @Composable ColumnScope.() -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), border = BorderStroke(1.dp, CrispBorder), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
             Text(title, color = ElectricLightBlue, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
