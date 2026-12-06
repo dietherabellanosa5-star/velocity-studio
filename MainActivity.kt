@@ -127,7 +127,6 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
-import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -363,8 +362,6 @@ private fun VelocityAiWorkspace() {
 private fun VelocitySettingsWorkspace() {
     val context = LocalContext.current
     var feedback by remember { mutableStateOf("") }
-    var appCheckStatus by rememberSaveable { mutableStateOf("Not checked yet") }
-    var appCheckChecking by remember { mutableStateOf(false) }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 16.dp),
@@ -396,76 +393,6 @@ private fun VelocitySettingsWorkspace() {
                 SettingsToggle("Show workspace labels", "Show or hide tab names to make the navigation more compact.", AppUiPreferences.showWorkspaceLabels, "settings_nav_labels") { AppUiPreferences.set(context, AppUiPreferences.NAV_LABELS_KEY, it) }
                 HorizontalDivider(color = CrispBorder)
                 SettingsToggle("Reduce animations", "Use simpler, faster workspace transitions.", AppUiPreferences.reduceMotion, "settings_reduce_motion") { AppUiPreferences.set(context, AppUiPreferences.REDUCE_MOTION_KEY, it) }
-            }
-        }
-        if (BuildConfig.DEBUG) {
-            item {
-                SettingsGroup("FIREBASE APP CHECK", "Developer diagnostics for this debug build") {
-                    Text(
-                        "Status: $appCheckStatus",
-                        color = if (appCheckStatus.startsWith("Verified")) Color(0xFF287A4B) else CrispWhite,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        "Run a live App Check token request to verify that Firebase is initialized and the configured Debug Provider can obtain an App Check token.",
-                        color = CoolMutedGray,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Button(
-                        onClick = {
-                            appCheckChecking = true
-                            appCheckStatus = "Checking Firebase App Check…"
-                            try {
-                                FirebaseAppCheck.getInstance().getAppCheckToken(false)
-                                    .addOnCompleteListener { task ->
-                                        appCheckChecking = false
-                                        appCheckStatus = if (task.isSuccessful && !task.result.token.isNullOrBlank()) {
-                                            "Verified — Firebase returned an App Check access token."
-                                        } else {
-                                            "Check failed — " + (task.exception?.localizedMessage ?: "Firebase did not return an App Check token.")
-                                        }
-                                    }
-                            } catch (error: Exception) {
-                                appCheckChecking = false
-                                appCheckStatus = "Check failed — " + (error.localizedMessage ?: "App Check is not initialized.")
-                            }
-                        },
-                        enabled = !appCheckChecking,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF202124),
-                            contentColor = Color.White
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(if (appCheckChecking) "Checking…" else "Check App Check")
-                    }
-                    Text(
-                        "Debug registration secret",
-                        color = CrispWhite,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        "The Firebase Debug Provider creates its registration secret automatically and writes it to the Android system log when the debug app starts. This screen cannot safely read that system log. The short-lived access token checked above is NOT the registration secret.",
-                        color = CoolMutedGray,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Button(
-                        onClick = {
-                            val open = Intent(
-                                Intent.ACTION_VIEW,
-                                android.net.Uri.parse("https://console.firebase.google.com/project/gen-lang-client-0917912382/appcheck")
-                            )
-                            context.startActivity(open)
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFD92736),
-                            contentColor = Color.White
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text("Open Firebase App Check Console")
-                    }
-                }
             }
         }
         item {
