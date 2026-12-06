@@ -4,42 +4,35 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer angular wings -->
+
+    <!-- The angular outer wings of the original Velocity emblem -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#55DFFF"
-        android:strokeWidth="4.8"
-        android:strokeLineCap="square"
-        android:strokeLineJoin="miter"
-        android:pathData="M10,20 L29,27 L37,42 L24,36 L53,66 L58,79" />
+        android:fillColor="#55DFFF"
+        android:fillType="evenOdd"
+        android:pathData="M5,13 L29,22 L37,42 L23,35 L56,68 L49,77 Z
+                          M16,22 L30,27 L32,32 L11,18 Z" />
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#55DFFF"
-        android:strokeWidth="4.8"
-        android:strokeLineCap="square"
-        android:strokeLineJoin="miter"
-        android:pathData="M98,20 L79,27 L71,42 L84,36 L55,66 L50,79" />
-    <!-- Tall, sharply folded inner arms forming the central V -->
+        android:fillColor="#55DFFF"
+        android:fillType="evenOdd"
+        android:pathData="M103,13 L79,22 L71,42 L85,35 L52,68 L59,77 Z
+                          M92,22 L78,27 L76,32 L97,18 Z" />
+
+    <!-- Two tall folded inner strokes that form the upper V -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#55DFFF"
-        android:strokeWidth="5.2"
-        android:strokeLineCap="square"
-        android:strokeLineJoin="miter"
-        android:pathData="M29,15 L45,21 L58,55 L54,66 L38,28 L34,26" />
+        android:fillColor="#55DFFF"
+        android:fillType="evenOdd"
+        android:pathData="M26,8 L47,17 L64,59 L56,75 L37,27 L31,24 Z
+                          M34,18 L42,22 L56,57 L55,61 L42,27 L35,24 Z" />
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#55DFFF"
-        android:strokeWidth="5.2"
-        android:strokeLineCap="square"
-        android:strokeLineJoin="miter"
-        android:pathData="M79,15 L63,21 L50,55 L54,66 L70,28 L74,26" />
-    <!-- Lower pointed V tail -->
+        android:fillColor="#55DFFF"
+        android:fillType="evenOdd"
+        android:pathData="M82,8 L61,17 L44,59 L52,75 L71,27 L77,24 Z
+                          M74,18 L66,22 L52,57 L53,61 L66,27 L73,24 Z" />
+
+    <!-- Lower pointed V tail, with its central black cut-out -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#55DFFF"
-        android:strokeWidth="5.2"
-        android:strokeLineCap="square"
-        android:strokeLineJoin="miter"
-        android:pathData="M43,62 L54,74 L65,62 L54,94 Z" />
+        android:fillColor="#55DFFF"
+        android:fillType="evenOdd"
+        android:pathData="M39,61 L54,76 L69,61 L54,104 Z
+                          M48,72 L54,78 L60,72 L54,91 Z" />
 </vector>
