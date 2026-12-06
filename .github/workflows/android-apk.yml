@@ -149,7 +149,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .github-cache/velocity-debug.keystore
-          key: velocity-studio-debug-keystore-v1
+          key: velocity-studio-debug-keystore-v2
 
       - name: Create or reuse debug signing key
         run: |
