@@ -151,17 +151,17 @@ jobs:
           gradle = Path(os.environ["PROJECT_DIR"]) / "app/build.gradle.kts"
           text = gradle.read_text()
           # Remove any previous unconditional Play Integrity dependency injected by this workflow.
-          text = "\\n".join(
+          text = "\n".join(
               line for line in text.splitlines()
               if 'implementation("com.google.firebase:firebase-appcheck-playintegrity")' not in line
               and 'implementation("com.google.firebase:firebase-appcheck-debug")' not in line
               and 'releaseImplementation("com.google.firebase:firebase-appcheck-playintegrity")' not in line
-          ) + "\\n"
+          ) + "\n"
           if "dependencies {" not in text:
               raise SystemExit("Could not find dependencies block in app/build.gradle.kts")
           text = text.replace(
               "dependencies {",
-              'dependencies {\\n    debugImplementation("com.google.firebase:firebase-appcheck-debug")\\n    releaseImplementation("com.google.firebase:firebase-appcheck-playintegrity")',
+              'dependencies {\n    debugImplementation("com.google.firebase:firebase-appcheck-debug")\n    releaseImplementation("com.google.firebase:firebase-appcheck-playintegrity")',
               1
           )
           gradle.write_text(text)
