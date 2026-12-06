@@ -2,28 +2,28 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Obsidian & Electric Light Blue Studio Palette
-val ObsidianBg = Color(0xFF090D14)
-val ElevatedSlate = Color(0xFF111827)
-val SurfaceContainerHigh = Color(0xFF162032)
-val SurfaceContainerHighest = Color(0xFF1E293B)
-val CrispBorder = Color(0xFF1E293B)
-val CrispBorderBright = Color(0xFF2B3B55)
+// Velocity Studio — midnight graphite with a vivid cyan signal and restrained violet.
+val ObsidianBg = Color(0xFF070B13)
+val ElevatedSlate = Color(0xFF101827)
+val SurfaceContainerHigh = Color(0xFF172338)
+val SurfaceContainerHighest = Color(0xFF202F47)
+val CrispBorder = Color(0xFF24334A)
+val CrispBorderBright = Color(0xFF36506D)
 
-val ElectricLightBlue = Color(0xFF38BDF8)
-val IceBlue = Color(0xFF7DD3FC)
-val DeepCyanContainer = Color(0xFF0B3B59)
-val GlowBlue = Color(0x2638BDF8) // rgba(56, 189, 248, 0.15)
+val ElectricLightBlue = Color(0xFF42D5FF)
+val IceBlue = Color(0xFF9AE8FF)
+val DeepCyanContainer = Color(0xFF103B55)
+val GlowBlue = Color(0x2642D5FF)
 
-val CrispWhite = Color(0xFFF8FAFC)
-val CoolMutedGray = Color(0xFF94A3B8)
-val DimSlateGray = Color(0xFF64748B)
+val CrispWhite = Color(0xFFF4F8FF)
+val CoolMutedGray = Color(0xFF9AAAC0)
+val DimSlateGray = Color(0xFF687A94)
 
-val EmeraldSuccess = Color(0xFF34D399)
-val AmberWarning = Color(0xFFFBBF24)
-val CrimsonError = Color(0xFFF87171)
+val EmeraldSuccess = Color(0xFF55D6A2)
+val AmberWarning = Color(0xFFFFC66D)
+val CrimsonError = Color(0xFFFF7185)
 
-// Caption Preset Accent Colors
+// Caption preset accents remain unchanged in purpose.
 val HormoziYellow = Color(0xFFFACC15)
-val FrostedGlassBg = Color(0xBF0B1324)
-val KaraokeMagenta = Color(0xFF38BDF8)
+val FrostedGlassBg = Color(0xD90A1424)
+val KaraokeMagenta = Color(0xFF42D5FF)
