@@ -174,6 +174,53 @@ enum class VisualStyle(
         "polished original animated short-film frame for narrated social storytelling, expressive stylized 2D-and-3D hybrid characters with consistent recognizable designs, clear silhouettes and readable facial expressions, richly layered cinematic environments, purposeful staging, dynamic perspective, dramatic but coherent lighting, story-driven color palette, handcrafted animation-film finish; create a distinct storyboard keyframe, not a generic static slideshow image"
     );
 
+    ,
+    LOW_POLY_3D(
+        "3D Low-Poly",
+        "Low-Poly",
+        "stylized low-poly 3D animated scene, faceted geometric characters and environments, deliberate readable silhouettes, soft cinematic lighting, cohesive color palette"
+    ),
+    TOON_PUPPETS(
+        "Toon Puppets",
+        "Toon Puppets",
+        "expressive cartoon puppet characters with articulated toy-like proportions, tactile materials, exaggerated squash-and-stretch poses, playful staged animation"
+    ),
+    BATTLE_3D(
+        "Battle 3D",
+        "Battle 3D",
+        "dynamic stylized 3D action scene, original non-realistic characters, energetic movement, dramatic camera framing, cinematic effects and clear readable action"
+    ),
+    STICK_FIGURES(
+        "Stick Figures",
+        "Stick Figures",
+        "minimalist expressive stick-figure animation, clean bold linework, simple props, clear pose-to-pose movement, uncluttered backgrounds and comedic timing"
+    ),
+    FLAT_GLOW(
+        "Flat Glow",
+        "Flat Glow",
+        "clean flat 2D motion-graphics style, crisp geometric shapes, luminous edge glow, smooth transitions, restrained gradients and high contrast"
+    ),
+    HD_2D_PIXEL(
+        "HD-2D Pixel",
+        "HD-2D Pixel",
+        "high-definition 2D pixel-art animation, detailed pixel clusters, layered parallax scenery, expressive sprite poses, polished retro game atmosphere"
+    ),
+    THREE_D_MAP(
+        "3D Map",
+        "3D Map",
+        "stylized three-dimensional map animation, miniature terrain and buildings, clear route and location storytelling, smooth aerial camera movement, polished cartographic detail"
+    ),
+    GLOSSY_SPACE(
+        "Glossy Space",
+        "Glossy Space",
+        "glossy futuristic space animation, reflective surfaces, luminous planets and orbital elements, deep-space gradients, smooth cinematic camera motion"
+    ),
+    SKETCHBOOK(
+        "Sketchbook",
+        "Sketchbook",
+        "hand-drawn sketchbook animation, expressive pencil and ink lines, visible paper grain, rough evolving strokes, frame-by-frame illustration feel"
+    );
+
     companion object {
         fun fromRaw(raw: String?): VisualStyle =
             entries.firstOrNull { it.name == raw } ?: BLOCKY_3D
