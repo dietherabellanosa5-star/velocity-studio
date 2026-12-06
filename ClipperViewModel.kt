@@ -461,16 +461,26 @@ class ClipperViewModel(
 
             result.fold(
                 onSuccess = { mp4File ->
-                    videoEngine.saveVideoToGallery(context, mp4File, clip.title)
+                    val galleryResult = videoEngine.saveVideoToGallery(context, mp4File, clip.title)
                     val updatedClip = clip.copy(exportedVideoPath = mp4File.absolutePath)
-                    val savedId = vaultRepository?.saveClip(updatedClip)?.getOrNull() ?: clip.id
+                    val vaultResult = vaultRepository?.saveClip(updatedClip)
+                    val savedId = vaultResult?.getOrNull() ?: clip.id
+                    val destinations = buildList {
+                        if (galleryResult.isSuccess) add("Movies/Velocity Studio")
+                        if (vaultResult?.isSuccess == true) add("Project Vault")
+                    }
+                    val status = if (destinations.isNotEmpty()) {
+                        "MP4 exported and saved to ${destinations.joinToString(" & ")}."
+                    } else {
+                        "MP4 exported to app storage. Gallery: ${galleryResult.exceptionOrNull()?.localizedMessage ?: "not saved"}. Vault: ${vaultResult?.exceptionOrNull()?.localizedMessage ?: "sign in to save clips"}."
+                    }
                     _uiState.update {
                         it.copy(
                             isExporting = false,
                             exportProgress = 1f,
                             exportedFilePath = mp4File.absolutePath,
                             activeClip = updatedClip.copy(id = savedId),
-                            statusMessage = "Exported 9:16 MP4 saved to Movies/Velocity Studio & Project Vault!"
+                            statusMessage = status
                         )
                     }
                 },
