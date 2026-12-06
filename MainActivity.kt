@@ -28,9 +28,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.FolderSpecial
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.FolderSpecial
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
@@ -140,8 +142,8 @@ enum class StudioWorkspace(
     SETTINGS(
         R.string.vault_title,
         R.string.nav_vault,
-        Icons.Filled.FolderSpecial,
-        Icons.Outlined.FolderSpecial
+        Icons.Filled.Settings,
+        Icons.Outlined.Settings
     )
 }
 
@@ -481,7 +483,7 @@ private fun StudioAdaptiveScaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 VelocityTopBar(
-                    workspaceTitle = stringResource(activeWorkspace.titleRes),
+                    workspaceTitle = when (activeWorkspace) { StudioWorkspace.AI_ASSISTANT -> "Velocity AI"; StudioWorkspace.SETTINGS -> "Settings & Feedback"; else -> stringResource(activeWorkspace.titleRes) },
                     userName = userName,
                     userEmail = userEmail,
                     userPhotoUrl = userPhotoUrl,
@@ -510,7 +512,7 @@ private fun StudioAdaptiveScaffold(
                                 },
                                 label = {
                                     Text(
-                                        text = stringResource(dest.navLabelRes),
+                                        text = when (dest) { StudioWorkspace.AI_ASSISTANT -> "AI"; StudioWorkspace.SETTINGS -> "Settings"; else -> stringResource(dest.navLabelRes) },
                                         style = MaterialTheme.typography.labelSmall
                                     )
                                 },
