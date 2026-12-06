@@ -357,9 +357,19 @@ class StudioViewModel(
 
             res.fold(
                 onSuccess = { mp4File ->
-                    videoEngine.saveVideoToGallery(context, mp4File, proj.title)
+                    val galleryResult = videoEngine.saveVideoToGallery(context, mp4File, proj.title)
                     val updatedProj = proj.copy(exportedVideoPath = mp4File.absolutePath)
-                    val savedId = vaultRepository?.saveStudioProject(updatedProj)?.getOrNull() ?: proj.id
+                    val vaultResult = vaultRepository?.saveStudioProject(updatedProj)
+                    val savedId = vaultResult?.getOrNull() ?: proj.id
+                    val destinations = buildList {
+                        if (galleryResult.isSuccess) add("Movies/Velocity Studio")
+                        if (vaultResult?.isSuccess == true) add("Project Vault")
+                    }
+                    val status = if (destinations.isNotEmpty()) {
+                        "Video rendered and saved to ${destinations.joinToString(" & ")}."
+                    } else {
+                        "Video rendered successfully in app storage. Gallery: ${galleryResult.exceptionOrNull()?.localizedMessage ?: "not saved"}. Vault: ${vaultResult?.exceptionOrNull()?.localizedMessage ?: "sign in to save projects"}."
+                    }
                     _uiState.update {
                         it.copy(
                             isRenderingMp4 = false,
@@ -368,7 +378,7 @@ class StudioViewModel(
                             exportedMp4Path = mp4File.absolutePath,
                             isPreviewPlaying = true,
                             activeProject = updatedProj.copy(id = savedId),
-                            statusMessage = "Video rendered! Saved to Movies/Velocity Studio & Project Vault."
+                            statusMessage = status
                         )
                     }
                 },
