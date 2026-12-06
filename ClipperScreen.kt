@@ -274,6 +274,52 @@ fun ClipperScreen(
                             }
                         }
 
+                        // AI discovery preferences: this only changes clip analysis instructions.
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("AI CLIP GOAL", style = MaterialTheme.typography.labelLarge, color = CrispWhite)
+                            Text("Tell the AI what kind of moments to look for.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
+                            val clipModes = listOf(
+                                "Find the most hilarious moments",
+                                "Find the most surprising reactions",
+                                "Find the strongest hooks for short-form videos",
+                                "Find the most useful educational highlights",
+                                "Find the best gaming moments",
+                                "Find the most engaging podcast moments",
+                                "Create a TOP 5 funniest moments of [person]"
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                                clipModes.forEach { mode ->
+                                    FilterChip(
+                                        selected = state.clipPreference == mode,
+                                        onClick = { viewModel.onClipPreferenceChanged(mode) },
+                                        label = { Text(mode, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = DeepCyanContainer,
+                                            selectedLabelColor = IceBlue,
+                                            containerColor = SurfaceContainerHigh,
+                                            labelColor = CoolMutedGray
+                                        )
+                                    )
+                                }
+                            }
+                            OutlinedTextField(
+                                value = state.clipPreference,
+                                onValueChange = viewModel::onClipPreferenceChanged,
+                                label = { Text("Custom clipping instructions") },
+                                placeholder = { Text("Example: make a top 5 funniest clips of the guest") },
+                                minLines = 2,
+                                maxLines = 3,
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = ElectricLightBlue,
+                                    unfocusedBorderColor = CrispBorder,
+                                    focusedTextColor = CrispWhite,
+                                    unfocusedTextColor = CrispWhite,
+                                    cursorColor = ElectricLightBlue
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier.fillMaxWidth()
@@ -334,52 +380,6 @@ fun ClipperScreen(
                                     color = IceBlue
                                 )
                             }
-                        }
-
-                        // AI discovery preferences: this only changes clip analysis instructions.
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("AI CLIP GOAL", style = MaterialTheme.typography.labelLarge, color = CrispWhite)
-                            Text("Tell the AI what kind of moments to look for.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
-                            val clipModes = listOf(
-                                "Find the most hilarious moments",
-                                "Find the most surprising reactions",
-                                "Find the strongest hooks for short-form videos",
-                                "Find the most useful educational highlights",
-                                "Find the best gaming moments",
-                                "Find the most engaging podcast moments",
-                                "Create a TOP 5 funniest moments of [person]"
-                            )
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                                clipModes.forEach { mode ->
-                                    FilterChip(
-                                        selected = state.clipPreference == mode,
-                                        onClick = { viewModel.onClipPreferenceChanged(mode) },
-                                        label = { Text(mode, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                                        colors = FilterChipDefaults.filterChipColors(
-                                            selectedContainerColor = DeepCyanContainer,
-                                            selectedLabelColor = IceBlue,
-                                            containerColor = SurfaceContainerHigh,
-                                            labelColor = CoolMutedGray
-                                        )
-                                    )
-                                }
-                            }
-                            OutlinedTextField(
-                                value = state.clipPreference,
-                                onValueChange = viewModel::onClipPreferenceChanged,
-                                label = { Text("Custom clipping instructions") },
-                                placeholder = { Text("Example: make a top 5 funniest clips of the guest") },
-                                minLines = 2,
-                                maxLines = 3,
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = ElectricLightBlue,
-                                    unfocusedBorderColor = CrispBorder,
-                                    focusedTextColor = CrispWhite,
-                                    unfocusedTextColor = CrispWhite,
-                                    cursorColor = ElectricLightBlue
-                                ),
-                                modifier = Modifier.fillMaxWidth()
-                            )
                         }
 
                         if (state.isProcessing) {
