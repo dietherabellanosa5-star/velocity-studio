@@ -1,23 +1,24 @@
 name: Publish latest Android APK release
+
+# Public releases must come from a signed production/release APK.
+# The current Android build workflow only creates a debug APK, so automatic
+# publishing is intentionally disabled until a production signing setup exists.
 on:
-  workflow_run:
-    workflows: ["Build Android APK"]
-    types: [completed]
-    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: write
   actions: read
+
 jobs:
   publish:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download successful APK artifact
+      - name: Download signed production APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: velocity-studio-debug-apk
+          name: velocity-studio-release-apk
           path: release-apk
-          run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Prepare stable APK filename
         run: |
@@ -30,7 +31,7 @@ jobs:
           tag_name: velocity-latest
           name: Velocity Studio — Latest Android APK
           body: |
-            Latest successful Android build of Velocity Studio.
+            Signed production release of Velocity Studio.
             Download velocity-studio.apk and install it on Android.
           files: release-apk/velocity-studio.apk
           overwrite_files: true
