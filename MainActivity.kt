@@ -61,6 +61,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -190,31 +201,49 @@ private fun velocityHasInternet(context: Context): Boolean {
 
 @Composable
 private fun VelocityLaunchOverlay() {
-    val context = LocalContext.current
-    var online by remember { mutableStateOf(velocityHasInternet(context)) }
     var splashVisible by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
-        while (!online) { delay(1500); online = velocityHasInternet(context) }
-        delay(950)
+        // Never hold the user at launch because cloud services or connectivity are unavailable.
+        delay(1850)
         splashVisible = false
     }
+    val orbit = androidx.compose.animation.core.rememberInfiniteTransition(label = "velocity_orbit")
+    val rotation by orbit.animateFloat(0f, 360f, infiniteRepeatable(tween(7200, easing = LinearEasing)), label = "orbit_rotation")
+    val pulse by orbit.animateFloat(0.94f, 1.06f, infiniteRepeatable(tween(1250), RepeatMode.Reverse), label = "logo_pulse")
     androidx.compose.animation.AnimatedVisibility(
-        visible = splashVisible || !online,
-        enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically(initialOffsetY = { it / 24 }),
-        exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.slideOutVertically(targetOffsetY = { -it / 24 })
+        visible = splashVisible,
+        enter = androidx.compose.animation.fadeIn(tween(360)) + androidx.compose.animation.slideInVertically(tween(420), initialOffsetY = { it / 18 }),
+        exit = androidx.compose.animation.fadeOut(tween(420)) + androidx.compose.animation.slideOutVertically(tween(420), targetOffsetY = { -it / 16 })
     ) {
-        Box(modifier = androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF070B13), Color(0xFF10243A), Color(0xFF07111F)))), contentAlignment = androidx.compose.ui.Alignment.Center) {
-            Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally, verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp), modifier = androidx.compose.ui.Modifier.padding(28.dp)) {
-                Text("VELOCITY", style = MaterialTheme.typography.headlineLarge, color = Color.White, fontWeight = FontWeight.Black)
-                Text("STUDIO", style = MaterialTheme.typography.titleLarge, color = ElectricLightBlue, fontWeight = FontWeight.Bold)
-                Text(if (online) "Preparing your workspace…" else "INTERNET CONNECTION REQUIRED", style = MaterialTheme.typography.bodySmall, color = if (online) CoolMutedGray else ElectricLightBlue, textAlign = TextAlign.Center)
-                if (!online) Text("Connect to Wi-Fi or mobile data to enter Velocity Studio.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray, textAlign = TextAlign.Center)
-                LinearProgressIndicator(color = ElectricLightBlue, trackColor = Color(0xFF26364A), modifier = androidx.compose.ui.Modifier.fillMaxWidth(0.58f).height(4.dp))
+        Box(
+            modifier = Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF050914), Color(0xFF10243A), Color(0xFF17142E), Color(0xFF070D18)))),
+            contentAlignment = androidx.compose.ui.Alignment.Center
+        ) {
+            Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(Color(0x333DCBFF), Color.Transparent), radius = 620f)))
+            Column(
+                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(13.dp),
+                modifier = Modifier.padding(28.dp)
+            ) {
+                Box(Modifier.height(142.dp).width(142.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                    Box(Modifier.fillMaxSize().rotate(rotation).border(1.5.dp, Brush.sweepGradient(listOf(Color.Transparent, ElectricLightBlue, Color(0xFFB7FFD4), Color.Transparent)), CircleShape))
+                    Box(
+                        Modifier.height(94.dp).width(94.dp).scale(pulse).background(Brush.linearGradient(listOf(Color(0xFF65DCFF), Color(0xFFA99BFF), Color(0xFFB8FFD4))), CircleShape),
+                        contentAlignment = androidx.compose.ui.Alignment.Center
+                    ) {
+                        Text("V", color = Color(0xFF07111B), fontSize = 52.sp, fontWeight = FontWeight.Black)
+                    }
+                }
+                Text("VELOCITY", style = MaterialTheme.typography.headlineLarge, color = Color.White, fontWeight = FontWeight.Black, letterSpacing = 5.sp)
+                Text("STUDIO", style = MaterialTheme.typography.titleMedium, color = ElectricLightBlue, fontWeight = FontWeight.Bold, letterSpacing = 7.sp)
+                Spacer(Modifier.height(5.dp))
+                Text("YOUR CREATIVE WORKSPACE", style = MaterialTheme.typography.labelSmall, color = CoolMutedGray, letterSpacing = 2.sp)
+                LinearProgressIndicator(color = ElectricLightBlue, trackColor = Color(0xFF26364A), modifier = Modifier.padding(top = 13.dp).fillMaxWidth(0.52f).height(3.dp))
+                Text("Preparing your workspace…", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
             }
         }
     }
 }
-
 
 @Composable
 private fun VelocityAiWorkspace() {
@@ -506,6 +535,8 @@ private fun StudioAdaptiveScaffold(
                 ) {
                     StudioWorkspace.entries.forEach { dest ->
                         val selected = dest == activeWorkspace
+                        val tabScale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0.975f, animationSpec = tween(180), label = "tab_scale_" + dest.name)
+                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) DeepCyanContainer else Color(0xFF172231), animationSpec = tween(220), label = "tab_color_" + dest.name)
                         val label = when (dest) {
                             StudioWorkspace.CLIPPER -> "Clipper"
                             StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
@@ -515,9 +546,9 @@ private fun StudioAdaptiveScaffold(
                         }
                         Surface(
                             onClick = { onSelectWorkspace(dest) },
-                            modifier = Modifier.testTag("nav_tab_${dest.name.lowercase()}"),
+                            modifier = Modifier.testTag("nav_tab_${dest.name.lowercase()}").graphicsLayer { scaleX = tabScale; scaleY = tabScale },
                             shape = RoundedCornerShape(14.dp),
-                            color = if (selected) DeepCyanContainer else Color(0xFF172231),
+                            color = tabContainer,
                             contentColor = if (selected) IceBlue else CoolMutedGray,
                             border = BorderStroke(
                                 width = 1.dp,
