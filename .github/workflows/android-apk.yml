@@ -71,6 +71,10 @@ jobs:
           install -D -m 0644 "$GITHUB_WORKSPACE/VelocityAssistantPanel.kt" "$APP_SRC/ui/components/VelocityAssistantPanel.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/MainActivity.kt" "$APP_SRC/MainActivity.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/StudioScreen.kt" "$APP_SRC/ui/studio/StudioScreen.kt"
+          MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
+          if ! grep -q "android.permission.ACCESS_NETWORK_STATE" "$MANIFEST"; then
+            sed -i '/<application/i\    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />' "$MANIFEST"
+          fi
           echo "Applied the reviewed Kotlin source updates to the Android project."
 
       - name: Install updated Firebase configuration
