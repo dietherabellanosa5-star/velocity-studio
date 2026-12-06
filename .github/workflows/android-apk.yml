@@ -1,5 +1,5 @@
 name: Build Android APK
-# Rebuild to include the latest supplied Velocity emblem launcher asset.
+# Rebuild with the centered, adaptive-icon-safe Velocity emblem.
 
 on:
   push:
