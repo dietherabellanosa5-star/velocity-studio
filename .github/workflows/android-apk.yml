@@ -118,7 +118,9 @@ jobs:
           import android.content.Intent
           import android.util.Log
           import com.google.firebase.FirebaseApp
+          import com.example.BuildConfig
           import com.google.firebase.appcheck.FirebaseAppCheck
+          import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
           import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 
           private const val TAG = "AppCheckInit"
@@ -126,10 +128,14 @@ jobs:
           fun configureAppCheck(context: Context, intent: Intent?) {
               try {
                   if (FirebaseApp.getApps(context).isEmpty()) FirebaseApp.initializeApp(context)
-                  FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
+                  val provider = if (BuildConfig.DEBUG) {
+                      Log.i(TAG, "Installing Firebase App Check debug provider for debug builds.")
+                      DebugAppCheckProviderFactory.getInstance()
+                  } else {
+                      Log.i(TAG, "Installing Play Integrity App Check provider for release builds.")
                       PlayIntegrityAppCheckProviderFactory.getInstance()
-                  )
-                  Log.i(TAG, "Play Integrity App Check provider installed without debug-token prompts.")
+                  }
+                  FirebaseAppCheck.getInstance().installAppCheckProviderFactory(provider)
               } catch (e: Exception) {
                   Log.e(TAG, "Failed to initialize Firebase App Check", e)
               }
@@ -140,13 +146,17 @@ jobs:
           import os
           gradle = Path(os.environ["PROJECT_DIR"]) / "app/build.gradle.kts"
           text = gradle.read_text()
-          dep = 'implementation("com.google.firebase:firebase-appcheck-playintegrity")'
-          if dep not in text:
-              text = text.replace("dependencies {", "dependencies {\n    " + dep, 1)
+          deps = [
+              'implementation("com.google.firebase:firebase-appcheck-playintegrity")',
+              'implementation("com.google.firebase:firebase-appcheck-debug")',
+          ]
+          for dep in deps:
+              if dep not in text:
+                  text = text.replace("dependencies {", "dependencies {\n    " + dep, 1)
           gradle.write_text(text)
-          if dep not in text:
-              raise SystemExit("Play Integrity dependency insertion failed")
-          print("Configured automatic Play Integrity App Check.")
+          if any(dep not in text for dep in deps):
+              raise SystemExit("Firebase App Check dependencies were not configured")
+          print("Configured debug App Check for debug builds and Play Integrity for release builds.")
           PY
       - name: Restore persistent debug signing key
         uses: actions/cache@v4
