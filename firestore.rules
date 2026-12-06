@@ -22,8 +22,16 @@ service cloud.firestore {
       return resource.data;
     }
 
-    function isValidCaptionStyle(style) {
-      return style in ['VELOCITY_ICE', 'HORMOZI_PUNCH', 'FROSTED_GLASS', 'KARAOKE_BOUNCE'];
+    function isValidCaptionStyle(value) {
+      return value in ['VELOCITY_ICE', 'HORMOZI_PUNCH', 'FROSTED_GLASS', 'KARAOKE_BOUNCE', 'MINIMAL_CLEAN', 'CREATOR_POP', 'NEON_OUTLINE', 'COMIC_IMPACT'];
+    }
+
+    function isValidVoicePersona(value) {
+      return value in ['ENERGETIC_MALE', 'DEEP_STORYTELLER', 'CASUAL_GENZ', 'CINEMATIC_TRAILER', 'WARM_FRIENDLY', 'BRIGHT_EXPRESSIVE', 'DOCUMENTARY', 'MYSTERY_SUSPENSE', 'PUNCHY_SHORTS'];
+    }
+
+    function isValidVisualStyle(value) {
+      return value in ['BLOCKY_3D', 'STICKMAN_2D', 'STORY_SPLIT', 'DARK_ANIME', 'STYLIZED_3D', 'CINEMATIC_AI_STORY', 'REALISTIC_FILM', 'ILLUSTRATED_STORY', 'COMIC_MOTION', 'CLAY_STOP_MOTION', 'PAPER_CUTOUT', 'NARRATED_ANIMATED_STORY', 'LOW_POLY_3D', 'TOON_PUPPETS', 'BATTLE_3D', 'STICK_FIGURES', 'FLAT_GLOW', 'HD_2D_PIXEL', 'THREE_D_MAP', 'GLOSSY_SPACE', 'SKETCHBOOK'];
     }
 
     function isValidUserProfile(data) {
@@ -59,8 +67,8 @@ service cloud.firestore {
              (!('referenceUrl' in data) || data.referenceUrl == null || (data.referenceUrl is string && data.referenceUrl.size() <= 1000)) &&
              data.aspectRatio in ['PORTRAIT_9_16', 'LANDSCAPE_16_9'] &&
              data.targetDurationSec is int && data.targetDurationSec >= 15 && data.targetDurationSec <= 300 &&
-             data.voicePersona in ['ENERGETIC_MALE', 'DEEP_STORYTELLER', 'CASUAL_GENZ'] &&
-             data.visualStyle in ['BLOCKY_3D', 'STICKMAN_2D', 'STORY_SPLIT', 'DARK_ANIME', 'STYLIZED_3D'] &&
+             isValidVoicePersona(data.voicePersona) &&
+             isValidVisualStyle(data.visualStyle) &&
              isValidCaptionStyle(data.captionStyle) &&
              (!('exportedVideoPath' in data) || data.exportedVideoPath == null || (data.exportedVideoPath is string && data.exportedVideoPath.size() <= 500)) &&
              data.scenes is list && data.scenes.size() <= 24 &&
