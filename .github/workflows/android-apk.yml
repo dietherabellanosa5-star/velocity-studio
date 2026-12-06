@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "velocity-studio.zip"
+      - "google-services.json"
+      - "AuthHelpers.kt"
+      - "AuthScreen.kt"
       - "ClipperScreen.kt"
       - "ClipperViewModel.kt"
       - "StudioModels.kt"
