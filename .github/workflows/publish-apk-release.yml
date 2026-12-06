@@ -1,0 +1,38 @@
+name: Publish latest Android APK release
+on:
+  workflow_run:
+    workflows: ["Build Android APK"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download successful APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: velocity-studio-debug-apk
+          path: release-apk
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Prepare stable APK filename
+        run: |
+          APK="$(find release-apk -type f -name '*.apk' -print -quit)"
+          test -n "$APK"
+          cp "$APK" release-apk/velocity-studio.apk
+      - name: Publish latest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: velocity-latest
+          name: Velocity Studio — Latest Android APK
+          body: |
+            Latest successful Android build of Velocity Studio.
+            Download velocity-studio.apk and install it on Android.
+          files: release-apk/velocity-studio.apk
+          overwrite_files: true
+          make_latest: true
+          fail_on_unmatched_files: true
