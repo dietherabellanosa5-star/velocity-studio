@@ -4,17 +4,42 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Outer angular wings -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#42D5FF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M18,35 L34,35 L43,52 L54,25 L69,25 L90,25" />
+        android:strokeColor="#55DFFF"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"
+        android:pathData="M10,20 L29,27 L37,42 L24,36 L53,66 L58,79" />
     <path
-        android:fillColor="#42D5FF"
-        android:pathData="M25,57 L43,83 L59,57 L72,57 L44,96 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#55DFFF"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"
+        android:pathData="M98,20 L79,27 L71,42 L84,36 L55,66 L50,79" />
+    <!-- Tall, sharply folded inner arms forming the central V -->
     <path
-        android:fillColor="#9AE8FF"
-        android:pathData="M66,39 L91,39 L82,49 L57,49 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#55DFFF"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"
+        android:pathData="M29,15 L45,21 L58,55 L54,66 L38,28 L34,26" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#55DFFF"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"
+        android:pathData="M79,15 L63,21 L50,55 L54,66 L70,28 L74,26" />
+    <!-- Lower pointed V tail -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#55DFFF"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"
+        android:pathData="M43,62 L54,74 L65,62 L54,94 Z" />
 </vector>
