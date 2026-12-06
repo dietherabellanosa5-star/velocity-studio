@@ -248,10 +248,13 @@ private fun VelocityLaunchOverlay() {
 
 @Composable
 private fun VelocityAiWorkspace() {
-    Column(modifier = androidx.compose.ui.Modifier.fillMaxSize().padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-        Text("VELOCITY AI", style = MaterialTheme.typography.headlineMedium, color = CrispWhite, fontWeight = FontWeight.Black)
-        Text("Your dedicated creator assistant. Ask about ideas, hooks, captions, and your workflow.", color = CoolMutedGray)
-        VelocityAssistantPanel(workspace = "Velocity AI")
+    Column(
+        modifier = Modifier.fillMaxSize().background(ObsidianBg).padding(horizontal = 14.dp, vertical = 8.dp)
+    ) {
+        VelocityAssistantPanel(
+            workspace = "Velocity AI",
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
@@ -528,10 +531,10 @@ private fun StudioAdaptiveScaffold(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(ElevatedSlate)
+                        .background(ObsidianBg)
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(9.dp),
+                        .padding(horizontal = 12.dp, vertical = 9.dp),
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                 ) {
                     StudioWorkspace.entries.forEach { dest ->
@@ -548,7 +551,7 @@ private fun StudioAdaptiveScaffold(
                         Surface(
                             onClick = { onSelectWorkspace(dest) },
                             modifier = Modifier.testTag("nav_tab_${dest.name.lowercase()}").graphicsLayer { scaleX = tabScale; scaleY = tabScale },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(999.dp),
                             color = tabContainer,
                             contentColor = if (selected) IceBlue else CoolMutedGray,
                             border = BorderStroke(
@@ -559,7 +562,7 @@ private fun StudioAdaptiveScaffold(
                             shadowElevation = if (selected) 3.dp else 0.dp
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                                modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
                                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                             ) {
