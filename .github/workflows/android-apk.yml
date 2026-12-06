@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -284,4 +284,16 @@ jobs:
           path: release-output/velocity-studio.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish latest APK to the website download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: velocity-latest
+          name: Velocity Studio — Latest Android APK
+          body: |
+            Latest successful production-signed Android build of Velocity Studio.
+            Download velocity-studio.apk and install it on Android.
+          files: release-output/velocity-studio.apk
+          overwrite_files: true
+          make_latest: true
 
