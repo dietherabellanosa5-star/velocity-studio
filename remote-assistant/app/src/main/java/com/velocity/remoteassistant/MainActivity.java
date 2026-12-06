@@ -1,6 +1,7 @@
 package com.velocity.remoteassistant;
 
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
