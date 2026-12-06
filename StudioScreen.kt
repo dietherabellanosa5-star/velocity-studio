@@ -82,7 +82,6 @@ import com.example.data.model.VisualStyle
 import com.example.data.model.VoicePersona
 import com.example.ui.components.ExoPlayerPreview
 import com.example.ui.components.ProcessingQueuePanel
-import com.example.ui.components.VelocityAssistantPanel
 import com.example.ui.theme.CoolMutedGray
 import com.example.ui.theme.CrimsonError
 import com.example.ui.theme.CrispBorder
@@ -143,7 +142,6 @@ fun StudioScreen(
                     detail = if (state.isRenderingMp4) state.renderStatusLabel else state.generationStepLabel
                 )
             }
-            item { VelocityAssistantPanel(workspace = "Auto Studio") }
 
             // Step 1: Creation Mode & Prompt/Link Card
             item {

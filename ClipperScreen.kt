@@ -91,7 +91,6 @@ import com.example.data.model.ViralMomentCandidate
 import com.example.ui.components.CaptionPreviewOverlay
 import com.example.ui.components.ExoPlayerPreview
 import com.example.ui.components.ProcessingQueuePanel
-import com.example.ui.components.VelocityAssistantPanel
 import com.example.ui.theme.CoolMutedGray
 import com.example.ui.theme.CrimsonError
 import com.example.ui.theme.CrispBorder
@@ -167,7 +166,6 @@ fun ClipperScreen(
                     detail = if (state.isExporting) "Exporting your selected clip…" else state.pipelineStepLabel
                 )
             }
-            item { VelocityAssistantPanel(workspace = "Clipper") }
 
             // Link Input & File Upload Card
             item {

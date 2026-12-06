@@ -1,6 +1,10 @@
 package com.example
 
 import android.os.Bundle
+import android.content.Context
+import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -39,6 +43,11 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +65,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import kotlinx.coroutines.delay
 import androidx.credentials.CredentialManager
@@ -74,6 +84,7 @@ import com.example.ui.auth.signOut
 import com.example.ui.clipper.ClipperScreen
 import com.example.ui.clipper.ClipperViewModel
 import com.example.ui.components.VelocityTopBar
+import com.example.ui.components.VelocityAssistantPanel
 import com.example.ui.studio.StudioScreen
 import com.example.ui.studio.StudioViewModel
 import com.example.ui.theme.CoolMutedGray
@@ -119,6 +130,18 @@ enum class StudioWorkspace(
         R.string.nav_vault,
         Icons.Filled.FolderSpecial,
         Icons.Outlined.FolderSpecial
+    ),
+    AI_ASSISTANT(
+        R.string.studio_title,
+        R.string.nav_studio,
+        Icons.Filled.AutoAwesome,
+        Icons.Outlined.AutoAwesome
+    ),
+    SETTINGS(
+        R.string.vault_title,
+        R.string.nav_vault,
+        Icons.Filled.FolderSpecial,
+        Icons.Outlined.FolderSpecial
     )
 }
 
@@ -153,37 +176,74 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private fun velocityHasInternet(context: Context): Boolean {
+    return try {
+        val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    } catch (_: Exception) { false }
+}
+
 @Composable
 private fun VelocityLaunchOverlay() {
-    var visible by remember { mutableStateOf(true) }
+    val context = LocalContext.current
+    var online by remember { mutableStateOf(velocityHasInternet(context)) }
+    var splashVisible by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
-        delay(1150)
-        visible = false
+        while (!online) { delay(1500); online = velocityHasInternet(context) }
+        delay(950)
+        splashVisible = false
     }
-    androidx.compose.animation.AnimatedVisibility(visible = visible) {
-        Box(
-            modifier = androidx.compose.ui.Modifier
-                .fillMaxSize()
-                .background(
-                    androidx.compose.ui.graphics.Brush.linearGradient(
-                        listOf(Color(0xFF070B13), Color(0xFF10243A), Color(0xFF07111F))
-                    )
-                ),
-            contentAlignment = androidx.compose.ui.Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp),
-                modifier = androidx.compose.ui.Modifier.padding(28.dp)
-            ) {
+    androidx.compose.animation.AnimatedVisibility(
+        visible = splashVisible || !online,
+        enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically(initialOffsetY = { it / 24 }),
+        exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.slideOutVertically(targetOffsetY = { -it / 24 })
+    ) {
+        Box(modifier = androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF070B13), Color(0xFF10243A), Color(0xFF07111F)))), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally, verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp), modifier = androidx.compose.ui.Modifier.padding(28.dp)) {
                 Text("VELOCITY", style = MaterialTheme.typography.headlineLarge, color = Color.White, fontWeight = FontWeight.Black)
                 Text("STUDIO", style = MaterialTheme.typography.titleLarge, color = ElectricLightBlue, fontWeight = FontWeight.Bold)
-                Text("Your content. Your momentum.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
-                LinearProgressIndicator(
-                    color = ElectricLightBlue,
-                    trackColor = Color(0xFF26364A),
-                    modifier = androidx.compose.ui.Modifier.fillMaxWidth(0.58f).height(4.dp)
-                )
+                Text(if (online) "Preparing your workspace…" else "INTERNET CONNECTION REQUIRED", style = MaterialTheme.typography.bodySmall, color = if (online) CoolMutedGray else ElectricLightBlue, textAlign = TextAlign.Center)
+                if (!online) Text("Connect to Wi-Fi or mobile data to enter Velocity Studio.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray, textAlign = TextAlign.Center)
+                LinearProgressIndicator(color = ElectricLightBlue, trackColor = Color(0xFF26364A), modifier = androidx.compose.ui.Modifier.fillMaxWidth(0.58f).height(4.dp))
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun VelocityAiWorkspace() {
+    Column(modifier = androidx.compose.ui.Modifier.fillMaxSize().padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+        Text("VELOCITY AI", style = MaterialTheme.typography.headlineMedium, color = CrispWhite, fontWeight = FontWeight.Black)
+        Text("Your dedicated creator assistant. Ask about ideas, hooks, captions, and your workflow.", color = CoolMutedGray)
+        VelocityAssistantPanel(workspace = "Velocity AI")
+    }
+}
+
+@Composable
+private fun VelocitySettingsWorkspace() {
+    val context = LocalContext.current
+    var feedback by remember { mutableStateOf("") }
+    Column(modifier = androidx.compose.ui.Modifier.fillMaxSize().padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp)) {
+        Text("SETTINGS & FEEDBACK", style = MaterialTheme.typography.headlineMedium, color = CrispWhite, fontWeight = FontWeight.Black)
+        Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), shape = RoundedCornerShape(16.dp)) {
+            Column(Modifier.padding(18.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                Text("VELOCITY STUDIO", color = ElectricLightBlue, fontWeight = FontWeight.Bold)
+                Text("Creator workspace • Android", color = CrispWhite)
+                Text("An internet connection is required to enter the app. Keep the app updated from the official Velocity download page.", color = CoolMutedGray)
+            }
+        }
+        Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), shape = RoundedCornerShape(16.dp)) {
+            Column(Modifier.padding(18.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                Text("SEND FEEDBACK", color = CrispWhite, fontWeight = FontWeight.Bold)
+                Text("Tell the Velocity team about a bug or suggest an improvement.", color = CoolMutedGray)
+                OutlinedTextField(value = feedback, onValueChange = { feedback = it.take(2500) }, modifier = Modifier.fillMaxWidth(), minLines = 4, placeholder = { Text("Describe your feedback…") })
+                Button(onClick = {
+                    val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_SUBJECT, "Velocity Studio feedback"); putExtra(Intent.EXTRA_TEXT, feedback.trim()) }
+                    context.startActivity(Intent.createChooser(send, "Send Velocity feedback"))
+                }, enabled = feedback.isNotBlank(), colors = ButtonDefaults.buttonColors(containerColor = ElectricLightBlue, contentColor = ObsidianBg)) { Text("Share feedback", fontWeight = FontWeight.Bold) }
             }
         }
     }
@@ -286,6 +346,8 @@ private fun GuestStudioShell(
                     onRequireSignIn(context.getString(R.string.guest_gate_message))
                 }
             )
+            StudioWorkspace.AI_ASSISTANT -> VelocityAiWorkspace()
+            StudioWorkspace.SETTINGS -> VelocitySettingsWorkspace()
         }
     }
 }
@@ -389,6 +451,8 @@ private fun AuthenticatedStudioShell(user: FirebaseUser) {
                     activeWorkspace = StudioWorkspace.AUTOMATION_STUDIO
                 }
             )
+            StudioWorkspace.AI_ASSISTANT -> VelocityAiWorkspace()
+            StudioWorkspace.SETTINGS -> VelocitySettingsWorkspace()
         }
     }
 }
@@ -505,7 +569,7 @@ private fun StudioAdaptiveScaffold(
                     }
                     VerticalDivider(color = CrispBorder, thickness = 1.dp)
                     Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                        content()
+                        androidx.compose.animation.AnimatedContent(targetState = activeWorkspace, label = "workspace_transition") { content() }
                     }
                 }
             } else {
@@ -514,7 +578,7 @@ private fun StudioAdaptiveScaffold(
                         .fillMaxSize()
                         .padding(innerPadding)
                 ) {
-                    content()
+                    androidx.compose.animation.AnimatedContent(targetState = activeWorkspace, label = "workspace_transition") { content() }
                 }
             }
         }
