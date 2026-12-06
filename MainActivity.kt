@@ -176,8 +176,8 @@ class MainActivity : ComponentActivity() {
         configureAppCheck(this, intent)
 
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(ObsidianBg.toArgb()),
-            navigationBarStyle = SystemBarStyle.dark(ElevatedSlate.toArgb())
+            statusBarStyle = SystemBarStyle.light(Color.White.toArgb(), Color.White.toArgb()),
+            navigationBarStyle = SystemBarStyle.light(Color.White.toArgb(), Color.White.toArgb())
         )
 
         setContent {
@@ -204,43 +204,62 @@ private fun velocityHasInternet(context: Context): Boolean {
 private fun VelocityLaunchOverlay() {
     var splashVisible by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
-        // Never hold the user at launch because cloud services or connectivity are unavailable.
-        delay(1850)
+        // Keep launch brief and independent of cloud availability.
+        delay(1500)
         splashVisible = false
     }
-    val orbit = androidx.compose.animation.core.rememberInfiniteTransition(label = "velocity_orbit")
-    val rotation by orbit.animateFloat(0f, 360f, infiniteRepeatable(tween(7200, easing = LinearEasing)), label = "orbit_rotation")
-    val pulse by orbit.animateFloat(0.94f, 1.06f, infiniteRepeatable(tween(1250), RepeatMode.Reverse), label = "logo_pulse")
+    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "velocity_logo")
+    val logoScale by pulse.animateFloat(
+        0.97f, 1.03f,
+        infiniteRepeatable(tween(1100), RepeatMode.Reverse),
+        label = "logo_scale"
+    )
     androidx.compose.animation.AnimatedVisibility(
         visible = splashVisible,
-        enter = androidx.compose.animation.fadeIn(tween(360)) + androidx.compose.animation.slideInVertically(tween(420), initialOffsetY = { it / 18 }),
-        exit = androidx.compose.animation.fadeOut(tween(420)) + androidx.compose.animation.slideOutVertically(tween(420), targetOffsetY = { -it / 16 })
+        enter = androidx.compose.animation.fadeIn(tween(250)),
+        exit = androidx.compose.animation.fadeOut(tween(300))
     ) {
         Box(
-            modifier = Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF050914), Color(0xFF10243A), Color(0xFF17142E), Color(0xFF070D18)))),
+            modifier = Modifier.fillMaxSize().background(Color.White),
             contentAlignment = androidx.compose.ui.Alignment.Center
         ) {
-            Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(Color(0x333DCBFF), Color.Transparent), radius = 620f)))
             Column(
                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(13.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(28.dp)
             ) {
-                Box(Modifier.height(142.dp).width(142.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                    Box(Modifier.fillMaxSize().rotate(rotation).border(1.5.dp, Brush.sweepGradient(listOf(Color.Transparent, ElectricLightBlue, Color(0xFFB7FFD4), Color.Transparent)), CircleShape))
-                    Box(
-                        Modifier.height(94.dp).width(94.dp).scale(pulse).background(Brush.linearGradient(listOf(Color(0xFF65DCFF), Color(0xFFA99BFF), Color(0xFFB8FFD4))), CircleShape),
-                        contentAlignment = androidx.compose.ui.Alignment.Center
-                    ) {
-                        Text("V", color = Color(0xFF07111B), fontSize = 52.sp, fontWeight = FontWeight.Black)
-                    }
+                Box(
+                    Modifier.height(112.dp).width(112.dp).scale(logoScale),
+                    contentAlignment = androidx.compose.ui.Alignment.Center
+                ) {
+                    Text("V", color = Color(0xFF17181B), fontSize = 104.sp, fontWeight = FontWeight.Black)
+                    Text(
+                        "×",
+                        color = Color(0xFFD92736),
+                        fontSize = 27.sp,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(top = 9.dp)
+                    )
                 }
-                Text("VELOCITY", style = MaterialTheme.typography.headlineLarge, color = Color.White, fontWeight = FontWeight.Black, letterSpacing = 5.sp)
-                Text("STUDIO", style = MaterialTheme.typography.titleMedium, color = ElectricLightBlue, fontWeight = FontWeight.Bold, letterSpacing = 7.sp)
-                Spacer(Modifier.height(5.dp))
-                Text("YOUR CREATIVE WORKSPACE", style = MaterialTheme.typography.labelSmall, color = CoolMutedGray, letterSpacing = 2.sp)
-                LinearProgressIndicator(color = ElectricLightBlue, trackColor = Color(0xFF26364A), modifier = Modifier.padding(top = 13.dp).fillMaxWidth(0.52f).height(3.dp))
-                Text("Preparing your workspace…", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
+                Text(
+                    "VELOCITY",
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = Color(0xFF17181B),
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 4.sp
+                )
+                Text(
+                    "STUDIO",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color(0xFF777980),
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 5.sp
+                )
+                LinearProgressIndicator(
+                    color = Color(0xFF202124),
+                    trackColor = Color(0xFFE9E9EB),
+                    modifier = Modifier.padding(top = 12.dp).fillMaxWidth(0.42f).height(2.dp)
+                )
             }
         }
     }
