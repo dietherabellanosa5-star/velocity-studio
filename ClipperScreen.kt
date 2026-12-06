@@ -128,6 +128,17 @@ fun ClipperScreen(
             }
         }
     }
+    val exportSourcePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            if (isGuest) {
+                onRequireSignIn(context.getString(R.string.guest_gate_message))
+            } else {
+                viewModel.attachVideoAndExport(context, uri)
+            }
+        }
+    }
 
     var editingWordIndex by remember { mutableStateOf<Int?>(null) }
     var editingWordText by remember { mutableStateOf("") }
@@ -773,6 +784,38 @@ fun ClipperScreen(
                                         style = MaterialTheme.typography.labelMedium,
                                         color = IceBlue
                                     )
+                                }
+                            }
+
+                            // If link analysis produced moments without a local source file,
+                            // let the user attach their permitted MP4/MOV and export the same edit.
+                            if (clip.localVideoPath.isNullOrBlank() || !File(clip.localVideoPath).exists()) {
+                                OutlinedButton(
+                                    onClick = {
+                                        if (isGuest) {
+                                            onRequireSignIn(context.getString(R.string.guest_gate_message))
+                                        } else {
+                                            exportSourcePicker.launch(
+                                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)
+                                            )
+                                        }
+                                    },
+                                    enabled = !state.isProcessing && !state.isExporting,
+                                    border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.7f)),
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(48.dp)
+                                        .testTag("attach_source_video_export_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.UploadFile,
+                                        contentDescription = null,
+                                        tint = IceBlue,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text("Attach MP4/MOV & Export", color = IceBlue, fontWeight = FontWeight.SemiBold)
                                 }
                             }
 
