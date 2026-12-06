@@ -181,6 +181,73 @@ footer{border-top-color:#ffffff1a}
 @media(max-width:600px){.nav{height:auto;min-height:70px}.hero{padding:58px 0 54px}.hero-art{min-height:350px}.fake-video{height:130px}section{padding:65px 0}.card{border-radius:18px}.founder{padding:26px}.download-panel{border-radius:23px}}
 @media(max-width:380px){h1{font-size:43px}.hero-art{min-height:290px}.fake-video{height:105px}}
 
+
+/* Device-first layout: phone-sized screens stay genuinely mobile; desktop stays spacious. */
+@media (max-width: 640px) {
+  html { width:100%; overflow-x:hidden; scroll-padding-top:112px; }
+  body { width:100%; min-width:0; overflow-x:hidden; font-size:15px; }
+  .wrap { width: min(100% - 28px, 520px); margin-inline:auto; }
+  header { position:sticky; top:0; }
+  .nav { min-height:0; height:auto; padding:10px 0 8px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+  .brand { font-size:12px; gap:8px; letter-spacing:.08em; }
+  .mark { width:31px; height:31px; border-radius:10px; font-size:19px; }
+  .links { order:2; flex:0 0 100%; width:100%; display:flex; gap:20px; overflow-x:auto; padding:5px 1px 7px; font-size:11px; white-space:nowrap; }
+  .links a:nth-child(n) { display:inline-flex; flex:0 0 auto; }
+  .links .nav-cta { padding:0; background:none; color:var(--lime); box-shadow:none; border-radius:0; }
+  .hero { display:grid; grid-template-columns:minmax(0,1fr); gap:25px; padding:44px 0 38px; }
+  .hero > div:first-child { min-width:0; }
+  h1 { font-size:clamp(42px, 12.4vw, 62px); line-height:.96; letter-spacing:-.065em; }
+  .lead { font-size:15px; line-height:1.6; }
+  .actions { display:grid; grid-template-columns:1fr; gap:10px; }
+  .actions .btn { width:100%; min-height:46px; }
+  .hero-art { width:100%; min-width:0; min-height:0; aspect-ratio: 1.08 / 1; padding:12px; border-radius:20px; }
+  .app-window { padding:12px; }
+  .fake-video { height:clamp(100px, 31vw, 145px); }
+  .float-tag { font-size:9px; padding:8px 10px; }
+  .tag-a { top:9px; right:5px; }
+  .tag-b { bottom:9px; left:5px; }
+  .trust-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; font-size:9px; letter-spacing:.08em; }
+  section { padding:54px 0; }
+  .section-head { margin-bottom:24px; }
+  h2 { font-size:clamp(30px, 8.7vw, 42px); line-height:1.06; }
+  .section-head p { font-size:14px; line-height:1.65; }
+  .grid, .team, .workflow { grid-template-columns:minmax(0,1fr); gap:11px; }
+  .card, .workflow .card { min-height:0; padding:20px; border-radius:17px; }
+  .card h3 { font-size:19px; }
+  .split { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .academy-box { min-height:255px; padding:22px; border-radius:20px; }
+  .academy-box blockquote { font-size:20px; }
+  .founder { grid-template-columns:minmax(0,1fr); gap:20px; padding:22px; }
+  .founder h3 { font-size:27px; }
+  .signature { justify-self:start; text-align:left; }
+  .signature .scribble { font-size:38px; }
+  .person { padding:18px; }
+  .download-panel { padding:24px 18px; border-radius:20px; }
+  .download-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .download-actions .btn { width:100%; min-height:48px; }
+  .download-meta { gap:7px; }
+  .meta-chip { font-size:9px; padding:7px 9px; }
+  footer .wrap { display:grid !important; grid-template-columns:minmax(0,1fr); gap:9px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .wrap { width:calc(100% - 40px); }
+  .hero { grid-template-columns:minmax(0,1fr); gap:36px; padding:76px 0 66px; }
+  .hero-art { width:100%; min-height:420px; }
+  .split { grid-template-columns:minmax(0,1fr); gap:30px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .team { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 901px) {
+  .wrap { width:min(var(--max), calc(100% - 64px)); }
+  .hero { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); }
+}
+@media (max-width: 360px) {
+  .wrap { width:calc(100% - 22px); }
+  h1 { font-size:40px; }
+  .hero-art { aspect-ratio:1 / 1; }
+  .float-tag { display:none; }
+}
+
 </style>
 </head>
 <body>
