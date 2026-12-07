@@ -18,6 +18,7 @@ on:
       - "MainActivity.kt"
       - "AppCheckConfig.kt"
       - "StudioScreen.kt"
+      - "StudioViewModel.kt"
       - "VaultScreen.kt"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
@@ -79,6 +80,7 @@ jobs:
           install -D -m 0644 "$GITHUB_WORKSPACE/AuthScreen.kt" "$APP_SRC/ui/auth/AuthScreen.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/AppCheckConfig.kt" "$APP_SRC/data/remote/AppCheckConfig.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/StudioScreen.kt" "$APP_SRC/ui/studio/StudioScreen.kt"
+          install -D -m 0644 "$GITHUB_WORKSPACE/StudioViewModel.kt" "$APP_SRC/ui/studio/StudioViewModel.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/VaultScreen.kt" "$APP_SRC/ui/vault/VaultScreen.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/Color.kt" "$APP_SRC/ui/theme/Color.kt"
           install -D -m 0644 "$GITHUB_WORKSPACE/Theme.kt" "$APP_SRC/ui/theme/Theme.kt"
