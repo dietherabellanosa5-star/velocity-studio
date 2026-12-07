@@ -297,6 +297,10 @@ class StudioViewModel(
         }
     }
 
+    fun previewSelectedVoiceStyle() {
+        previewSceneVoiceover("Here is a quick voice preview. This is how your selected narration style will sound in Velocity Studio.")
+    }
+
     fun previewFullScriptVoiceover() {
         val proj = _uiState.value.activeProject ?: return
         val fullNarration = proj.scenes.joinToString(". ") { it.narration }
