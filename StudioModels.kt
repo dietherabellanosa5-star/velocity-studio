@@ -92,19 +92,19 @@ enum class VoicePersona(
     val speechRate: Float,
     val description: String
 ) {
-    ENERGETIC_MALE("Energetic Male", 1.04f, 1.16f, "Fast-paced viral narrator"),
-    DEEP_STORYTELLER("Deep Storyteller", 0.80f, 0.94f, "Lower-pitched suspenseful narration"),
-    CASUAL_GENZ("Casual Gen-Z", 1.12f, 1.08f, "Bright, conversational delivery"),
-    CINEMATIC_TRAILER("Cinematic Trailer", 0.88f, 0.90f, "Measured dramatic delivery with strong pauses"),
-    WARM_FRIENDLY("Warm & Friendly", 1.02f, 0.96f, "Relaxed, welcoming conversational delivery"),
-    BRIGHT_EXPRESSIVE("Bright & Expressive", 1.18f, 1.12f, "Lively, upbeat delivery for animated stories"),
-    DOCUMENTARY("Documentary Narrator", 0.94f, 0.98f, "Clear, steady explanatory narration"),
-    MYSTERY_SUSPENSE("Mystery & Suspense", 0.76f, 0.86f, "Slower, lower-pitched suspenseful delivery"),
-    PUNCHY_SHORTS("Punchy Shorts", 1.10f, 1.25f, "Quick, energetic short-form narration");
+    HYPE_HOST("Hype Host", 1.16f, 1.18f, "High-energy creator narration with a punchy pace"),
+    DEEP_CINEMA("Deep Cinema", 0.78f, 0.90f, "Low, deliberate delivery for dramatic edits"),
+    STORYTELLER("Warm Storyteller", 0.98f, 0.94f, "Natural, warm pacing for narrated stories"),
+    PLAYFUL_CHARACTER("Playful Character", 1.24f, 1.10f, "Bright, animated delivery with extra energy"),
+    CALM_EXPLAINER("Calm Explainer", 0.94f, 0.88f, "Relaxed and clear educational narration"),
+    SUSPENSE("Suspense", 0.84f, 0.82f, "Slower delivery for mystery and tension"),
+    NEWS_HOST("News Host", 1.02f, 1.02f, "Confident, crisp presenter-style narration"),
+    PODCAST("Casual Podcast", 1.04f, 0.96f, "Easygoing conversational delivery"),
+    RAPID_SHORTS("Rapid Shorts", 1.12f, 1.26f, "Fast, lively delivery for short-form clips");
 
     companion object {
         fun fromRaw(raw: String?): VoicePersona =
-            entries.firstOrNull { it.name == raw } ?: ENERGETIC_MALE
+            entries.firstOrNull { it.name == raw } ?: HYPE_HOST
     }
 }
 
@@ -333,7 +333,7 @@ data class StudioProject(
     val referenceUrl: String? = null,
     val aspectRatio: String = VideoAspectRatio.PORTRAIT_9_16.name,
     val targetDurationSec: Int = 60,
-    val voicePersona: String = VoicePersona.ENERGETIC_MALE.name,
+    val voicePersona: String = VoicePersona.HYPE_HOST.name,
     val visualStyle: String = VisualStyle.BLOCKY_3D.name,
     val captionStyle: String = CaptionStyle.VELOCITY_ICE.name,
     val scenes: List<StudioScene> = emptyList(),
