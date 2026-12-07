@@ -523,7 +523,7 @@ fun ClipperScreen(
                 val clip = state.activeClip!!
                 val totalDuration = state.metadata?.durationMs?.coerceAtLeast(clip.endMs) ?: clip.endMs.coerceAtLeast(30_000L)
                 val captionStyle = CaptionStyle.fromRaw(clip.captionStyle)
-                val playableSource = clip.exportedVideoPath ?: clip.localVideoPath ?: state.metadata?.playableStreamUrl
+                val playableSource = clip.exportedVideoPath?.takeIf { File(it).exists() } ?: clip.localVideoPath?.takeIf { File(it).exists() }
 
                 item {
                     Card(
@@ -545,7 +545,7 @@ fun ClipperScreen(
                                     .aspectRatio(9f / 16f)
                                     .clip(RoundedCornerShape(18.dp))
                                     .background(ObsidianBg)
-                                    .clickable { viewModel.togglePlayback() },
+                                    .clickable(enabled = !playableSource.isNullOrBlank()) { viewModel.togglePlayback() },
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (!playableSource.isNullOrBlank()) {
@@ -559,13 +559,42 @@ fun ClipperScreen(
                                         onPlayingChanged = viewModel::onPlayingChanged,
                                         modifier = Modifier.fillMaxSize()
                                     )
-                                } else if (!clip.thumbnailUrl.isNullOrBlank()) {
-                                    AsyncImage(
-                                        model = clip.thumbnailUrl,
-                                        contentDescription = clip.title,
-                                        contentScale = ContentScale.Crop,
-                                        modifier = Modifier.fillMaxSize()
-                                    )
+                                } else {
+                                    if (!clip.thumbnailUrl.isNullOrBlank()) {
+                                        AsyncImage(
+                                            model = clip.thumbnailUrl,
+                                            contentDescription = clip.title,
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier
+                                            .align(Alignment.Center)
+                                            .padding(20.dp)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(ObsidianBg.copy(alpha = 0.88f))
+                                            .padding(14.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.UploadFile,
+                                            contentDescription = null,
+                                            tint = ElectricLightBlue,
+                                            modifier = Modifier.size(28.dp)
+                                        )
+                                        Text(
+                                            "Import an MP4/MOV to preview",
+                                            color = CrispWhite,
+                                            style = MaterialTheme.typography.labelLarge
+                                        )
+                                        Text(
+                                            "Link analysis found moments, but this source cannot be played or exported here.",
+                                            color = CoolMutedGray,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
                                 }
 
                                 // Live Caption Overlay
@@ -580,7 +609,7 @@ fun ClipperScreen(
                                 )
 
                                 // Center Play/Pause indicator when paused
-                                if (!state.isPlaying) {
+                                if (!playableSource.isNullOrBlank() && !state.isPlaying) {
                                     Box(
                                         modifier = Modifier
                                             .size(56.dp)
@@ -623,6 +652,7 @@ fun ClipperScreen(
                             ) {
                                 IconButton(
                                     onClick = viewModel::togglePlayback,
+                                    enabled = !playableSource.isNullOrBlank(),
                                     modifier = Modifier.testTag("clip_play_pause_button")
                                 ) {
                                     Icon(
@@ -859,7 +889,7 @@ fun ClipperScreen(
                                             viewModel.exportClipMp4(context)
                                         }
                                     },
-                                    enabled = !state.isExporting && !state.isProcessing,
+                                    enabled = !state.isExporting && !state.isProcessing && !playableSource.isNullOrBlank(),
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = ElectricLightBlue,
                                         contentColor = ObsidianBg
