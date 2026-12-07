@@ -141,8 +141,8 @@ class ClipperViewModel(
                         candidates = candidates,
                         activeClip = initialClip,
                         playbackPositionMs = initialClip.startMs,
-                        isPlaying = !meta.localVideoPath.isNullOrBlank() || !meta.playableStreamUrl.isNullOrBlank(),
-                        statusMessage = if (meta.localVideoPath == null && meta.playableStreamUrl == null) {
+                        isPlaying = !meta.localVideoPath.isNullOrBlank() && File(meta.localVideoPath).exists(),
+                        statusMessage = if (meta.localVideoPath.isNullOrBlank() || !File(meta.localVideoPath).exists()) {
                             "Metadata & AI hooks ready. Attach local MP4/MOV via Upload if you want physical 9:16 burn-in export."
                         } else {
                             "Found ${candidates.size} viral moments ready for editing."
@@ -431,7 +431,8 @@ class ClipperViewModel(
         if (localSource.isNullOrBlank() || !File(localSource).exists()) {
             _uiState.update {
                 it.copy(
-                    errorMessage = "This link can be analyzed, but it is not an exportable video file. Import an MP4/MOV copy that you own or have permission to use, then export your edited clip."
+                    errorMessage = null,
+                    statusMessage = "Analysis is ready. To preview and export, import an MP4/MOV copy that you own or have permission to use."
                 )
             }
             return
