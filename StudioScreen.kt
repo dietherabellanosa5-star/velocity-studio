@@ -372,6 +372,24 @@ fun StudioScreen(
                                     )
                                 }
                             }
+                            OutlinedButton(
+                                onClick = viewModel::previewSelectedVoiceStyle,
+                                border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.6f)),
+                                shape = RoundedCornerShape(999.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.VolumeUp,
+                                    contentDescription = null,
+                                    tint = IceBlue,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = if (state.isSpeakingPreview) "Stop voice preview" else "Preview selected voice",
+                                    color = IceBlue
+                                )
+                            }
                         }
 
                         // Visual style is revealed only after the creator taps Continue.
