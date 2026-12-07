@@ -334,7 +334,7 @@ fun StudioScreen(
                             }
                         }
 
-                        // Voiceover Persona Selector
+                        // Expressive Voice Style Picker
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -347,7 +347,7 @@ fun StudioScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Voiceover Persona (Zero-Key Neural TTS)",
+                                    text = "Expressive Voice Style",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = CrispWhite
                                 )
