@@ -5,7 +5,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -62,12 +64,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
@@ -100,6 +104,8 @@ import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.IceBlue
 import com.example.ui.theme.ObsidianBg
 import com.example.ui.theme.SurfaceContainerHigh
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import kotlin.math.cos
 import kotlin.math.sin
 import java.io.File
@@ -931,46 +937,52 @@ private fun VisualStyleWheel(
     selected: VisualStyle,
     onSelect: (VisualStyle) -> Unit
 ) {
-    Box(
+    var targetRotation by remember { mutableFloatStateOf(0f) }
+    val rotation by animateFloatAsState(
+        targetValue = targetRotation,
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = 220f),
+        label = "visual_style_wheel_rotation"
+    )
+
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(292.dp),
+            .height(352.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .pointerInput(Unit) {
+                detectDragGestures { change, dragAmount ->
+                    change.consume()
+                    targetRotation = (targetRotation + dragAmount.x * 0.75f) % 360f
+                }
+            },
         contentAlignment = Alignment.Center
     ) {
-        Surface(
-            modifier = Modifier.size(118.dp),
-            shape = CircleShape,
-            color = DeepCyanContainer,
-            border = BorderStroke(1.dp, ElectricLightBlue.copy(alpha = 0.7f))
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = IceBlue)
-                    Text("STYLE", color = IceBlue, style = MaterialTheme.typography.labelSmall)
-                }
-            }
-        }
+        val itemWidth = 82.dp
+        val itemHeight = 44.dp
+        val radius = minOf(maxWidth / 2f - itemWidth / 2f - 5.dp, maxHeight / 2f - itemHeight / 2f - 5.dp)
+            .coerceAtLeast(0.dp)
+
         animationReferenceStyles.forEachIndexed { index, style ->
-            val angle = (2.0 * Math.PI * index / animationReferenceStyles.size) - (Math.PI / 2.0)
-            val x = (cos(angle) * 112.0).dp
-            val y = (sin(angle) * 112.0).dp
+            val angle = Math.toRadians((360.0 * index / animationReferenceStyles.size) - 90.0 + rotation)
+            val x = (cos(angle) * radius.value).dp
+            val y = (sin(angle) * radius.value).dp
             Card(
                 onClick = { onSelect(style) },
                 modifier = Modifier
                     .offset(x = x, y = y)
-                    .width(108.dp)
-                    .height(48.dp),
+                    .width(itemWidth)
+                    .height(itemHeight),
                 colors = CardDefaults.cardColors(
                     containerColor = if (selected == style) DeepCyanContainer else ElevatedSlate
                 ),
                 border = BorderStroke(
-                    1.dp,
+                    if (selected == style) 1.5.dp else 1.dp,
                     if (selected == style) ElectricLightBlue else CrispBorder
                 ),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(14.dp)
             ) {
                 Box(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 5.dp),
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 3.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -981,6 +993,20 @@ private fun VisualStyleWheel(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
+                }
+            }
+        }
+
+        Surface(
+            modifier = Modifier.size(82.dp),
+            shape = CircleShape,
+            color = DeepCyanContainer,
+            border = BorderStroke(1.5.dp, ElectricLightBlue.copy(alpha = 0.8f))
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = IceBlue, modifier = Modifier.size(22.dp))
+                    Text("SPIN", color = IceBlue, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
             }
         }
