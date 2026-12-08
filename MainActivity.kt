@@ -756,6 +756,7 @@ private fun AuthenticatedStudioShell(user: FirebaseUser) {
             )
             StudioWorkspace.AI_ASSISTANT -> VelocityAiWorkspace()
             StudioWorkspace.SETTINGS -> VelocitySettingsWorkspace()
+            StudioWorkspace.LIVE_UPDATES -> VelocityLiveUpdatesWorkspace()
         }
     }
 }
