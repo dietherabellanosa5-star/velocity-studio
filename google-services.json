@@ -30,6 +30,14 @@
           }
         },
         {
+          "client_id": "500347802285-rss5c0opqg9evqht39goc7b4qr8vvtbi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.velocitystudio.kxqmpz",
+            "certificate_hash": "83b25ebe02036c8c4f53fa0046d19b4ae0dbd1b4"
+          }
+        },
+        {
           "client_id": "500347802285-v5hq9pj983deg759lftv6h775plhh08c.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
