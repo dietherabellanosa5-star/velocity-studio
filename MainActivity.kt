@@ -223,13 +223,13 @@ object AppUiPreferences {
         showWorkspaceLabels = p.getBoolean(NAV_LABELS, true)
         reduceMotion = p.getBoolean(REDUCE_MOTION, false)
         christmasTheme = p.getBoolean(CHRISTMAS_THEME, false)
-        VelocityPalette.setChristmas(christmasTheme)
+        VelocityPalette.updateChristmasTheme(christmasTheme)
     }
 
     fun setChristmas(context: Context, enabled: Boolean) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(CHRISTMAS_THEME, enabled).apply()
         christmasTheme = enabled
-        VelocityPalette.setChristmas(enabled)
+        VelocityPalette.updateChristmasTheme(enabled)
     }
 
     fun set(context: Context, key: String, value: Boolean) {
