@@ -535,7 +535,15 @@ fun ClipperScreen(
                 val clip = state.activeClip!!
                 val totalDuration = state.metadata?.durationMs?.coerceAtLeast(clip.endMs) ?: clip.endMs.coerceAtLeast(30_000L)
                 val captionStyle = CaptionStyle.fromRaw(clip.captionStyle)
-                val playableSource = clip.exportedVideoPath?.takeIf { File(it).exists() } ?: clip.localVideoPath?.takeIf { File(it).exists() }
+                val localPlayableSource = clip.localVideoPath?.takeIf { File(it).exists() }
+                val exportedPlayableSource = clip.exportedVideoPath?.takeIf { File(it).exists() }
+                val isExportedPreview = localPlayableSource == null && exportedPlayableSource != null
+                val playableSource = localPlayableSource ?: exportedPlayableSource
+                val previewStartMs = if (isExportedPreview) 0L else clip.startMs
+                val previewEndMs = if (isExportedPreview) (clip.endMs - clip.startMs).coerceAtLeast(1000L) else clip.endMs
+                val previewSeekMs = state.seekTriggerMs?.let {
+                    if (isExportedPreview) (it - clip.startMs).coerceAtLeast(0L) else it
+                }
 
                 item {
                     Card(
@@ -563,11 +571,15 @@ fun ClipperScreen(
                                 if (!playableSource.isNullOrBlank()) {
                                     ExoPlayerPreview(
                                         mediaUriString = playableSource,
-                                        clipStartMs = clip.startMs,
-                                        clipEndMs = clip.endMs,
+                                        clipStartMs = previewStartMs,
+                                        clipEndMs = previewEndMs,
                                         isPlaying = state.isPlaying,
-                                        seekTriggerMs = state.seekTriggerMs,
-                                        onPositionUpdate = viewModel::onPlaybackPositionUpdate,
+                                        seekTriggerMs = previewSeekMs,
+                                        onPositionUpdate = { position ->
+                                            viewModel.onPlaybackPositionUpdate(
+                                                if (isExportedPreview) position + clip.startMs else position
+                                            )
+                                        },
                                         onPlayingChanged = viewModel::onPlayingChanged,
                                         modifier = Modifier.fillMaxSize()
                                     )
