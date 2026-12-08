@@ -7,6 +7,43 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:500347802285:android:0a99b154221e5adaecac24",
+        "android_client_info": {
+          "package_name": "com.aistudio.velocitylite"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "500347802285-u05up34uj3v5e01r3j6oofmrigrv7ael.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.velocitylite",
+            "certificate_hash": "ef347a5538eeafa04a328e0a8b53cd6735178c0c"
+          }
+        },
+        {
+          "client_id": "500347802285-4g3ovaa522a4if7d03e8lf4e48smovbp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOCZA3JNxO5wiNc_9FIEguuwQbkVU06qo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "500347802285-4g3ovaa522a4if7d03e8lf4e48smovbp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:500347802285:android:0b2f5fcfc493c90aecac24",
         "android_client_info": {
           "package_name": "com.aistudio.velocitystudio.kxqmpz"
@@ -22,11 +59,27 @@
           }
         },
         {
+          "client_id": "500347802285-64j29kmc565jjrk84f0shdk2f8mknqtm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.velocitystudio.kxqmpz",
+            "certificate_hash": "ef347a5538eeafa04a328e0a8b53cd6735178c0c"
+          }
+        },
+        {
           "client_id": "500347802285-m2lkgla7aqkri1gqddasd0ir5u4lh7n6.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.aistudio.velocitystudio.kxqmpz",
             "certificate_hash": "9724bbf004af469e5904fcf7ab1d7a70c626a247"
+          }
+        },
+        {
+          "client_id": "500347802285-rss5c0opqg9evqht39goc7b4qr8vvtbi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.velocitystudio.kxqmpz",
+            "certificate_hash": "83b25ebe02036c8c4f53fa0046d19b4ae0dbd1b4"
           }
         },
         {
