@@ -29,7 +29,7 @@ class VideoLinkExtractor(
         .build()
 ) {
     /**
-     * Strictly accepts ONLY YouTube (videos, Shorts, live), TikTok, and Instagram (Reels/Videos).
+     * Accepts supported social links for metadata previews and direct MP4/MOV file URLs for editing.
      */
     fun validatePlatformUrl(rawUrl: String): SourcePlatform? {
         val trimmed = rawUrl.trim()
@@ -76,7 +76,7 @@ class VideoLinkExtractor(
         val platform = validatePlatformUrl(rawUrl)
             ?: return@withContext Result.failure(
                 IllegalArgumentException(
-                    "Unsupported URL. Only YouTube, TikTok, and Instagram links are supported."
+                    "Unsupported URL. Use YouTube, TikTok, Instagram, or a direct MP4/MOV file URL."
                 )
             )
         val normalizedUrl = if (rawUrl.trim().startsWith("http")) rawUrl.trim() else "https://${rawUrl.trim()}"
@@ -102,19 +102,30 @@ class VideoLinkExtractor(
      */
     private fun extractDirectVideo(url: String): Result<VideoMetadata> {
         return try {
-            val request = Request.Builder()
+            val headRequest = Request.Builder()
                 .url(url)
                 .head()
                 .header("User-Agent", "VelocityStudio/1.0 (Android)")
                 .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) {
+            var response = client.newCall(headRequest).execute()
+            if (response.code == 405 || response.code == 501) {
+                response.close()
+                val rangeRequest = Request.Builder()
+                    .url(url)
+                    .get()
+                    .header("Range", "bytes=0-0")
+                    .header("User-Agent", "VelocityStudio/1.0 (Android)")
+                    .build()
+                response = client.newCall(rangeRequest).execute()
+            }
+            response.use { checked ->
+                if (!checked.isSuccessful && checked.code != 206) {
                     return Result.failure(
-                        IllegalStateException("The direct video link returned HTTP ${response.code}. Check that the file is public and playable.")
+                        IllegalStateException("The direct video link returned HTTP ${checked.code}. Check that the file is public and playable.")
                     )
                 }
-                val contentType = response.header("Content-Type").orEmpty().lowercase()
-                val length = response.header("Content-Length")?.toLongOrNull() ?: -1L
+                val contentType = checked.header("Content-Type").orEmpty().lowercase()
+                val length = checked.header("Content-Length")?.toLongOrNull() ?: -1L
                 if (contentType.isNotBlank() && !contentType.startsWith("video/") &&
                     !contentType.contains("octet-stream")) {
                     return Result.failure(IllegalArgumentException("That URL does not appear to point directly to a video file."))
