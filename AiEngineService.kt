@@ -474,10 +474,13 @@ class AiEngineService(
 
             Write an engaging, high-retention script split into $sceneCount scenes.
             Keep a clear visual identity across the entire video: recurring characters must retain the same appearance, clothing, age range, and defining features; locations and color palette should remain coherent unless the story changes them.
-            Make each scene visually distinct while preserving continuity. Use one clear focal subject, purposeful camera framing, readable foreground/background separation, and specific environmental details.
+            Treat the storyboard as consecutive keyframes from one continuous short film, not a set of unrelated posters.
+            Make each scene visually distinct while preserving character identity, clothing, location layout, and lighting continuity.
+            Every scene must show a clear action in progress: a character moving, reacting, interacting with an object, changing position, or causing a visible event. Avoid static standing poses, repeated compositions, title-card layouts, and generic portraits.
+            Vary the shot language across the sequence (wide establishing shot, medium action shot, close reaction shot, low or high angle) while keeping the main subject recognizable.
             For each scene provide:
-            - narration: original, punchy spoken sentence(s) timed cleanly for voiceover
-            - visualPrompt: a detailed image-generation prompt tailored to "${visualStyle.title}" and its art direction; repeat key character appearance details when characters recur; describe camera angle, lighting, setting, action, and mood; do NOT include text, subtitles, logos, or watermarks
+            - narration: original, punchy spoken sentence(s) timed cleanly for voiceover; use natural punctuation and short breath-friendly phrases
+            - visualPrompt: a detailed image-generation prompt tailored to "${visualStyle.title}" and its art direction; repeat key character appearance details when characters recur; describe the exact visible action, body pose, camera angle, lighting, setting, and mood; do NOT include text, subtitles, logos, or watermarks
             - durationSec: integer seconds per scene summing near $targetDurationSec
         """.trimIndent()
 
