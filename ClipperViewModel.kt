@@ -108,7 +108,10 @@ class ClipperViewModel(
                     _uiState.update { it.copy(pipelineStepLabel = "Downloading stream & extracting audio...") }
                     val cachedFile = linkExtractor.downloadStreamToCache(context, meta.playableStreamUrl!!)
                     if (cachedFile != null) {
-                        meta = meta.copy(localVideoPath = cachedFile.absolutePath)
+                        meta = meta.copy(
+                            localVideoPath = cachedFile.absolutePath,
+                            durationMs = linkExtractor.readLocalVideoDurationMs(cachedFile)
+                        )
                         if (meta.wordTimestamps.isEmpty()) {
                             _uiState.update { it.copy(pipelineStepLabel = "Transcribing spoken words with AI...") }
                             val audioFile = videoEngine.extractAudioTrack(context, cachedFile.absolutePath).getOrNull()
@@ -141,9 +144,17 @@ class ClipperViewModel(
                         candidates = candidates,
                         activeClip = initialClip,
                         playbackPositionMs = initialClip.startMs,
-                        isPlaying = !meta.localVideoPath.isNullOrBlank() || !meta.playableStreamUrl.isNullOrBlank(),
-                        statusMessage = if (meta.localVideoPath == null && meta.playableStreamUrl == null) {
-                            "Metadata & AI hooks ready. Attach local MP4/MOV via Upload if you want physical 9:16 burn-in export."
+                        isPlaying = !meta.localVideoPath.isNullOrBlank() && File(meta.localVideoPath).exists(),
+                        statusMessage = if (meta.localVideoPath.isNullOrBlank() || !File(meta.localVideoPath).exists()) {
+                            if (meta.platform == SourcePlatform.YOUTUBE) {
+                                if (meta.wordTimestamps.isEmpty()) {
+                                    "YouTube preview is ready. No source captions were found; attach an MP4/MOV to generate captions and export."
+                                } else {
+                                    "YouTube preview and ${candidates.size} clip moments are ready. Attach an MP4/MOV to edit and export."
+                                }
+                            } else {
+                                "Analysis is ready. Attach an MP4/MOV to preview, generate captions, and export."
+                            }
                         } else {
                             "Found ${candidates.size} viral moments ready for editing."
                         }
@@ -387,6 +398,19 @@ class ClipperViewModel(
                 val duration = meta.durationMs.coerceAtLeast(1000L)
                 val safeStart = selectedClip.startMs.coerceIn(0L, (duration - 1000L).coerceAtLeast(0L))
                 val safeEnd = selectedClip.endMs.coerceIn(safeStart + 1000L, duration.coerceAtLeast(safeStart + 1000L))
+
+                var captionWords = selectedClip.segments
+                if (selectedClip.captionsEnabled && captionWords.isEmpty()) {
+                    _uiState.update { it.copy(pipelineStepLabel = "Generating captions from the attached MP4/MOV...") }
+                    val audioFile = videoEngine.extractAudioTrack(context, localPath).getOrNull()
+                    if (audioFile != null) {
+                        captionWords = aiEngine.transcribeAudioFile(audioFile, duration).getOrNull().orEmpty()
+                    }
+                }
+                val clipCaptionWords = captionWords.filter {
+                    it.startMs <= safeEnd && it.endMs >= safeStart
+                }
+
                 val attachedClip = selectedClip.copy(
                     sourcePlatform = meta.platform.name,
                     sourceUrl = meta.url,
@@ -394,7 +418,8 @@ class ClipperViewModel(
                     localVideoPath = localPath,
                     exportedVideoPath = null,
                     startMs = safeStart,
-                    endMs = safeEnd
+                    endMs = safeEnd,
+                    segments = clipCaptionWords
                 )
 
                 _uiState.update {
@@ -403,10 +428,15 @@ class ClipperViewModel(
                         pipelineStepLabel = "",
                         metadata = meta,
                         activeClip = attachedClip,
+                        isPlaying = true,
                         playbackPositionMs = safeStart,
                         seekTriggerMs = safeStart,
                         exportedFilePath = null,
-                        statusMessage = "Source video attached. Exporting your selected clip..."
+                        statusMessage = if (attachedClip.captionsEnabled && attachedClip.segments.isEmpty()) {
+                            "Source video attached. No transcript was available, so export will have no burned-in captions."
+                        } else {
+                            "Source video attached. Exporting your selected clip..."
+                        }
                     )
                 }
                 exportClipMp4(context)
@@ -431,7 +461,8 @@ class ClipperViewModel(
         if (localSource.isNullOrBlank() || !File(localSource).exists()) {
             _uiState.update {
                 it.copy(
-                    errorMessage = "This link can be analyzed, but it is not an exportable video file. Import an MP4/MOV copy that you own or have permission to use, then export your edited clip."
+                    errorMessage = null,
+                    statusMessage = "Analysis is ready. To preview and export, import an MP4/MOV copy that you own or have permission to use."
                 )
             }
             return
