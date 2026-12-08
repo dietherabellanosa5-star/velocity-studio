@@ -1,0 +1,166 @@
+name: Build Velocity Lite tester APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - velocity-lite/legacy-stable
+    paths:
+      - ".github/workflows/velocity-lite-test.yml"
+      - "velocity-studio.zip"
+      - "google-services.json"
+      - "AuthScreen.kt"
+      - "ClipperScreen.kt"
+      - "ClipperViewModel.kt"
+      - "StudioModels.kt"
+      - "AiEngineService.kt"
+      - "VideoProcessingEngine.kt"
+      - "CaptionPreviewOverlay.kt"
+      - "VelocityAssistantPanel.kt"
+      - "MainActivity.kt"
+      - "AppCheckConfig.kt"
+      - "StudioScreen.kt"
+      - "VaultScreen.kt"
+      - "TtsVoiceoverEngine.kt"
+
+permissions:
+  contents: read
+
+jobs:
+  build-lite-tester:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Velocity Lite legacy baseline
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Extract legacy Android project
+        run: |
+          mkdir -p extracted
+          unzip -q velocity-studio.zip -d extracted
+          PROJECT_DIR="$(find "$GITHUB_WORKSPACE/extracted" -name settings.gradle.kts -printf '%h\n' -quit)"
+          test -n "$PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Apply legacy app sources and create separate Lite identity
+        run: |
+          set -euo pipefail
+          APP_SRC="$PROJECT_DIR/app/src/main/java/com/example"
+          install -D -m 0644 AuthScreen.kt "$APP_SRC/ui/auth/AuthScreen.kt"
+          install -D -m 0644 ClipperScreen.kt "$APP_SRC/ui/clipper/ClipperScreen.kt"
+          install -D -m 0644 ClipperViewModel.kt "$APP_SRC/ui/clipper/ClipperViewModel.kt"
+          install -D -m 0644 StudioModels.kt "$APP_SRC/data/model/StudioModels.kt"
+          install -D -m 0644 AiEngineService.kt "$APP_SRC/data/remote/AiEngineService.kt"
+          install -D -m 0644 VideoProcessingEngine.kt "$APP_SRC/data/media/VideoProcessingEngine.kt"
+          install -D -m 0644 CaptionPreviewOverlay.kt "$APP_SRC/ui/components/CaptionPreviewOverlay.kt"
+          install -D -m 0644 VelocityAssistantPanel.kt "$APP_SRC/ui/components/VelocityAssistantPanel.kt"
+          install -D -m 0644 MainActivity.kt "$APP_SRC/MainActivity.kt"
+          install -D -m 0644 AppCheckConfig.kt "$APP_SRC/data/remote/AppCheckConfig.kt"
+          install -D -m 0644 StudioScreen.kt "$APP_SRC/ui/studio/StudioScreen.kt"
+          install -D -m 0644 VaultScreen.kt "$APP_SRC/ui/vault/VaultScreen.kt"
+          install -D -m 0644 Color.kt "$APP_SRC/ui/theme/Color.kt"
+          install -D -m 0644 Theme.kt "$APP_SRC/ui/theme/Theme.kt"
+          RES="$PROJECT_DIR/app/src/main/res"
+          install -D -m 0644 colors.xml "$RES/values/colors.xml"
+          install -D -m 0644 themes.xml "$RES/values/themes.xml"
+          install -D -m 0644 ic_launcher_foreground.xml "$RES/drawable/ic_launcher_foreground.xml"
+          install -D -m 0644 ic_launcher_background.xml "$RES/drawable/ic_launcher_background.xml"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re
+          root = Path(os.environ["PROJECT_DIR"])
+          gradle = root / "app/build.gradle.kts"
+          src = gradle.read_text()
+          old = "com.aistudio.velocitystudio.kxqmpz"
+          new = "com.aistudio.velocitylite"
+          if old not in src:
+              raise SystemExit("Expected original Velocity application ID was not found; refusing an unsafe package edit.")
+          src = src.replace(old, new)
+          gradle.write_text(src)
+          strings = root / "app/src/main/res/values/strings.xml"
+          if strings.exists():
+              s = strings.read_text()
+              s = re.sub(r'(<string\s+name="app_name">).*?(</string>)', r'\1Velocity Lite\2', s, count=1)
+              strings.write_text(s)
+          manifest = root / "app/src/main/AndroidManifest.xml"
+          m = manifest.read_text()
+          if 'android.permission.ACCESS_NETWORK_STATE' not in m:
+              m = m.replace('<application', '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n\n    <application', 1)
+              manifest.write_text(m)
+          firebase = Path("google-services.json")
+          if firebase.exists():
+              data = json.loads(firebase.read_text())
+              matched = False
+              for client in data.get("client", []):
+                  for info in client.get("client_info", {}).get("android_client_info", []):
+                      if info.get("package_name") == old:
+                          info["package_name"] = new
+                          matched = True
+              if not matched:
+                  raise SystemExit("No original Android package entry found in google-services.json.")
+              (root / "app/google-services.json").write_text(json.dumps(data, indent=2))
+          else:
+              raise SystemExit("google-services.json is missing.")
+          print("Velocity Lite applicationId and launcher label configured.")
+          PY
+          mkdir -p "$RES/mipmap-anydpi-v26" "$RES/mipmap-anydpi"
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'ICON'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          ICON
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+
+      - name: Configure debug-only Firebase App Check
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p = Path(os.environ["PROJECT_DIR"]) / "app/build.gradle.kts"
+          s = p.read_text()
+          if "dependencies {" not in s:
+              raise SystemExit("Could not locate app dependencies block.")
+          if "firebase-appcheck-debug" not in s:
+              s = s.replace("dependencies {", 'dependencies {\n    implementation("com.google.firebase:firebase-appcheck-debug")', 1)
+          p.write_text(s)
+          PY
+
+      - name: Build Velocity Lite tester APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Label and upload tester APK
+        run: |
+          set -euo pipefail
+          APK="$(find "$PROJECT_DIR/app/build/outputs/apk/debug" -type f -name '*.apk' -print -quit)"
+          test -n "$APK"
+          mkdir -p tester-output
+          cp "$APK" tester-output/velocity-lite-tester.apk
+          sha256sum tester-output/velocity-lite-tester.apk | tee tester-output/SHA256SUMS.txt
+
+      - name: Upload Velocity Lite tester
+        uses: actions/upload-artifact@v4
+        with:
+          name: velocity-lite-tester-apk
+          path: tester-output/*
+          if-no-files-found: error
+          retention-days: 30
