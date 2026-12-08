@@ -63,7 +63,9 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.coroutines.resume
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -325,7 +327,12 @@ class VideoProcessingEngine(
                 cursorMs += durMs
             }
 
-            val fullPcm = mergedPcmStream.toByteArray()
+            val voicePcm = mergedPcmStream.toByteArray()
+            val fullPcm = mixOriginalMusicAndSceneEffects(
+                voicePcm = voicePcm,
+                sampleRate = targetSampleRate,
+                sceneDurationsMs = sceneDurationsMs
+            )
             val totalDurationMs = cursorMs.coerceAtLeast(3000L)
 
             // 3. Encode Video + Audio into real MP4 via MediaCodec + MediaMuxer
@@ -361,6 +368,85 @@ class VideoProcessingEngine(
             Log.e(TAG, "Studio MP4 render failed", e)
             Result.failure(e)
         }
+    }
+
+
+    /**
+     * Mixes an original, locally synthesized upbeat backing track and short transition
+     * whooshes under the narration. No copyrighted music or remote audio assets are used.
+     * The narration remains dominant through gentle ducking and a soft limiter.
+     */
+    private fun mixOriginalMusicAndSceneEffects(
+        voicePcm: ByteArray,
+        sampleRate: Int,
+        sceneDurationsMs: List<Long>
+    ): ByteArray {
+        if (voicePcm.size < 2 || sampleRate <= 0) return voicePcm
+        val sampleCount = voicePcm.size / 2
+        val voice = ByteBuffer.wrap(voicePcm).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val output = ByteBuffer.allocate(sampleCount * 2).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val bpm = 108.0
+        val beatSamples = (sampleRate * 60.0 / bpm).toInt().coerceAtLeast(1)
+        val barSamples = beatSamples * 4
+        val roots = doubleArrayOf(110.0, 130.81, 146.83, 98.0)
+        val transitionSamples = mutableListOf<Int>()
+        var elapsedMs = 0L
+        sceneDurationsMs.dropLast(1).forEach { duration ->
+            elapsedMs += duration
+            transitionSamples.add(((elapsedMs * sampleRate) / 1000L).toInt())
+        }
+        val twoPi = 2.0 * PI
+
+        for (i in 0 until sampleCount) {
+            val voiceSample = voice.get(i).toDouble()
+            val beatPosition = i % beatSamples
+            val beatNumber = i / beatSamples
+            val barNumber = i / barSamples
+            val root = roots[barNumber % roots.size]
+
+            val pad = (
+                sin(twoPi * root * i / sampleRate) * 0.34 +
+                sin(twoPi * root * 1.25 * i / sampleRate) * 0.17 +
+                sin(twoPi * root * 1.5 * i / sampleRate) * 0.12
+            )
+            val bassEnvelope = exp(-beatPosition.toDouble() / (sampleRate * 0.20))
+            val bass = sin(twoPi * (root / 2.0) * beatPosition / sampleRate) * bassEnvelope * 0.72
+
+            val beatInBar = beatNumber % 4
+            val snarePhase = beatPosition.toDouble() / sampleRate
+            val kick = if ((beatInBar == 0 || beatInBar == 2) && beatPosition < sampleRate * 0.16) {
+                sin(twoPi * (48.0 + 70.0 * exp(-beatPosition.toDouble() / (sampleRate * 0.035))) *
+                    beatPosition / sampleRate) *
+                    exp(-beatPosition.toDouble() / (sampleRate * 0.075)) * 0.92
+            } else 0.0
+            val snare = if ((beatInBar == 1 || beatInBar == 3) && snarePhase < 0.13) {
+                val noise = sin(i * 12.9898) * 0.55 + sin(i * 78.233) * 0.25
+                noise * exp(-snarePhase / 0.045) * 0.42
+            } else 0.0
+            val eighthPosition = i % (beatSamples / 2).coerceAtLeast(1)
+            val hat = if (eighthPosition < sampleRate * 0.018) {
+                sin(i * 0.91) * exp(-eighthPosition.toDouble() / (sampleRate * 0.008)) * 0.10
+            } else 0.0
+
+            var effect = 0.0
+            for (boundary in transitionSamples) {
+                val offset = i - boundary
+                if (offset in 0 until (sampleRate * 0.24)) {
+                    val progress = offset.toDouble() / (sampleRate * 0.24)
+                    val noise = sin(i * 19.19) * 0.55 + sin(i * 53.71) * 0.35
+                    effect += noise * sin(PI * progress) * 0.22
+                }
+            }
+
+            val music = pad * 0.28 + bass * 0.42 + kick + snare + hat
+            val duck = if (abs(voiceSample) > 450.0) 0.105 else 0.17
+            val mixed = voiceSample + music * 32767.0 * duck + effect * 32767.0
+            val limited = mixed / (1.0 + abs(mixed) / 32767.0 * 0.32)
+            output.put(i, limited.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort())
+        }
+        return ByteBuffer.allocate(sampleCount * 2).order(ByteOrder.LITTLE_ENDIAN).apply {
+            asShortBuffer().put(output)
+        }.array()
     }
 
     private fun encodeSlideshowWithAudioToMp4(
