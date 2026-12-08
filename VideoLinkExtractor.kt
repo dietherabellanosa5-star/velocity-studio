@@ -142,10 +142,8 @@ class VideoLinkExtractor(
                     durationMs = lengthSec * 1000L
                 }
 
-                // Extract direct non-ciphered stream URL if exposed
-                val streamMatch = Regex("\"url\"\\s*:\\s*\"(https://[^\"\\\\]+googlevideo\\.com/videoplayback[^\"]+)\"").find(html)
-                directStreamUrl = streamMatch?.groupValues?.getOrNull(1)
-                    ?.replace("\\u0026", "&")
+                // YouTube playback is handled through its official embedded player.
+                // Do not scrape or download private/temporary googlevideo stream URLs.
 
                 // Extract real YouTube captionTracks URL
                 val captionUrlMatch = Regex("\"baseUrl\"\\s*:\\s*\"(https://www\\.youtube\\.com/api/timedtext[^\"]+)\"").find(html)
