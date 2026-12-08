@@ -37,10 +37,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.FolderSpecial
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.FolderSpecial
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.BorderStroke
@@ -91,6 +93,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
+import org.json.JSONArray
+import org.json.JSONObject
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -167,6 +175,12 @@ enum class StudioWorkspace(
         R.string.nav_vault,
         Icons.Filled.Settings,
         Icons.Outlined.Settings
+    ),
+    LIVE_UPDATES(
+        R.string.vault_title,
+        R.string.nav_vault,
+        Icons.Filled.Info,
+        Icons.Outlined.Info
     )
 }
 
@@ -359,6 +373,105 @@ private fun VelocityAiWorkspace() {
 }
 
 @Composable
+private fun VelocityLiveUpdatesWorkspace() {
+    var updates by remember { mutableStateOf<List<VelocityLiveUpdate>>(emptyList()) }
+    var loading by remember { mutableStateOf(true) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var refreshKey by remember { mutableStateOf(0) }
+
+    LaunchedEffect(refreshKey) {
+        loading = true
+        error = null
+        try {
+            val payload = withContext(Dispatchers.IO) {
+                val connection = (URL("https://dietherabellanossa5-star.github.io/velocity-studio/live-updates.json").openConnection() as HttpURLConnection)
+                connection.connectTimeout = 8000
+                connection.readTimeout = 8000
+                connection.requestMethod = "GET"
+                connection.setRequestProperty("Cache-Control", "no-cache")
+                try {
+                    if (connection.responseCode !in 200..299) error("Server returned ${connection.responseCode}")
+                    connection.inputStream.bufferedReader().use { it.readText() }
+                } finally {
+                    connection.disconnect()
+                }
+            }
+            val items = JSONObject(payload).optJSONArray("updates") ?: JSONArray()
+            updates = (0 until items.length()).mapNotNull { index ->
+                val item = items.optJSONObject(index) ?: return@mapNotNull null
+                VelocityLiveUpdate(
+                    date = item.optString("date"),
+                    status = item.optString("status"),
+                    title = item.optString("title"),
+                    description = item.optString("description")
+                )
+            }
+            if (updates.isEmpty()) error = "No updates have been published yet."
+        } catch (e: Exception) {
+            error = "Couldn't load live updates. Check your connection and try again."
+        } finally {
+            loading = false
+        }
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)
+    ) {
+        item {
+            Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(5.dp)) {
+                Text("LIVE TEAM UPDATES", style = MaterialTheme.typography.headlineMedium, color = CrispWhite, fontWeight = FontWeight.Black)
+                Text("What the Velocity team is building, fixing, and testing right now.", color = CoolMutedGray, style = MaterialTheme.typography.bodyMedium)
+                Text("This feed syncs with the official website.", color = ElectricLightBlue, style = MaterialTheme.typography.labelSmall)
+            }
+        }
+        item {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End) {
+                TextButton(onClick = { refreshKey++ }, enabled = !loading) {
+                    Text(if (loading) "Refreshing…" else "Refresh updates", color = ElectricLightBlue)
+                }
+            }
+        }
+        if (loading && updates.isEmpty()) {
+            item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = ElectricLightBlue) }
+        }
+        if (error != null) {
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = ElevatedSlate), border = BorderStroke(1.dp, CrispBorder), shape = RoundedCornerShape(16.dp)) {
+                    Text(error.orEmpty(), color = CoolMutedGray, modifier = Modifier.padding(16.dp))
+                }
+            }
+        }
+        items(updates.size) { index ->
+            val update = updates[index]
+            Card(
+                colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
+                border = BorderStroke(1.dp, CrispBorder),
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(7.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text(update.status.uppercase(), color = ElectricLightBlue, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Text(update.date, color = CoolMutedGray, style = MaterialTheme.typography.labelSmall)
+                    }
+                    Text(update.title, color = CrispWhite, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(update.description, color = CoolMutedGray, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+private data class VelocityLiveUpdate(
+    val date: String,
+    val status: String,
+    val title: String,
+    val description: String
+)
+
+@Composable
 private fun VelocitySettingsWorkspace() {
     val context = LocalContext.current
     var feedback by remember { mutableStateOf("") }
@@ -535,6 +648,8 @@ private fun GuestStudioShell(
             )
             StudioWorkspace.AI_ASSISTANT -> VelocityAiWorkspace()
             StudioWorkspace.SETTINGS -> VelocitySettingsWorkspace()
+            StudioWorkspace.LIVE_UPDATES -> VelocityLiveUpdatesWorkspace()
+            StudioWorkspace.LIVE_UPDATES -> VelocityLiveUpdatesWorkspace()
         }
     }
 }
@@ -669,6 +784,7 @@ private fun StudioAdaptiveScaffold(
                     workspaceTitle = when (activeWorkspace) {
                         StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
                         StudioWorkspace.SETTINGS -> "Settings & Feedback"
+                        StudioWorkspace.LIVE_UPDATES -> "Live Updates"
                         else -> stringResource(activeWorkspace.titleRes)
                     },
                     userName = userName,
@@ -698,6 +814,7 @@ private fun StudioAdaptiveScaffold(
                             StudioWorkspace.PROJECT_VAULT -> "Project Vault"
                             StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
                             StudioWorkspace.SETTINGS -> "Settings"
+                            StudioWorkspace.LIVE_UPDATES -> "Live Updates"
                         }
                         Surface(
                             onClick = { onSelectWorkspace(dest) },
