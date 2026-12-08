@@ -404,6 +404,29 @@ class VideoProcessingEngine(
         var audioTrackIndex = -1
         var muxerStarted = false
 
+        data class PendingEncodedSample(
+            val trackIndex: Int,
+            val bytes: ByteArray,
+            val info: MediaCodec.BufferInfo
+        )
+        val pendingSamples = mutableListOf<PendingEncodedSample>()
+
+        fun writeOrQueueSample(trackIndex: Int, buffer: ByteBuffer, info: MediaCodec.BufferInfo) {
+            val duplicate = buffer.duplicate()
+            duplicate.position(info.offset)
+            duplicate.limit(info.offset + info.size)
+            if (muxerStarted) {
+                muxer.writeSampleData(trackIndex, duplicate, info)
+            } else {
+                val bytes = ByteArray(info.size)
+                duplicate.get(bytes)
+                val copiedInfo = MediaCodec.BufferInfo().apply {
+                    set(0, bytes.size, info.presentationTimeUs, info.flags)
+                }
+                pendingSamples.add(PendingEncodedSample(trackIndex, bytes, copiedInfo))
+            }
+        }
+
         val totalFrames = ((totalDurationMs * fps) / 1000L).toInt().coerceAtLeast(fps)
         val videoInfo = MediaCodec.BufferInfo()
         val audioInfo = MediaCodec.BufferInfo()
@@ -412,6 +435,15 @@ class VideoProcessingEngine(
             if (!muxerStarted && videoTrackIndex >= 0 && audioTrackIndex >= 0) {
                 muxer.start()
                 muxerStarted = true
+                // Preserve encoded samples produced while the second track format was pending.
+                pendingSamples.sortedBy { it.info.presentationTimeUs }.forEach { sample ->
+                    muxer.writeSampleData(
+                        sample.trackIndex,
+                        ByteBuffer.wrap(sample.bytes),
+                        sample.info
+                    )
+                }
+                pendingSamples.clear()
             }
         }
 
@@ -426,10 +458,8 @@ class VideoProcessingEngine(
                     tryStartMuxer()
                 } else if (outIdx >= 0) {
                     val buf = videoCodec.getOutputBuffer(outIdx)
-                    if (buf != null && videoInfo.size > 0 && (videoInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && muxerStarted) {
-                        buf.position(videoInfo.offset)
-                        buf.limit(videoInfo.offset + videoInfo.size)
-                        muxer.writeSampleData(videoTrackIndex, buf, videoInfo)
+                    if (buf != null && videoInfo.size > 0 && (videoInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                        writeOrQueueSample(videoTrackIndex, buf, videoInfo)
                     }
                     videoCodec.releaseOutputBuffer(outIdx, false)
                     if ((videoInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break
@@ -474,10 +504,8 @@ class VideoProcessingEngine(
                     tryStartMuxer()
                 } else if (outIdx >= 0) {
                     val buf = audioCodec.getOutputBuffer(outIdx)
-                    if (buf != null && audioInfo.size > 0 && (audioInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && muxerStarted) {
-                        buf.position(audioInfo.offset)
-                        buf.limit(audioInfo.offset + audioInfo.size)
-                        muxer.writeSampleData(audioTrackIndex, buf, audioInfo)
+                    if (buf != null && audioInfo.size > 0 && (audioInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                        writeOrQueueSample(audioTrackIndex, buf, audioInfo)
                     }
                     audioCodec.releaseOutputBuffer(outIdx, false)
                     if ((audioInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
