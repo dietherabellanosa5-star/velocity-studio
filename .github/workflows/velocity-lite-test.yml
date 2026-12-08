@@ -23,6 +23,7 @@ on:
       - "StudioViewModel.kt"
       - "VaultScreen.kt"
       - "TtsVoiceoverEngine.kt"
+      - "PollinationsImageService.kt"
 
 permissions:
   contents: read
@@ -69,7 +70,9 @@ jobs:
           install -D -m 0644 ClipperViewModel.kt "$APP_SRC/ui/clipper/ClipperViewModel.kt"
           install -D -m 0644 StudioModels.kt "$APP_SRC/data/model/StudioModels.kt"
           install -D -m 0644 AiEngineService.kt "$APP_SRC/data/remote/AiEngineService.kt"
+          install -D -m 0644 PollinationsImageService.kt "$APP_SRC/data/remote/PollinationsImageService.kt"
           install -D -m 0644 VideoProcessingEngine.kt "$APP_SRC/data/media/VideoProcessingEngine.kt"
+          install -D -m 0644 TtsVoiceoverEngine.kt "$APP_SRC/data/media/TtsVoiceoverEngine.kt"
           install -D -m 0644 CaptionPreviewOverlay.kt "$APP_SRC/ui/components/CaptionPreviewOverlay.kt"
           install -D -m 0644 VelocityAssistantPanel.kt "$APP_SRC/ui/components/VelocityAssistantPanel.kt"
           install -D -m 0644 MainActivity.kt "$APP_SRC/MainActivity.kt"
