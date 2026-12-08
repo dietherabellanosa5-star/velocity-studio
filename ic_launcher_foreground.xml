@@ -5,6 +5,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.82" android:scaleY="0.82">
     <!-- Deep graphite shadow gives the emblem a machined, raised profile. -->
     <path android:fillColor="#FF101216"
         android:pathData="M17,17 L34,17 L55,64 L74,17 L91,17 L61,91 L53,91 Z" />
@@ -63,4 +64,5 @@
         android:pathData="M35,52 L39,52 L39,53 L35,53 Z M69,52 L73,52 L73,53 L69,53 Z" />
     <path android:fillColor="#FF747B84"
         android:pathData="M54,35 L60,35 L60,36 L54,36 Z M54,71 L60,71 L60,72 L54,72 Z" />
+    </group>
 </vector>
