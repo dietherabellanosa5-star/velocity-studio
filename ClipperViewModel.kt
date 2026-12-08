@@ -387,6 +387,19 @@ class ClipperViewModel(
                 val duration = meta.durationMs.coerceAtLeast(1000L)
                 val safeStart = selectedClip.startMs.coerceIn(0L, (duration - 1000L).coerceAtLeast(0L))
                 val safeEnd = selectedClip.endMs.coerceIn(safeStart + 1000L, duration.coerceAtLeast(safeStart + 1000L))
+
+                var captionWords = selectedClip.segments
+                if (selectedClip.captionsEnabled && captionWords.isEmpty()) {
+                    _uiState.update { it.copy(pipelineStepLabel = "Generating captions from the attached MP4/MOV...") }
+                    val audioFile = videoEngine.extractAudioTrack(context, localPath).getOrNull()
+                    if (audioFile != null) {
+                        captionWords = aiEngine.transcribeAudioFile(audioFile, duration).getOrNull().orEmpty()
+                    }
+                }
+                val clipCaptionWords = captionWords.filter {
+                    it.startMs <= safeEnd && it.endMs >= safeStart
+                }
+
                 val attachedClip = selectedClip.copy(
                     sourcePlatform = meta.platform.name,
                     sourceUrl = meta.url,
@@ -394,7 +407,8 @@ class ClipperViewModel(
                     localVideoPath = localPath,
                     exportedVideoPath = null,
                     startMs = safeStart,
-                    endMs = safeEnd
+                    endMs = safeEnd,
+                    segments = clipCaptionWords
                 )
 
                 _uiState.update {
@@ -406,7 +420,7 @@ class ClipperViewModel(
                         playbackPositionMs = safeStart,
                         seekTriggerMs = safeStart,
                         exportedFilePath = null,
-                        statusMessage = "Source video attached. Exporting your selected clip..."
+                        statusMessage = if (attachedClip.captionsEnabled && attachedClip.segments.isEmpty()) {\n                            "Source video attached. No transcript was available, so export will have no burned-in captions."\n                        } else {\n                            "Source video attached. Exporting your selected clip..."\n                        }
                     )
                 }
                 exportClipMp4(context)
