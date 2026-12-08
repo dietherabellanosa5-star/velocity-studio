@@ -828,7 +828,7 @@ private fun StudioAdaptiveScaffold(
                     StudioWorkspace.entries.forEach { dest ->
                         val selected = dest == activeWorkspace
                         val tabScale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0.975f, animationSpec = tween(180), label = "tab_scale_" + dest.name)
-                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFFF1F1F3) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
+                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFFFCEDEF) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
                         val label = when (dest) {
                             StudioWorkspace.CLIPPER -> "Clipper"
                             StudioWorkspace.UGC_AUTO_EDITOR -> "UGC Auto Editor"
@@ -846,7 +846,7 @@ private fun StudioAdaptiveScaffold(
                             contentColor = if (selected) IceBlue else CoolMutedGray,
                             border = BorderStroke(
                                 width = 1.dp,
-                                color = if (selected) CrispBorderBright else CrispBorder
+                                color = if (selected) ElectricLightBlue.copy(alpha = 0.45f) else CrispBorder
                             ),
                             tonalElevation = 0.dp,
                             shadowElevation = 0.dp
