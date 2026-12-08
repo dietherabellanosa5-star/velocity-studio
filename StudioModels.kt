@@ -342,7 +342,7 @@ data class StudioProject(
     val referenceUrl: String? = null,
     val aspectRatio: String = VideoAspectRatio.PORTRAIT_9_16.name,
     val targetDurationSec: Int = 60,
-    val voicePersona: String = VoicePersona.ENERGETIC_MALE.name,
+    val voicePersona: String = VoicePersona.HYPE_HOST.name,
     val visualStyle: String = VisualStyle.BLOCKY_3D.name,
     val captionStyle: String = CaptionStyle.VELOCITY_ICE.name,
     val scenes: List<StudioScene> = emptyList(),
