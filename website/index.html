@@ -356,6 +356,28 @@ footer{border-top-color:#e8e8ea;color:#777b82}
 @media(max-width:760px){.roadmap-grid{grid-template-columns:minmax(0,1fr)}}
 
 
+
+/* Shared live team updates */
+.live-team-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.live-feed,.whop-panel{border:1px solid #e5e5e7;border-radius:20px;background:#fff;padding:clamp(20px,3vw,28px);box-shadow:0 8px 24px #17181b05}
+.live-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.live-feed-head h3,.whop-panel h3{font-size:23px;letter-spacing:-.045em;margin:0;color:#24262a}
+.live-status{display:inline-flex;align-items:center;gap:7px;color:#c83242;font-size:10px;font-weight:900;letter-spacing:.13em}
+.live-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#e32638;box-shadow:0 0 0 4px #e326381a}
+.live-update-list{display:grid;gap:11px}
+.live-update{padding:14px;border:1px solid #ededee;border-radius:13px;background:#fafafa}
+.live-update-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+.live-update-tag{font-size:10px;letter-spacing:.09em;font-weight:900;color:#c83242}
+.live-update-date{font-size:11px;color:#858891}
+.live-update h4{font-size:15px;margin:0 0 5px;color:#27292e}
+.live-update p{font-size:13px;line-height:1.55;margin:0;color:#656971}
+.live-updated-note{font-size:11px;color:#858891;margin-top:14px}
+.whop-panel{background:linear-gradient(150deg,#fff,#fff8f8)}
+.whop-panel p{font-size:14px;color:#656971}
+.whop-panel .btn{margin-top:8px}
+.whop-note{padding:13px 14px;border:1px solid #f0dadd;border-radius:12px;background:#fff7f8;color:#555960;font-size:12px;margin-top:14px}
+@media(max-width:760px){.live-team-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* Completed release notes */
 .release-log{border:1px solid #e5e5e7;border-radius:20px;background:#fff;padding:24px;box-shadow:0 8px 24px #17181b05}
 .release-empty{color:#70737a;font-size:14px;margin:8px 0 0}
@@ -364,7 +386,7 @@ footer{border-top-color:#e8e8ea;color:#777b82}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 108 108" focusable="false"><g transform="translate(54 54) scale(.82) translate(-54 -54)"><path fill="#101216" d="M17 17h17l21 47 19-47h17L61 91h-8z"/><path fill="#555b63" d="M17 17h17l22 50-7 12z"/><path fill="#737a83" d="M74 17h17L59 91l-6-12z"/><path fill="#24272d" d="M22 21h10l23 52 22-52h9L58 85h-6z"/><path fill="#41464e" d="m27 24 5 0 23 51-4 7z"/><path fill="#17191e" d="M80 24h5L57 82l-3-7z"/><path fill="#626871" d="m35 25 4 2 16 36-3 4z"/><path fill="#343941" d="m69 27 4-2-16 42-2-4z"/><path fill="#0e1014" d="M40 43h28l9 10-9 11H40l-9-11z"/><path fill="#343941" d="M41 45h26l7 8-7 9H41l-7-9z"/><path fill="#17191e" d="M43 47h22l6 6-6 7H43l-6-7z"/><path fill="#7d101b" d="M42 43h9l6 6 7-6h9L63 53l10 10h-9l-7-6-6 6h-9l10-10z"/><path fill="#e32638" d="M43 45h8l6 6 7-6h7L61 53l10 8h-7l-7-6-6 6h-7l9-8z"/><path fill="#ff6672" d="M45 46h5l6 6-2 1zm20 0h4l-9 7-2-1z"/><path fill="#b6bbc2" d="M35 52h4v1h-4zm34 0h4v1h-4z"/></g></svg></span> VELOCITY <em>STUDIO</em></a><nav class="links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#updates">Updates</a><a href="#release-history">Releases</a><a href="#academy">Academy</a><a href="#story">Our story</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get the app ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 108 108" focusable="false"><g transform="translate(54 54) scale(.82) translate(-54 -54)"><path fill="#101216" d="M17 17h17l21 47 19-47h17L61 91h-8z"/><path fill="#555b63" d="M17 17h17l22 50-7 12z"/><path fill="#737a83" d="M74 17h17L59 91l-6-12z"/><path fill="#24272d" d="M22 21h10l23 52 22-52h9L58 85h-6z"/><path fill="#41464e" d="m27 24 5 0 23 51-4 7z"/><path fill="#17191e" d="M80 24h5L57 82l-3-7z"/><path fill="#626871" d="m35 25 4 2 16 36-3 4z"/><path fill="#343941" d="m69 27 4-2-16 42-2-4z"/><path fill="#0e1014" d="M40 43h28l9 10-9 11H40l-9-11z"/><path fill="#343941" d="M41 45h26l7 8-7 9H41l-7-9z"/><path fill="#17191e" d="M43 47h22l6 6-6 7H43l-6-7z"/><path fill="#7d101b" d="M42 43h9l6 6 7-6h9L63 53l10 10h-9l-7-6-6 6h-9l10-10z"/><path fill="#e32638" d="M43 45h8l6 6 7-6h7L61 53l10 8h-7l-7-6-6 6h-7l9-8z"/><path fill="#ff6672" d="M45 46h5l6 6-2 1zm20 0h4l-9 7-2-1z"/><path fill="#b6bbc2" d="M35 52h4v1h-4zm34 0h4v1h-4z"/></g></svg></span> VELOCITY <em>STUDIO</em></a><nav class="links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#updates">Updates</a><a href="#live-team">Live Team</a><a href="#release-history">Releases</a><a href="#academy">Academy</a><a href="#story">Our story</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get the app ↗</a></nav></div></header>
 <main id="top">
 <div class="wrap hero"><div><div class="pill"><i class="pulse"></i> THE CREATOR WORKSPACE / ANDROID</div><h1>Make more.<br><span>Move faster.</span></h1><p class="lead">One focused workspace for video clipping, AI-assisted creation, and project organization. Build an idea, shape the video, and keep your creative work moving.</p><div class="actions"><a class="btn primary" href="#download">Explore the app <span>↗</span></a><a class="btn" href="#platform">Explore the platform ↓</a></div><p class="subnote">Designed for creators who would rather make something than just talk about it.</p></div>
 <div class="hero-art" aria-label="Illustration of the Velocity Studio creator workspace"><div class="float-tag tag-a"><b>CREATE</b>Turn an idea into a project</div><div class="app-window"><div class="windowbar"><span>VELOCITY / DASHBOARD</span><span class="dots"><i></i><i></i><i></i></span></div><div class="dash-title">Your creative space.<small>MAKE SOMETHING THAT MOVES.</small></div><div class="project"><div class="project-top"><span>FEATURED PROJECT</span><span>IN PROGRESS</span></div><div class="fake-video"><div class="play">▶</div></div><div class="timeline"><i style="--h:12px"></i><i style="--h:25px"></i><i style="--h:34px"></i><i style="--h:21px"></i><i style="--h:30px"></i><i style="--h:35px"></i><i style="--h:18px"></i><i style="--h:27px"></i><i style="--h:34px"></i><i style="--h:22px"></i><i style="--h:31px"></i><i style="--h:14px"></i><i style="--h:29px"></i><i style="--h:35px"></i><i style="--h:20px"></i><i style="--h:31px"></i><i style="--h:24px"></i><i style="--h:34px"></i><i style="--h:17px"></i><i style="--h:29px"></i></div></div><div class="dash-foot"><span>IDEA → CREATE → REFINE</span><span>VS / 001</span></div></div><div class="float-tag tag-b"><b>KEEP LEARNING</b>Build skills with every project</div></div></div>
@@ -442,6 +464,25 @@ footer{border-top-color:#e8e8ea;color:#777b82}
  </div>
 </div></section>
 
+<section id="live-team"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">The team is moving</div><h2>Live <span class="gradient">development updates.</span></h2><p>Follow what we’re currently building, testing, and improving across Velocity Studio.</p></div>
+ <div class="live-team-grid">
+  <div class="live-feed">
+   <div class="live-feed-head"><h3>Team activity</h3><span class="live-status">LIVE FEED</span></div>
+   <div class="live-update-list" id="live-updates-list"><article class="live-update"><h4>Loading team updates…</h4><p>The latest progress will appear here.</p></article></div>
+   <div class="live-updated-note" id="live-updated-note">Updates sync from the Velocity project feed.</div>
+  </div>
+  <aside class="whop-panel">
+   <div class="eyebrow">Creator monetization</div>
+   <h3>Clipping can create value.</h3>
+   <p>Velocity’s team is exploring short-form clipping as a way to turn editing work into potential income. Whop hosts clipping campaigns where eligible creators may submit approved clips and earn according to each campaign’s rules, verified views, and available budget.</p>
+   <a class="btn primary" href="https://whop.com/clipping-0e32/" target="_blank" rel="noopener">Explore Whop Clipping ↗</a>
+   <div class="whop-note"><strong>Important:</strong> Earnings are not guaranteed. Campaigns have their own requirements and approval rules. Whop’s Content Rewards program requires participants to be 18 or older. Always review the official eligibility and payment terms before participating.</div>
+   <p style="font-size:12px;margin-top:12px"><a href="https://whop.com/content-rewards-terms-of-service/" target="_blank" rel="noopener" style="color:#c83242;text-decoration:underline">Read Whop Content Rewards terms ↗</a></p>
+  </aside>
+ </div>
+</div></section>
+
 <section id="academy"><div class="wrap split"><div class="academy-box"><div><div class="eyebrow">The learning side</div><div class="academy-symbol">V<span style="color:var(--cyan)">A.</span></div></div><blockquote>“Learn the craft.<br>Build the confidence.<br>Make the next move.”</blockquote><small>VELOCITY ACADEMY / LEARN BY DOING</small></div><div class="academy-copy"><div class="eyebrow">What is Velocity Academy?</div><h2>Not just tools.<br><span class="gradient">A way to grow.</span></h2><p><strong>Velocity Academy</strong> is the learning and development idea behind the Velocity project. It represents a place and mindset for people who want to build practical creative and digital skills — especially through making real projects, testing ideas, learning from mistakes, and improving step by step.</p><p>It is about progress over perfection. You do not need to know everything before you begin. Start with an idea, learn the tools, make something, review it, and make the next version better.</p><div class="steps"><div class="step"><b>01</b><span><strong>Learn</strong> — understand a skill, tool, or creative technique.</span></div><div class="step"><b>02</b><span><strong>Build</strong> — put what you learned into a real project.</span></div><div class="step"><b>03</b><span><strong>Improve</strong> — use feedback and practice to keep getting better.</span></div></div></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="eyebrow">The Velocity method</div><h2>Simple steps. Real progress.</h2><p>A practical loop for turning an idea into something you can share, learn from, and improve.</p></div><div class="workflow"><article class="card"><div class="num">STEP 01</div><h3>Imagine</h3><p>Start with a topic, story, or goal worth exploring.</p></article><article class="card"><div class="num">STEP 02</div><h3>Create</h3><p>Use the tools to shape the idea into a first version.</p></article><article class="card"><div class="num">STEP 03</div><h3>Refine</h3><p>Review the details, make adjustments, and learn from the process.</p></article><article class="card"><div class="num">STEP 04</div><h3>Move forward</h3><p>Export, share where appropriate, and take the next step.</p></article></div></div></section>
 <section id="story"><div class="wrap"><div class="section-head"><div class="eyebrow">The story behind the project</div><h2>Built from an idea — led with ambition.</h2><p>Velocity Studio began with a simple belief: creative technology should help people move from thinking about an idea to actually building it.</p></div><div class="founder"><div><div class="eyebrow">Founder & project lead</div><h3>Diether Abellanosa</h3><p>Founder of Velocity Studio and the person leading its direction — bringing together the product vision, creative goals, and the people helping shape the project. The aim is to keep building, keep learning, and make the platform more useful with every iteration.</p></div><div class="signature"><span class="scribble">Diether</span><small>Founder • Velocity Studio</small></div></div></div></section>
@@ -459,6 +500,26 @@ footer{border-top-color:#e8e8ea;color:#777b82}
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span class="footer-brand">VELOCITY STUDIO</span><span>© <span id="year"></span> Velocity Studio. Keep moving forward.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// Shared live development feed (website + Velocity Android app)
+(async function loadVelocityLiveUpdates(){
+ const list=document.getElementById('live-updates-list');
+ const note=document.getElementById('live-updated-note');
+ if(!list)return;
+ const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ try{
+  const response=await fetch('./live-updates.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Feed unavailable');
+  const data=await response.json();
+  const updates=Array.isArray(data.updates)?data.updates:[];
+  if(!updates.length){list.innerHTML='<article class="live-update"><h4>No updates yet</h4><p>Check back soon.</p></article>';return;}
+  list.innerHTML=updates.map(item=>'<article class="live-update"><div class="live-update-top"><span class="live-update-tag">'+escapeHtml(item.status)+'</span><span class="live-update-date">'+escapeHtml(item.date)+'</span></div><h4>'+escapeHtml(item.title)+'</h4><p>'+escapeHtml(item.description)+'</p></article>').join('');
+  if(note)note.textContent='Last feed update: '+escapeHtml(data.last_updated||'recently')+' · Refresh the page to check again.';
+ }catch(e){
+  list.innerHTML='<article class="live-update"><h4>Updates are temporarily unavailable</h4><p>Please refresh the page in a moment.</p></article>';
+ }
+})();
+
 const motionItems=document.querySelectorAll('.section-head,.card,.step,.founder,.person,.download-panel,.academy-box');
 motionItems.forEach((item)=>item.classList.add('reveal'));
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
