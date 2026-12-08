@@ -431,7 +431,7 @@ class VideoProcessingEngine(
             var effect = 0.0
             for (boundary in transitionSamples) {
                 val offset = i - boundary
-                if (offset in 0 until (sampleRate * 0.24)) {
+                if (offset in 0 until (sampleRate * 0.24).toInt()) {
                     val progress = offset.toDouble() / (sampleRate * 0.24)
                     val noise = sin(i * 19.19) * 0.55 + sin(i * 53.71) * 0.35
                     effect += noise * sin(PI * progress) * 0.22
