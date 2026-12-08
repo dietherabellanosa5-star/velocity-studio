@@ -75,6 +75,7 @@ jobs:
           install -D -m 0644 MainActivity.kt "$APP_SRC/MainActivity.kt"
           install -D -m 0644 AppCheckConfig.kt "$APP_SRC/data/remote/AppCheckConfig.kt"
           install -D -m 0644 StudioScreen.kt "$APP_SRC/ui/studio/StudioScreen.kt"
+          install -D -m 0644 StudioViewModel.kt "$APP_SRC/ui/studio/StudioViewModel.kt"
           install -D -m 0644 VaultScreen.kt "$APP_SRC/ui/vault/VaultScreen.kt"
           install -D -m 0644 Color.kt "$APP_SRC/ui/theme/Color.kt"
           install -D -m 0644 Theme.kt "$APP_SRC/ui/theme/Theme.kt"
