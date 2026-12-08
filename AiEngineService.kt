@@ -406,22 +406,8 @@ class AiEngineService(
             val rawStart = obj.optLong("startMs", 0L).coerceIn(0L, (maxDur - 2000L).coerceAtLeast(0L))
             val rawEnd = obj.optLong("endMs", (rawStart + 15_000L).coerceAtMost(maxDur))
                 .coerceIn(rawStart + 1000L, maxDur)
+            // Never invent subtitles from a clip title. Only show real source captions/transcription.
             val clipWords = metadata.wordTimestamps.filter { it.startMs in rawStart..rawEnd }
-            val fallbackWords = if (clipWords.isNotEmpty()) {
-                clipWords
-            } else {
-                val titleTokens = obj.optString("title", metadata.title)
-                    .split(Regex("\\s+"))
-                    .filter { it.isNotBlank() }
-                val step = ((rawEnd - rawStart) / titleTokens.size.coerceAtLeast(1)).coerceIn(220L, 650L)
-                titleTokens.mapIndexed { idx, w ->
-                    CaptionWord(
-                        text = w,
-                        startMs = rawStart + idx * step,
-                        endMs = (rawStart + (idx + 1) * step).coerceAtMost(rawEnd)
-                    )
-                }
-            }
             out.add(
                 ViralMomentCandidate(
                     id = "clip_${i + 1}",
@@ -430,7 +416,7 @@ class AiEngineService(
                     endMs = rawEnd,
                     viralityScore = obj.optInt("viralityScore", 84).coerceIn(1, 100),
                     hookReason = obj.optString("hookReason", "Strong opening curiosity loop"),
-                    words = fallbackWords
+                    words = clipWords
                 )
             )
         }
