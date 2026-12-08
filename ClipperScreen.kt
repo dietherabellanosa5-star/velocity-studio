@@ -119,6 +119,7 @@ import com.example.ui.theme.SurfaceContainerHigh
 import java.io.File
 import java.util.Locale
 
+// Shared clip analysis pipeline; UGC mode applies creator-specific editing instructions.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ClipperScreen(
