@@ -1,6 +1,13 @@
 package com.example.ui.clipper
 
 import android.content.Intent
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -66,8 +73,12 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -81,6 +92,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.R
@@ -209,7 +221,7 @@ fun ClipperScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Paste YouTube, TikTok, or Instagram URL",
+                                    text = "Paste a YouTube, TikTok, Instagram, or direct MP4/MOV link",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = CrispWhite
                                 )
@@ -235,7 +247,7 @@ fun ClipperScreen(
                             onValueChange = viewModel::onUrlChanged,
                             placeholder = {
                                 Text(
-                                    text = "https://youtube.com/watch?v=... or TikTok / Reels URL",
+                                    text = "YouTube / TikTok / Reels URL or https://example.com/video.mp4",
                                     color = CoolMutedGray.copy(alpha = 0.6f)
                                 )
                             },
@@ -523,7 +535,15 @@ fun ClipperScreen(
                 val clip = state.activeClip!!
                 val totalDuration = state.metadata?.durationMs?.coerceAtLeast(clip.endMs) ?: clip.endMs.coerceAtLeast(30_000L)
                 val captionStyle = CaptionStyle.fromRaw(clip.captionStyle)
-                val playableSource = clip.exportedVideoPath ?: clip.localVideoPath ?: state.metadata?.playableStreamUrl
+                val localPlayableSource = clip.localVideoPath?.takeIf { File(it).exists() }
+                val exportedPlayableSource = clip.exportedVideoPath?.takeIf { File(it).exists() }
+                val isExportedPreview = localPlayableSource == null && exportedPlayableSource != null
+                val playableSource = localPlayableSource ?: exportedPlayableSource
+                val previewStartMs = if (isExportedPreview) 0L else clip.startMs
+                val previewEndMs = if (isExportedPreview) (clip.endMs - clip.startMs).coerceAtLeast(1000L) else clip.endMs
+                val previewSeekMs = state.seekTriggerMs?.let {
+                    if (isExportedPreview) (it - clip.startMs).coerceAtLeast(0L) else it
+                }
 
                 item {
                     Card(
@@ -545,12 +565,27 @@ fun ClipperScreen(
                                     .aspectRatio(9f / 16f)
                                     .clip(RoundedCornerShape(18.dp))
                                     .background(ObsidianBg)
-                                    .clickable { viewModel.togglePlayback() },
+                                    .clickable(enabled = !playableSource.isNullOrBlank()) { viewModel.togglePlayback() },
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (!playableSource.isNullOrBlank()) {
                                     ExoPlayerPreview(
                                         mediaUriString = playableSource,
+                                        clipStartMs = previewStartMs,
+                                        clipEndMs = previewEndMs,
+                                        isPlaying = state.isPlaying,
+                                        seekTriggerMs = previewSeekMs,
+                                        onPositionUpdate = { position ->
+                                            viewModel.onPlaybackPositionUpdate(
+                                                if (isExportedPreview) position + clip.startMs else position
+                                            )
+                                        },
+                                        onPlayingChanged = viewModel::onPlayingChanged,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                } else if (clip.sourcePlatform.equals("YOUTUBE", ignoreCase = true)) {
+                                    YouTubeEmbedPreview(
+                                        videoUrl = clip.sourceUrl,
                                         clipStartMs = clip.startMs,
                                         clipEndMs = clip.endMs,
                                         isPlaying = state.isPlaying,
@@ -559,13 +594,42 @@ fun ClipperScreen(
                                         onPlayingChanged = viewModel::onPlayingChanged,
                                         modifier = Modifier.fillMaxSize()
                                     )
-                                } else if (!clip.thumbnailUrl.isNullOrBlank()) {
-                                    AsyncImage(
-                                        model = clip.thumbnailUrl,
-                                        contentDescription = clip.title,
-                                        contentScale = ContentScale.Crop,
-                                        modifier = Modifier.fillMaxSize()
-                                    )
+                                } else {
+                                    if (!clip.thumbnailUrl.isNullOrBlank()) {
+                                        AsyncImage(
+                                            model = clip.thumbnailUrl,
+                                            contentDescription = clip.title,
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier
+                                            .align(Alignment.Center)
+                                            .padding(20.dp)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(ObsidianBg.copy(alpha = 0.88f))
+                                            .padding(14.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.UploadFile,
+                                            contentDescription = null,
+                                            tint = ElectricLightBlue,
+                                            modifier = Modifier.size(28.dp)
+                                        )
+                                        Text(
+                                            "Import an MP4/MOV to preview",
+                                            color = CrispWhite,
+                                            style = MaterialTheme.typography.labelLarge
+                                        )
+                                        Text(
+                                            "Link analysis found moments, but this source cannot be played or exported here.",
+                                            color = CoolMutedGray,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
                                 }
 
                                 // Live Caption Overlay
@@ -580,7 +644,7 @@ fun ClipperScreen(
                                 )
 
                                 // Center Play/Pause indicator when paused
-                                if (!state.isPlaying) {
+                                if (!playableSource.isNullOrBlank() && !state.isPlaying) {
                                     Box(
                                         modifier = Modifier
                                             .size(56.dp)
@@ -623,6 +687,7 @@ fun ClipperScreen(
                             ) {
                                 IconButton(
                                     onClick = viewModel::togglePlayback,
+                                    enabled = !playableSource.isNullOrBlank(),
                                     modifier = Modifier.testTag("clip_play_pause_button")
                                 ) {
                                     Icon(
@@ -859,7 +924,7 @@ fun ClipperScreen(
                                             viewModel.exportClipMp4(context)
                                         }
                                     },
-                                    enabled = !state.isExporting && !state.isProcessing,
+                                    enabled = !state.isExporting && !state.isProcessing && !playableSource.isNullOrBlank(),
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = ElectricLightBlue,
                                         contentColor = ObsidianBg
@@ -954,7 +1019,7 @@ fun ClipperScreen(
                                 color = CrispWhite
                             )
                             Text(
-                                text = "Paste a YouTube, TikTok, or Instagram URL above—or upload an MP4/MOV video directly—to transcribe word timestamps, score viral moments, and burn in custom captions.",
+                                text = "Paste a YouTube, TikTok, Instagram, or direct MP4/MOV link—or upload a video—to score moments, transcribe speech, and export captions.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = CoolMutedGray
                             )
@@ -1075,4 +1140,157 @@ private fun formatMs(ms: Long): String {
     val mins = totalSec / 60L
     val secs = totalSec % 60L
     return String.format(Locale.US, "%d:%02d", mins, secs)
+}
+
+/**
+ * Plays a YouTube link through YouTube's official embedded player.
+ * This is preview-only: an imported local MP4/MOV is still required for
+ * physical trimming and export, because the embed does not expose a media file.
+ */
+@Composable
+private fun YouTubeEmbedPreview(
+    videoUrl: String,
+    clipStartMs: Long,
+    clipEndMs: Long,
+    isPlaying: Boolean,
+    seekTriggerMs: Long?,
+    onPositionUpdate: (Long) -> Unit,
+    onPlayingChanged: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val videoId = remember(videoUrl) { extractYouTubeVideoIdForEmbed(videoUrl) }
+    val latestPosition by rememberUpdatedState(onPositionUpdate)
+    val latestPlaying by rememberUpdatedState(onPlayingChanged)
+    val webViewState = remember(videoId, clipStartMs, clipEndMs) { mutableStateOf<WebView?>(null) }
+
+    if (videoId.isNullOrBlank()) {
+        Box(modifier = modifier, contentAlignment = Alignment.Center) {
+            Text("This YouTube link cannot be embedded. Import an MP4/MOV to preview and export.", color = CrispWhite)
+        }
+        return
+    }
+
+    key(videoId, clipStartMs, clipEndMs) {
+        AndroidView(
+            factory = { context ->
+                WebView(context).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.mediaPlaybackRequiresUserGesture = true
+                    settings.loadWithOverviewMode = true
+                    settings.useWideViewPort = true
+                    webChromeClient = WebChromeClient()
+                    webViewClient = WebViewClient()
+                    android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                    addJavascriptInterface(
+                        VelocityYouTubeBridge(
+                            onPosition = { latestPosition(it) },
+                            onPlaying = { latestPlaying(it) }
+                        ),
+                        "VelocityBridge"
+                    )
+                    val startSeconds = (clipStartMs / 1000L).coerceAtLeast(0L)
+                    val endSeconds = (clipEndMs / 1000L).coerceAtLeast(startSeconds + 1L)
+                    val html = """
+                        <!doctype html><html><head>
+                        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+                        <style>html,body,#player{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style>
+                        </head><body><div id="player"></div>
+                        <script>
+                          var player;
+                          function onYouTubeIframeAPIReady(){
+                            player=new YT.Player('player',{
+                              width:'100%',height:'100%',videoId:'$videoId',
+                              playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,fs:0,start:$startSeconds,end:$endSeconds,origin:'https://www.youtube.com'},
+                              events:{
+                                onReady:function(){
+                                  VelocityBridge.onReady();
+                                  setInterval(function(){
+                                    try{if(player&&player.getCurrentTime){VelocityBridge.onTime(player.getCurrentTime());}}catch(e){}
+                                  },200);
+                                },
+                                onStateChange:function(e){VelocityBridge.onState(e.data);}
+                              }
+                            });
+                          }
+                          function velocityPlay(){if(player&&player.playVideo)player.playVideo();}
+                          function velocityPause(){if(player&&player.pauseVideo)player.pauseVideo();}
+                          function velocitySeek(ms){if(player&&player.seekTo)player.seekTo(ms/1000,true);}
+                        </script>
+                        <script src="https://www.youtube.com/iframe_api"></script>
+                        </body></html>
+                    """.trimIndent()
+                    loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "UTF-8", null)
+                    webViewState.value = this
+                }
+            },
+            update = { view -> webViewState.value = view },
+            modifier = modifier
+        )
+        val webView = webViewState.value
+        LaunchedEffect(webView, isPlaying) {
+            if (webView != null) {
+                webView.evaluateJavascript(if (isPlaying) "velocityPlay()" else "velocityPause()", null)
+            }
+        }
+        LaunchedEffect(webView, seekTriggerMs) {
+            if (webView != null && seekTriggerMs != null) {
+                webView.evaluateJavascript("velocitySeek($seekTriggerMs)", null)
+            }
+        }
+        DisposableEffect(webView) {
+            onDispose {
+                webView?.apply {
+                    stopLoading()
+                    loadUrl("about:blank")
+                    removeJavascriptInterface("VelocityBridge")
+                    destroy()
+                }
+            }
+        }
+    }
+}
+
+private class VelocityYouTubeBridge(
+    private val onPosition: (Long) -> Unit,
+    private val onPlaying: (Boolean) -> Unit
+) {
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    @JavascriptInterface
+    fun onReady() {
+        mainHandler.post { onPlaying(false) }
+    }
+
+    @JavascriptInterface
+    fun onTime(seconds: Double) {
+        val positionMs = (seconds * 1000.0).toLong().coerceAtLeast(0L)
+        mainHandler.post { onPosition(positionMs) }
+    }
+
+    @JavascriptInterface
+    fun onState(state: Int) {
+        mainHandler.post { onPlaying(state == 1) }
+    }
+}
+
+private fun extractYouTubeVideoIdForEmbed(rawUrl: String): String? {
+    return try {
+        val uri = Uri.parse(if (rawUrl.startsWith("http")) rawUrl else "https://$rawUrl")
+        val host = uri.host.orEmpty().lowercase()
+        val id = when {
+            host == "youtu.be" -> uri.lastPathSegment
+            host.endsWith("youtube.com") -> {
+                uri.getQueryParameter("v")
+                    ?: uri.pathSegments.let { segments ->
+                        val marker = segments.indexOfFirst { it == "embed" || it == "shorts" || it == "live" }
+                        if (marker >= 0) segments.getOrNull(marker + 1) else null
+                    }
+            }
+            else -> null
+        }
+        id?.takeIf { it.matches(Regex("[A-Za-z0-9_-]{11}")) }
+    } catch (_: Exception) {
+        null
+    }
 }
