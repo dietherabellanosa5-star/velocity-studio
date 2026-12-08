@@ -108,7 +108,10 @@ class ClipperViewModel(
                     _uiState.update { it.copy(pipelineStepLabel = "Downloading stream & extracting audio...") }
                     val cachedFile = linkExtractor.downloadStreamToCache(context, meta.playableStreamUrl!!)
                     if (cachedFile != null) {
-                        meta = meta.copy(localVideoPath = cachedFile.absolutePath)
+                        meta = meta.copy(
+                            localVideoPath = cachedFile.absolutePath,
+                            durationMs = linkExtractor.readLocalVideoDurationMs(cachedFile)
+                        )
                         if (meta.wordTimestamps.isEmpty()) {
                             _uiState.update { it.copy(pipelineStepLabel = "Transcribing spoken words with AI...") }
                             val audioFile = videoEngine.extractAudioTrack(context, cachedFile.absolutePath).getOrNull()
