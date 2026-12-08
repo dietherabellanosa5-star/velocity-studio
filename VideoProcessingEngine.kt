@@ -301,7 +301,7 @@ class VideoProcessingEngine(
             }
 
             // 2. Build merged PCM track (44.1kHz mono/stereo normalized to 22050Hz mono 16-bit for clean AAC)
-            onProgress(0.45f, "Mixing synthesized voiceover track...")
+            onProgress(0.45f, "Mixing narration, original backing beat & scene effects...")
             val targetSampleRate = 22050
             val mergedPcmStream = ByteArrayOutputStream()
             val sceneWords = mutableListOf<List<CaptionWord>>()
