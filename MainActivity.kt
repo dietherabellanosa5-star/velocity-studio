@@ -153,6 +153,12 @@ enum class StudioWorkspace(
         Icons.Filled.ContentCut,
         Icons.Outlined.ContentCut
     ),
+    UGC_AUTO_EDITOR(
+        R.string.clipper_title,
+        R.string.nav_clipper,
+        Icons.Filled.AutoAwesome,
+        Icons.Outlined.AutoAwesome
+    ),
     AUTOMATION_STUDIO(
         R.string.studio_title,
         R.string.nav_studio,
@@ -637,6 +643,12 @@ private fun GuestStudioShell(
                 isGuest = true,
                 onRequireSignIn = onRequireSignIn
             )
+            StudioWorkspace.UGC_AUTO_EDITOR -> ClipperScreen(
+                viewModel = clipperViewModel,
+                isGuest = true,
+                onRequireSignIn = onRequireSignIn,
+                ugcMode = true
+            )
             StudioWorkspace.AUTOMATION_STUDIO -> StudioScreen(
                 viewModel = studioViewModel,
                 isGuest = true,
@@ -738,6 +750,12 @@ private fun AuthenticatedStudioShell(user: FirebaseUser) {
                 isGuest = false,
                 onRequireSignIn = {}
             )
+            StudioWorkspace.UGC_AUTO_EDITOR -> ClipperScreen(
+                viewModel = clipperViewModel,
+                isGuest = false,
+                onRequireSignIn = {},
+                ugcMode = true
+            )
             StudioWorkspace.AUTOMATION_STUDIO -> StudioScreen(
                 viewModel = studioViewModel,
                 isGuest = false,
@@ -784,6 +802,7 @@ private fun StudioAdaptiveScaffold(
             ) {
                 VelocityTopBar(
                     workspaceTitle = when (activeWorkspace) {
+                        StudioWorkspace.UGC_AUTO_EDITOR -> "UGC Auto Editor"
                         StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
                         StudioWorkspace.SETTINGS -> "Settings & Feedback"
                         StudioWorkspace.LIVE_UPDATES -> "Live Updates"
@@ -812,6 +831,7 @@ private fun StudioAdaptiveScaffold(
                         val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFFF1F1F3) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
                         val label = when (dest) {
                             StudioWorkspace.CLIPPER -> "Clipper"
+                            StudioWorkspace.UGC_AUTO_EDITOR -> "UGC Auto Editor"
                             StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
                             StudioWorkspace.PROJECT_VAULT -> "Project Vault"
                             StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
