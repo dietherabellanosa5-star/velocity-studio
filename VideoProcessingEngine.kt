@@ -404,6 +404,29 @@ class VideoProcessingEngine(
         var audioTrackIndex = -1
         var muxerStarted = false
 
+        data class PendingEncodedSample(
+            val trackIndex: Int,
+            val bytes: ByteArray,
+            val info: MediaCodec.BufferInfo
+        )
+        val pendingSamples = mutableListOf<PendingEncodedSample>()
+
+        fun writeOrQueueSample(trackIndex: Int, buffer: ByteBuffer, info: MediaCodec.BufferInfo) {
+            val duplicate = buffer.duplicate()
+            duplicate.position(info.offset)
+            duplicate.limit(info.offset + info.size)
+            if (muxerStarted) {
+                muxer.writeSampleData(trackIndex, duplicate, info)
+            } else {
+                val bytes = ByteArray(info.size)
+                duplicate.get(bytes)
+                val copiedInfo = MediaCodec.BufferInfo().apply {
+                    set(0, bytes.size, info.presentationTimeUs, info.flags)
+                }
+                pendingSamples.add(PendingEncodedSample(trackIndex, bytes, copiedInfo))
+            }
+        }
+
         val totalFrames = ((totalDurationMs * fps) / 1000L).toInt().coerceAtLeast(fps)
         val videoInfo = MediaCodec.BufferInfo()
         val audioInfo = MediaCodec.BufferInfo()
@@ -412,6 +435,15 @@ class VideoProcessingEngine(
             if (!muxerStarted && videoTrackIndex >= 0 && audioTrackIndex >= 0) {
                 muxer.start()
                 muxerStarted = true
+                // Preserve encoded samples produced while the second track format was pending.
+                pendingSamples.sortedBy { it.info.presentationTimeUs }.forEach { sample ->
+                    muxer.writeSampleData(
+                        sample.trackIndex,
+                        ByteBuffer.wrap(sample.bytes),
+                        sample.info
+                    )
+                }
+                pendingSamples.clear()
             }
         }
 
@@ -426,10 +458,8 @@ class VideoProcessingEngine(
                     tryStartMuxer()
                 } else if (outIdx >= 0) {
                     val buf = videoCodec.getOutputBuffer(outIdx)
-                    if (buf != null && videoInfo.size > 0 && (videoInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && muxerStarted) {
-                        buf.position(videoInfo.offset)
-                        buf.limit(videoInfo.offset + videoInfo.size)
-                        muxer.writeSampleData(videoTrackIndex, buf, videoInfo)
+                    if (buf != null && videoInfo.size > 0 && (videoInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                        writeOrQueueSample(videoTrackIndex, buf, videoInfo)
                     }
                     videoCodec.releaseOutputBuffer(outIdx, false)
                     if ((videoInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break
@@ -474,10 +504,8 @@ class VideoProcessingEngine(
                     tryStartMuxer()
                 } else if (outIdx >= 0) {
                     val buf = audioCodec.getOutputBuffer(outIdx)
-                    if (buf != null && audioInfo.size > 0 && (audioInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && muxerStarted) {
-                        buf.position(audioInfo.offset)
-                        buf.limit(audioInfo.offset + audioInfo.size)
-                        muxer.writeSampleData(audioTrackIndex, buf, audioInfo)
+                    if (buf != null && audioInfo.size > 0 && (audioInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                        writeOrQueueSample(audioTrackIndex, buf, audioInfo)
                     }
                     audioCodec.releaseOutputBuffer(outIdx, false)
                     if ((audioInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
@@ -525,6 +553,7 @@ class VideoProcessingEngine(
                     sceneTitle = scenes.getOrNull(sceneIdx)?.narration.orEmpty(),
                     words = sceneWords.getOrNull(sceneIdx).orEmpty(),
                     timeMs = timeMs,
+                    sceneTimeMs = (timeMs - sceneStart).coerceAtLeast(0L),
                     sceneProgress = sceneProgress,
                     sceneIndex = sceneIdx
                 )
@@ -564,6 +593,7 @@ class VideoProcessingEngine(
         sceneTitle: String,
         words: List<CaptionWord>,
         timeMs: Long,
+        sceneTimeMs: Long,
         sceneProgress: Float,
         sceneIndex: Int
     ) {
@@ -629,7 +659,8 @@ class VideoProcessingEngine(
             width = width,
             height = height,
             words = words,
-            timeMs = timeMs,
+            // CaptionWord timestamps are relative to the current scene, not the full video.
+            timeMs = sceneTimeMs,
             style = captionStyle,
             fallbackText = sceneTitle
         )
@@ -644,13 +675,18 @@ class VideoProcessingEngine(
     ) {
         canvas.save()
         canvas.clipRect(dest)
-        val zoom = 1.0f + 0.12f * (if (sceneIndex % 2 == 0) progress else (1f - progress))
-        val panX = (if (sceneIndex % 2 == 0) -1 else 1) * 18f * progress
+        // Stronger, eased camera travel makes each still-art scene visibly move.
+        val eased = progress.coerceIn(0f, 1f).let { it * it * (3f - 2f * it) }
+        val direction = if (sceneIndex % 2 == 0) 1f else -1f
+        val zoom = 1.0f + 0.22f * (if (sceneIndex % 2 == 0) eased else 1f - eased)
+        val panX = direction * dest.width() * 0.055f * eased
+        val panY = (if (sceneIndex % 3 == 0) -1f else 1f) *
+            dest.height() * 0.022f * sin(progress * PI).toFloat()
         val scale = maxOf(dest.width() / bmp.width, dest.height() / bmp.height) * zoom
         val drawW = bmp.width * scale
         val drawH = bmp.height * scale
         val left = dest.centerX() - drawW / 2f + panX
-        val top = dest.centerY() - drawH / 2f
+        val top = dest.centerY() - drawH / 2f + panY
         canvas.drawBitmap(bmp, null, RectF(left, top, left + drawW, top + drawH), Paint(Paint.FILTER_BITMAP_FLAG))
         canvas.restore()
     }
@@ -726,30 +762,53 @@ class VideoProcessingEngine(
     }
 
     private fun readWavPcmResampled(wavFile: File, targetRate: Int, targetDurationMs: Long): ByteArray {
-        val targetSamples = ((targetRate * targetDurationMs) / 1000L).toInt().coerceAtLeast(targetRate)
+        require(targetRate >= 8000) { "Voiceover target sample rate is invalid." }
+        val targetSamples = ((targetRate.toLong() * targetDurationMs.coerceAtLeast(1L)) / 1000L)
+            .coerceIn(1L, Int.MAX_VALUE.toLong() / 2L).toInt()
         val out = ByteArray(targetSamples * 2)
-        try {
-            FileInputStream(wavFile).use { fis ->
-                val header = ByteArray(44)
-                if (fis.read(header) < 44) return out
-                val bb = ByteBuffer.wrap(header).order(ByteOrder.LITTLE_ENDIAN)
-                val channels = bb.getShort(22).toInt().coerceAtLeast(1)
-                val srcRate = bb.getInt(24).coerceAtLeast(8000)
-                val raw = fis.readBytes()
-                val srcShorts = ShortArray(raw.size / 2)
-                ByteBuffer.wrap(raw).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(srcShorts)
-                val monoCount = srcShorts.size / channels
-                if (monoCount <= 0) return out
 
-                val outBuf = ByteBuffer.wrap(out).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-                for (i in 0 until targetSamples) {
-                    val srcPos = ((i.toDouble() * srcRate) / targetRate).toInt()
-                    val sample: Short = if (srcPos < monoCount) srcShorts[srcPos * channels] else 0
-                    outBuf.put(i, sample)
-                }
+        FileInputStream(wavFile).use { fis ->
+            val header = ByteArray(44)
+            var headerBytesRead = 0
+            while (headerBytesRead < header.size) {
+                val count = fis.read(header, headerBytesRead, header.size - headerBytesRead)
+                if (count <= 0) throw IllegalStateException("Voiceover WAV header is incomplete.")
+                headerBytesRead += count
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "WAV resample fallback to silence: ${e.message}")
+
+            val headerBuffer = ByteBuffer.wrap(header).order(ByteOrder.LITTLE_ENDIAN)
+            val audioFormat = headerBuffer.getShort(20).toInt() and 0xFFFF
+            val channels = headerBuffer.getShort(22).toInt() and 0xFFFF
+            val sourceRate = headerBuffer.getInt(24)
+            val bitsPerSample = headerBuffer.getShort(34).toInt() and 0xFFFF
+            if (audioFormat != 1 || bitsPerSample != 16 || channels !in 1..2 || sourceRate < 8000) {
+                throw IllegalStateException(
+                    "Voiceover WAV must be 16-bit PCM mono or stereo. Check the device speech engine."
+                )
+            }
+
+            val raw = fis.readBytes()
+            val bytesPerFrame = channels * 2
+            val sourceFrames = raw.size / bytesPerFrame
+            if (sourceFrames <= 0) {
+                throw IllegalStateException("Voiceover WAV contains no audio samples.")
+            }
+
+            val sourceBuffer = ByteBuffer.wrap(raw).order(ByteOrder.LITTLE_ENDIAN)
+            val outputBuffer = ByteBuffer.wrap(out).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+            for (i in 0 until targetSamples) {
+                val sourceIndex = ((i.toDouble() * sourceRate) / targetRate).toInt()
+                val sample = if (sourceIndex < sourceFrames) {
+                    var sum = 0
+                    for (channel in 0 until channels) {
+                        sum += sourceBuffer.getShort((sourceIndex * channels + channel) * 2).toInt()
+                    }
+                    (sum / channels).coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+                } else {
+                    0
+                }
+                outputBuffer.put(i, sample)
+            }
         }
         return out
     }
