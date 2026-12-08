@@ -10,6 +10,7 @@ on:
       - "velocity-studio.zip"
       - "google-services.json"
       - "AuthScreen.kt"
+      - "AuthHelpers.kt"
       - "ClipperScreen.kt"
       - "ClipperViewModel.kt"
       - "VideoLinkExtractor.kt"
@@ -66,6 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           APP_SRC="$PROJECT_DIR/app/src/main/java/com/example"
+          install -D -m 0644 AuthHelpers.kt "$APP_SRC/ui/auth/AuthHelpers.kt"
           install -D -m 0644 AuthScreen.kt "$APP_SRC/ui/auth/AuthScreen.kt"
           install -D -m 0644 ClipperScreen.kt "$APP_SRC/ui/clipper/ClipperScreen.kt"
           install -D -m 0644 ClipperViewModel.kt "$APP_SRC/ui/clipper/ClipperViewModel.kt"
@@ -152,17 +154,29 @@ jobs:
           p.write_text(s)
           PY
 
-      - name: Create persistent Lite debug signing key
+      - name: Restore persistent Lite debug signing key
+        uses: actions/cache@v4
+        with:
+          path: .github-cache/velocity-lite-debug.keystore
+          key: velocity-lite-debug-keystore-v1
+
+      - name: Create or reuse persistent Lite debug signing key
         run: |
+          set -euo pipefail
           mkdir -p .github-cache
-          keytool -genkeypair -v \
-            -keystore .github-cache/velocity-lite-debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Velocity Lite Debug,O=Local Build,C=US" \
-            -keyalg RSA -keysize 2048 -validity 10000
+          if [ ! -f .github-cache/velocity-lite-debug.keystore ]; then
+            keytool -genkeypair -v \\
+              -keystore .github-cache/velocity-lite-debug.keystore \\
+              -storepass android \\
+              -alias androiddebugkey \\
+              -keypass android \\
+              -dname "CN=Velocity Lite Debug,O=Local Build,C=US" \\
+              -keyalg RSA -keysize 2048 -validity 10000
+          fi
           cp .github-cache/velocity-lite-debug.keystore "$PROJECT_DIR/debug.keystore"
+          echo "## Velocity Lite Google Sign-In signing certificate" >> "$GITHUB_STEP_SUMMARY"
+          keytool -list -v -keystore .github-cache/velocity-lite-debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1:|SHA256:" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Register the SHA-1 above for Android package com.aistudio.velocitylite in Firebase Authentication settings." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build Velocity Lite tester APK
         working-directory: ${{ env.PROJECT_DIR }}
