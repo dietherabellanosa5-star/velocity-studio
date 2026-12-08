@@ -11,7 +11,8 @@ enum class SourcePlatform(val label: String) {
     YOUTUBE("YouTube"),
     TIKTOK("TikTok"),
     INSTAGRAM("Instagram"),
-    LOCAL_UPLOAD("Device Video");
+    LOCAL_UPLOAD("Device Video"),
+    DIRECT_LINK("Direct Video Link");
 
     companion object {
         fun fromRaw(raw: String?): SourcePlatform =
