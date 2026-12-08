@@ -35,7 +35,7 @@ data class StudioUiState(
     val referenceMetadata: VideoMetadata? = null,
     val aspectRatio: VideoAspectRatio = VideoAspectRatio.PORTRAIT_9_16,
     val targetDurationSec: Int = 60,
-    val voicePersona: VoicePersona = VoicePersona.ENERGETIC_MALE,
+    val voicePersona: VoicePersona = VoicePersona.HYPE_HOST,
     val visualStyle: VisualStyle = VisualStyle.BLOCKY_3D,
     val captionStyle: CaptionStyle = CaptionStyle.VELOCITY_ICE,
     val isGeneratingScript: Boolean = false,
