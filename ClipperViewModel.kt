@@ -64,7 +64,7 @@ class ClipperViewModel(
         val trimmed = value.trim()
         val platform = if (trimmed.isNotEmpty()) linkExtractor.validatePlatformUrl(trimmed) else null
         val err = if (trimmed.length > 6 && platform == null) {
-            "Unsupported URL. Only YouTube, TikTok, and Instagram links are accepted."
+            "Unsupported URL. Use YouTube, TikTok, Instagram, or a direct MP4/MOV file link."
         } else {
             null
         }
@@ -84,7 +84,7 @@ class ClipperViewModel(
         if (platform == null) {
             _uiState.update {
                 it.copy(
-                    urlValidationError = "Only YouTube (videos, Shorts, live), TikTok, and Instagram Reels/Video links are supported."
+                    urlValidationError = "Use YouTube, TikTok, Instagram Reels, or a direct MP4/MOV file link."
                 )
             }
             return
