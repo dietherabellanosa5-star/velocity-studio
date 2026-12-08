@@ -120,6 +120,7 @@ import com.example.ui.theme.ElevatedSlate
 import com.example.ui.theme.IceBlue
 import com.example.ui.theme.ObsidianBg
 import com.example.ui.theme.VelocityStudioTheme
+import com.example.ui.theme.VelocityPalette
 import com.example.ui.vault.GuestVaultGateScreen
 import com.example.ui.vault.VaultScreen
 import com.example.ui.vault.VaultViewModel
@@ -190,6 +191,7 @@ object AppUiPreferences {
     private const val NAV_ICONS = "show_workspace_icons"
     private const val NAV_LABELS = "show_workspace_labels"
     private const val REDUCE_MOTION = "reduce_motion"
+    private const val CHRISTMAS_THEME = "christmas_theme"
 
     var compactLayout by mutableStateOf(false)
         private set
@@ -207,6 +209,8 @@ object AppUiPreferences {
         private set
     var reduceMotion by mutableStateOf(false)
         private set
+    var christmasTheme by mutableStateOf(false)
+        private set
 
     fun initialize(context: Context) {
         val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -218,6 +222,14 @@ object AppUiPreferences {
         showWorkspaceIcons = p.getBoolean(NAV_ICONS, true)
         showWorkspaceLabels = p.getBoolean(NAV_LABELS, true)
         reduceMotion = p.getBoolean(REDUCE_MOTION, false)
+        christmasTheme = p.getBoolean(CHRISTMAS_THEME, false)
+        VelocityPalette.setChristmas(christmasTheme)
+    }
+
+    fun setChristmas(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(CHRISTMAS_THEME, enabled).apply()
+        christmasTheme = enabled
+        VelocityPalette.setChristmas(enabled)
     }
 
     fun set(context: Context, key: String, value: Boolean) {
@@ -378,6 +390,26 @@ private fun VelocitySettingsWorkspace() {
                 SettingsToggle("Compact layout", "Tighter spacing and more content on screen.", AppUiPreferences.compactLayout, "settings_compact") { AppUiPreferences.set(context, AppUiPreferences.COMPACT_KEY, it) }
                 HorizontalDivider(color = CrispBorder)
                 SettingsToggle("Show processing queue", "Display the Auto Studio queue while creating videos.", AppUiPreferences.showProcessingQueue, "settings_queue") { AppUiPreferences.set(context, AppUiPreferences.QUEUE_KEY, it) }
+            }
+        }
+        item {
+            SettingsGroup("THEME", "Choose a seasonal look") {
+                Text(
+                    if (AppUiPreferences.christmasTheme) "Christmas theme is active" else "Default white theme is active",
+                    color = CrispWhite,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                    TextButton(
+                        onClick = { AppUiPreferences.setChristmas(context, false) },
+                        enabled = AppUiPreferences.christmasTheme
+                    ) { Text("Default") }
+                    TextButton(
+                        onClick = { AppUiPreferences.setChristmas(context, true) },
+                        enabled = !AppUiPreferences.christmasTheme
+                    ) { Text("Christmas") }
+                }
+                Text("Christmas uses evergreen surfaces with restrained red and gold accents.", color = CoolMutedGray, style = MaterialTheme.typography.bodySmall)
             }
         }
         item {
