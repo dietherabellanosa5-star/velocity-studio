@@ -143,7 +143,15 @@ class ClipperViewModel(
                         playbackPositionMs = initialClip.startMs,
                         isPlaying = !meta.localVideoPath.isNullOrBlank() && File(meta.localVideoPath).exists(),
                         statusMessage = if (meta.localVideoPath.isNullOrBlank() || !File(meta.localVideoPath).exists()) {
-                            "Metadata & AI hooks ready. Attach local MP4/MOV via Upload if you want physical 9:16 burn-in export."
+                            if (meta.platform == SourcePlatform.YOUTUBE) {
+                                if (meta.wordTimestamps.isEmpty()) {
+                                    "YouTube preview is ready. No source captions were found; attach an MP4/MOV to generate captions and export."
+                                } else {
+                                    "YouTube preview and ${candidates.size} clip moments are ready. Attach an MP4/MOV to edit and export."
+                                }
+                            } else {
+                                "Analysis is ready. Attach an MP4/MOV to preview, generate captions, and export."
+                            }
                         } else {
                             "Found ${candidates.size} viral moments ready for editing."
                         }
