@@ -487,14 +487,17 @@ class AiEngineService(
             Required Scene Count: $sceneCount scenes
 
             Write an engaging, high-retention script split into $sceneCount scenes.
-            Keep a clear visual identity across the entire video: recurring characters must retain the same appearance, clothing, age range, and defining features; locations and color palette should remain coherent unless the story changes them.
-            Treat the storyboard as consecutive keyframes from one continuous short film, not a set of unrelated posters.
-            Make each scene visually distinct while preserving character identity, clothing, location layout, and lighting continuity.
-            Every scene must show a clear action in progress: a character moving, reacting, interacting with an object, changing position, or causing a visible event. Avoid static standing poses, repeated compositions, title-card layouts, and generic portraits.
-            Vary the shot language across the sequence (wide establishing shot, medium action shot, close reaction shot, low or high angle) while keeping the main subject recognizable.
+            CREATIVE ENERGY: Make the default result feel lively, confident, exciting, colorful, modern, and emotionally engaging — never gloomy, lifeless, washed-out, or like a slow slideshow. Match the energy to the topic, but use an upbeat, purposeful visual rhythm unless the user explicitly requests a quiet or serious mood.
+            OPENING HOOK: The first scene must grab attention immediately with a bold visual event, surprising reveal, strong human reaction, compelling product moment, or instantly understandable action. Do not open with a static portrait or empty establishing shot.
+            VISUAL DIRECTION: Use rich but coherent color, clear subject separation, expressive poses and faces, purposeful lighting, strong composition, and varied camera framing. Favor vivid accent colors, clean highlights, contrast, and polished creator-video art direction over muddy gray/brown palettes.
+            CONTINUITY: Keep a clear visual identity across the entire video: recurring characters must retain the same appearance, clothing, age range, and defining features; locations and color palette should remain coherent unless the story changes them.
+            Treat the storyboard as consecutive keyframes from one continuous short film, not a set of unrelated posters. Make each scene visually distinct while preserving character identity, clothing, location layout, and lighting continuity.
+            ACTION: Every scene must show a clear, readable action in progress: movement, reaction, interaction with an object, a transformation, a reveal, or a visible result. Avoid static standing poses, repeated compositions, title-card layouts, generic portraits, and scenes where nothing changes.
+            PACING: Build a mini-story with a hook, escalation, satisfying payoff, and clean ending. Change the visual beat every scene; alternate wide shots, medium action, close reactions, dynamic low/high angles, detail shots, and reveal shots. Use purposeful camera movement cues (push-in, tracking, orbit, whip-pan, parallax) in the description when suitable. Do not repeat the same framing back-to-back.
+            CREATOR-STYLE FINISH: For motivational, educational, product, and UGC-style videos, use energetic creator pacing, strong visual proof, expressive reactions, bold but tasteful caption-safe composition, and moments that give an editor clear opportunities for beat cuts and sound effects. Do not add fake claims or invented product features.
             For each scene provide:
-            - narration: original, punchy spoken sentence(s) timed cleanly for voiceover; use natural punctuation and short breath-friendly phrases
-            - visualPrompt: a detailed image-generation prompt tailored to "${visualStyle.title}" and its art direction; repeat key character appearance details when characters recur; describe the exact visible action, body pose, camera angle, lighting, setting, and mood; do NOT include text, subtitles, logos, or watermarks
+            - narration: original, natural, confident spoken sentence(s) with a strong opening hook, short breath-friendly phrases, varied sentence rhythm, and a satisfying progression; avoid flat, repetitive, or overly gloomy delivery
+            - visualPrompt: a detailed image-generation prompt tailored to "${visualStyle.title}" and its art direction; repeat key character appearance details when characters recur; describe the exact visible action, expressive pose/reaction, camera angle or movement, vivid lighting, setting, color palette, and emotional beat; compose for the requested aspect ratio; do NOT include text, subtitles, logos, or watermarks
             - durationSec: integer seconds per scene summing near $targetDurationSec
         """.trimIndent()
 
