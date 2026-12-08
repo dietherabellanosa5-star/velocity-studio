@@ -80,22 +80,6 @@ fun AuthScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val credentialManager = remember(context) { CredentialManager.create(context) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-    var attemptedAutoSignIn by rememberSaveable { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        if (!attemptedAutoSignIn) {
-            attemptedAutoSignIn = true
-            delay(450L)
-            attemptAutoSignIn(
-                context = context,
-                credentialManager = credentialManager,
-                onAuthSuccess = onAuthSuccess,
-                onUnauthenticated = {},
-                scope = lifecycleOwner.lifecycleScope
-            )
-        }
-    }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
