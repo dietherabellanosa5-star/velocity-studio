@@ -11,9 +11,9 @@ val CrispBorder = Color(0xFFE4E4E7)
 val CrispBorderBright = Color(0xFFD4D4D8)
 
 // Legacy names retained so existing screens keep their behavior with the new palette.
-val ElectricLightBlue = Color(0xFF202124)
+val ElectricLightBlue = Color(0xFFC52D3A)
 val IceBlue = Color(0xFF34363A)
-val DeepCyanContainer = Color(0xFFF0F0F2)
+val DeepCyanContainer = Color(0xFFFCEDEF)
 val GlowBlue = Color(0x12000000)
 
 val CrispWhite = Color(0xFF17181B)
