@@ -121,10 +121,11 @@ jobs:
                   for client in data.get("client", [])
               )
               if not lite_registered:
-                  raise SystemExit(
-                      "Firebase Google Sign-In is not configured for Velocity Lite. "
-                      "Register Android package com.aistudio.velocitylite in Firebase, add the Lite signing SHA-1, "
-                      "download the updated google-services.json containing BOTH Android apps, and replace the repository root file."
+                  print(
+                      "WARNING: Firebase has no Android app entry for com.aistudio.velocitylite yet. "
+                      "The Lite signing SHA-1 will be printed by the next workflow step. "
+                      "Register this package and SHA-1 in Firebase, then replace root google-services.json "
+                      "with the downloaded file containing BOTH Full and Lite Android app entries."
                   )
               (root / "app/google-services.json").write_text(json.dumps(data, indent=2))
           else:
