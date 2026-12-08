@@ -525,6 +525,7 @@ class VideoProcessingEngine(
                     sceneTitle = scenes.getOrNull(sceneIdx)?.narration.orEmpty(),
                     words = sceneWords.getOrNull(sceneIdx).orEmpty(),
                     timeMs = timeMs,
+                    sceneTimeMs = (timeMs - sceneStart).coerceAtLeast(0L),
                     sceneProgress = sceneProgress,
                     sceneIndex = sceneIdx
                 )
@@ -564,6 +565,7 @@ class VideoProcessingEngine(
         sceneTitle: String,
         words: List<CaptionWord>,
         timeMs: Long,
+        sceneTimeMs: Long,
         sceneProgress: Float,
         sceneIndex: Int
     ) {
@@ -629,7 +631,8 @@ class VideoProcessingEngine(
             width = width,
             height = height,
             words = words,
-            timeMs = timeMs,
+            // CaptionWord timestamps are relative to the current scene, not the full video.
+            timeMs = sceneTimeMs,
             style = captionStyle,
             fallbackText = sceneTitle
         )
