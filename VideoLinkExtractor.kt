@@ -65,6 +65,9 @@ class VideoLinkExtractor(
                 (path.startsWith("/reel/") || path.startsWith("/reels/") || path.startsWith("/p/") || path.startsWith("/tv/")) ->
                 SourcePlatform.INSTAGRAM
 
+            path.endsWith(".mp4") || path.endsWith(".mov") || path.endsWith(".m4v") ->
+                SourcePlatform.DIRECT_LINK
+
             else -> null
         }
     }
@@ -83,11 +86,73 @@ class VideoLinkExtractor(
                 SourcePlatform.YOUTUBE -> extractYouTube(normalizedUrl)
                 SourcePlatform.TIKTOK -> extractTikTok(normalizedUrl)
                 SourcePlatform.INSTAGRAM -> extractInstagram(normalizedUrl)
+                SourcePlatform.DIRECT_LINK -> extractDirectVideo(normalizedUrl)
                 SourcePlatform.LOCAL_UPLOAD -> Result.failure(IllegalArgumentException("Use file picker for local videos."))
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed extracting metadata from $normalizedUrl", e)
             Result.failure(e)
+        }
+    }
+
+
+    /**
+     * Accepts a user-provided, directly playable MP4/MOV URL.
+     * This deliberately does not extract media from YouTube, TikTok, or Instagram pages.
+     */
+    private fun extractDirectVideo(url: String): Result<VideoMetadata> {
+        return try {
+            val request = Request.Builder()
+                .url(url)
+                .head()
+                .header("User-Agent", "VelocityStudio/1.0 (Android)")
+                .build()
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    return Result.failure(
+                        IllegalStateException("The direct video link returned HTTP ${response.code}. Check that the file is public and playable.")
+                    )
+                }
+                val contentType = response.header("Content-Type").orEmpty().lowercase()
+                val length = response.header("Content-Length")?.toLongOrNull() ?: -1L
+                if (contentType.isNotBlank() && !contentType.startsWith("video/") &&
+                    !contentType.contains("octet-stream")) {
+                    return Result.failure(IllegalArgumentException("That URL does not appear to point directly to a video file."))
+                }
+                if (length > 500L * 1024L * 1024L) {
+                    return Result.failure(IllegalArgumentException("Video files over 500 MB are not supported."))
+                }
+            }
+            val fileName = Uri.parse(url).lastPathSegment?.takeIf { it.isNotBlank() } ?: "Direct_Video"
+            Result.success(
+                VideoMetadata(
+                    platform = SourcePlatform.DIRECT_LINK,
+                    url = url,
+                    title = fileName.substringBeforeLast('.').ifBlank { "Direct Video" },
+                    authorName = "Direct Video Source",
+                    thumbnailUrl = null,
+                    durationMs = 60_000L,
+                    playableStreamUrl = url,
+                    localVideoPath = null,
+                    captionTracksText = null,
+                    wordTimestamps = emptyList()
+                )
+            )
+        } catch (e: Exception) {
+            Result.failure(IllegalStateException("Could not access that direct video file: ${e.localizedMessage ?: "network error"}"))
+        }
+    }
+
+    fun readLocalVideoDurationMs(file: File): Long {
+        val retriever = MediaMetadataRetriever()
+        return try {
+            retriever.setDataSource(file.absolutePath)
+            retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                ?.toLongOrNull()?.coerceAtLeast(1000L) ?: 60_000L
+        } catch (_: Exception) {
+            60_000L
+        } finally {
+            try { retriever.release() } catch (_: Exception) { }
         }
     }
 
