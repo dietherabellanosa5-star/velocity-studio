@@ -109,10 +109,10 @@ jobs:
               data = json.loads(firebase.read_text())
               matched = False
               for client in data.get("client", []):
-                  for info in client.get("client_info", {}).get("android_client_info", []):
-                      if info.get("package_name") == old:
-                          info["package_name"] = new
-                          matched = True
+                  info = client.get("client_info", {}).get("android_client_info", {})
+                  if isinstance(info, dict) and info.get("package_name") == old:
+                      info["package_name"] = new
+                      matched = True
               if not matched:
                   raise SystemExit("No original Android package entry found in google-services.json.")
               (root / "app/google-services.json").write_text(json.dumps(data, indent=2))
