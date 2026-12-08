@@ -20,6 +20,7 @@ on:
       - "MainActivity.kt"
       - "AppCheckConfig.kt"
       - "StudioScreen.kt"
+      - "StudioViewModel.kt"
       - "VaultScreen.kt"
       - "TtsVoiceoverEngine.kt"
 
