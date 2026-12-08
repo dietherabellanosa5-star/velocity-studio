@@ -387,19 +387,15 @@ footer{border-top-color:#e8e8ea;color:#777b82}
  <div class="section-head updates-intro"><div class="eyebrow">The roadmap</div><h2>What’s next for <span class="gradient">Velocity.</span></h2><p>A look at the improvements we’re working toward. Planned timing can shift as features are tested and prepared for release.</p></div>
  <div class="roadmap-grid">
   <article class="roadmap-panel">
-   <div class="tagline">NEXT BUILD · IN TESTING</div>
+   <div class="tagline">UPCOMING · IN DEVELOPMENT</div>
    <h3>Upcoming updates</h3>
-   <p>These improvements are being tested before they are marked as released. The download will update only after a production build passes verification.</p>
+   <p>These are the next features being developed. Completed work is listed separately in the latest release notes below.</p>
    <ul class="roadmap-list">
-    <li>Automatic caption generation</li>
     <li>Built-in AI focused strictly on clipping and automation</li>
     <li>New UI designs and a more organized app structure</li>
     <li>Redesigned animation style wheel with non-overlapping options and smooth drag-to-spin interaction</li>
     <li>New tabs <strong>(Coming Soon)</strong></li>
-    <li>YouTube embedded preview using the official player</li>
-    <li>Clipper preview, caption timing, and MP4 attachment improvements</li>
-    <li>Voiceover audio-track reliability and stronger scene camera movement</li>
-    <li>Continued stability fixes and export testing</li>
+    <li>Further stability improvements and export testing</li>
    </ul>
    <div class="roadmap-note">More improvements may be added as development continues. We’re taking it slow and steady, with more updates planned for next month — or sooner.</div>
   </article>
@@ -426,7 +422,24 @@ footer{border-top-color:#e8e8ea;color:#777b82}
 
 <section id="release-history"><div class="wrap">
  <div class="section-head"><div class="eyebrow">Completed releases</div><h2>What’s been <span class="gradient">released.</span></h2><p>Updates move here once they are completed and included in a published release.</p></div>
- <div class="release-log"><span class="release-version">NEXT PRODUCTION BUILD</span><p class="release-empty">The Velocity X icon, Clipper improvements, and Automation audio fixes are being built and checked. This section will list the version and confirmed changes after the signed APK passes verification.</p></div>
+ <div class="release-log">
+  <div class="tagline">LATEST PRODUCTION BUILD · 8 DECEMBER 2026</div>
+  <h3 style="font-size:25px;letter-spacing:-.045em;margin:12px 0 8px;color:#24262a">Velocity Studio — Velocity X update</h3>
+  <p class="release-empty" style="margin-bottom:18px">The latest Android release includes the updated launcher identity, Clipper playback and caption improvements, and Automation rendering reliability fixes.</p>
+  <ul class="roadmap-list">
+   <li><strong>New Velocity X launcher icon:</strong> detailed graphite V emblem, layered metallic bevels, engraved accents, and red X signature.</li>
+   <li><strong>YouTube preview:</strong> added playback through YouTube’s official embedded player instead of relying on scraped media streams.</li>
+   <li><strong>Clipper preview:</strong> corrected playback timing when previewing an exported clip.</li>
+   <li><strong>Caption handling:</strong> MP4/MOV attachment can generate a transcript when source captions are unavailable; removed fabricated captions based on video titles.</li>
+   <li><strong>Automation audio:</strong> hardened WAV voiceover processing and preserved encoded audio/video samples while the MP4 muxer starts.</li>
+   <li><strong>Scene movement:</strong> stronger eased camera pan and zoom across generated scenes.</li>
+  </ul>
+  <div class="actions" style="margin-top:20px">
+   <a class="btn primary" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases/download/velocity-latest/velocity-studio.apk" target="_blank" rel="noopener">Download latest Android APK ↗</a>
+   <a class="btn" href="https://github.com/dietherabellanosa5-star/velocity-studio/actions/runs/48036628234" target="_blank" rel="noopener">View build verification ↗</a>
+  </div>
+  <p class="release-empty" style="margin-top:16px">Note: Automation currently improves camera movement on generated scenes; full AI-generated character/object motion is still planned and is not included in this release.</p>
+ </div>
 </div></section>
 
 <section id="academy"><div class="wrap split"><div class="academy-box"><div><div class="eyebrow">The learning side</div><div class="academy-symbol">V<span style="color:var(--cyan)">A.</span></div></div><blockquote>“Learn the craft.<br>Build the confidence.<br>Make the next move.”</blockquote><small>VELOCITY ACADEMY / LEARN BY DOING</small></div><div class="academy-copy"><div class="eyebrow">What is Velocity Academy?</div><h2>Not just tools.<br><span class="gradient">A way to grow.</span></h2><p><strong>Velocity Academy</strong> is the learning and development idea behind the Velocity project. It represents a place and mindset for people who want to build practical creative and digital skills — especially through making real projects, testing ideas, learning from mistakes, and improving step by step.</p><p>It is about progress over perfection. You do not need to know everything before you begin. Start with an idea, learn the tools, make something, review it, and make the next version better.</p><div class="steps"><div class="step"><b>01</b><span><strong>Learn</strong> — understand a skill, tool, or creative technique.</span></div><div class="step"><b>02</b><span><strong>Build</strong> — put what you learned into a real project.</span></div><div class="step"><b>03</b><span><strong>Improve</strong> — use feedback and practice to keep getting better.</span></div></div></div></div></section>
@@ -456,5 +469,5 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 }else{motionItems.forEach((item)=>item.classList.add('is-visible'))}
 </script>
 </body>
-<!-- Velocity X detailed emblem and roadmap refresh: 2026-12-08 -->
+<!-- Velocity X release notes refresh: 2026-12-08 -->
 </html>
