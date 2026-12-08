@@ -165,12 +165,12 @@ jobs:
           set -euo pipefail
           mkdir -p .github-cache
           if [ ! -f .github-cache/velocity-lite-debug.keystore ]; then
-            keytool -genkeypair -v \\
-              -keystore .github-cache/velocity-lite-debug.keystore \\
-              -storepass android \\
-              -alias androiddebugkey \\
-              -keypass android \\
-              -dname "CN=Velocity Lite Debug,O=Local Build,C=US" \\
+            keytool -genkeypair -v \
+              -keystore .github-cache/velocity-lite-debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -dname "CN=Velocity Lite Debug,O=Local Build,C=US" \
               -keyalg RSA -keysize 2048 -validity 10000
           fi
           cp .github-cache/velocity-lite-debug.keystore "$PROJECT_DIR/debug.keystore"
