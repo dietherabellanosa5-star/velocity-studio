@@ -144,13 +144,30 @@ jobs:
           s = p.read_text()
           if "dependencies {" not in s:
               raise SystemExit("Could not locate app dependencies block.")
-          if "firebase-appcheck-debug" not in s:
-              s = s.replace("dependencies {", 'dependencies {\n    implementation("com.google.firebase:firebase-appcheck-debug")', 1)
+          for dependency in ["firebase-appcheck-debug", "firebase-appcheck-playintegrity"]:
+              if dependency not in s:
+                  s = s.replace("dependencies {", f'dependencies {{\n    implementation("com.google.firebase:{dependency}")', 1)
           p.write_text(s)
           PY
 
+      - name: Create persistent Lite debug signing key
+        run: |
+          mkdir -p .github-cache
+          keytool -genkeypair -v \
+            -keystore .github-cache/velocity-lite-debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Velocity Lite Debug,O=Local Build,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          cp .github-cache/velocity-lite-debug.keystore "$PROJECT_DIR/debug.keystore"
+
       - name: Build Velocity Lite tester APK
         working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          KEYSTORE_PATH: ${{ env.PROJECT_DIR }}/debug.keystore
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
         run: gradle :app:assembleDebug --stacktrace
 
       - name: Label and upload tester APK
