@@ -420,7 +420,11 @@ class ClipperViewModel(
                         playbackPositionMs = safeStart,
                         seekTriggerMs = safeStart,
                         exportedFilePath = null,
-                        statusMessage = if (attachedClip.captionsEnabled && attachedClip.segments.isEmpty()) {\n                            "Source video attached. No transcript was available, so export will have no burned-in captions."\n                        } else {\n                            "Source video attached. Exporting your selected clip..."\n                        }
+                        statusMessage = if (attachedClip.captionsEnabled && attachedClip.segments.isEmpty()) {
+                            "Source video attached. No transcript was available, so export will have no burned-in captions."
+                        } else {
+                            "Source video attached. Exporting your selected clip..."
+                        }
                     )
                 }
                 exportClipMp4(context)
