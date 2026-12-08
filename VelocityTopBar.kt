@@ -138,6 +138,30 @@ fun VelocityTopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(SurfaceContainerHigh),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "V",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = CrispWhite
+                )
+                Text(
+                    text = "×",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = ElectricLightBlue,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 4.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
             Text(
                 text = workspaceTitle,
                 style = MaterialTheme.typography.titleLarge,
