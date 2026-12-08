@@ -221,7 +221,7 @@ fun ClipperScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Paste YouTube, TikTok, or Instagram URL",
+                                    text = "Paste a YouTube, TikTok, Instagram, or direct MP4/MOV link",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = CrispWhite
                                 )
@@ -247,7 +247,7 @@ fun ClipperScreen(
                             onValueChange = viewModel::onUrlChanged,
                             placeholder = {
                                 Text(
-                                    text = "https://youtube.com/watch?v=... or TikTok / Reels URL",
+                                    text = "YouTube / TikTok / Reels URL or https://example.com/video.mp4",
                                     color = CoolMutedGray.copy(alpha = 0.6f)
                                 )
                             },
@@ -1019,7 +1019,7 @@ fun ClipperScreen(
                                 color = CrispWhite
                             )
                             Text(
-                                text = "Paste a YouTube, TikTok, or Instagram URL above—or upload an MP4/MOV video directly—to transcribe word timestamps, score viral moments, and burn in custom captions.",
+                                text = "Paste a YouTube, TikTok, Instagram, or direct MP4/MOV link—or upload a video—to score moments, transcribe speech, and export captions.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = CoolMutedGray
                             )
