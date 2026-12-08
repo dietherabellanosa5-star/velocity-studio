@@ -137,7 +137,12 @@ fun StudioScreen(
         ) {
             // Header
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(
+                        text = "CREATOR WORKSPACE",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = ElectricLightBlue
+                    )
                     Text(
                         text = stringResource(R.string.studio_title),
                         style = MaterialTheme.typography.headlineMedium,
