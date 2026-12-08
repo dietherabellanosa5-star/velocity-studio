@@ -13,7 +13,6 @@ enum class SourcePlatform(val label: String) {
     INSTAGRAM("Instagram"),
     LOCAL_UPLOAD("Device Video"),
     DIRECT_LINK("Direct Video Link");
-    DIRECT_LINK("Direct Video Link");
 
     companion object {
         fun fromRaw(raw: String?): SourcePlatform =
