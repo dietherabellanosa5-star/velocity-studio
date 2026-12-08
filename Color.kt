@@ -10,7 +10,7 @@ object VelocityPalette {
     var christmas by mutableStateOf(false)
         private set
 
-    fun setChristmas(enabled: Boolean) {
+    fun updateChristmasTheme(enabled: Boolean) {
         christmas = enabled
     }
 }
