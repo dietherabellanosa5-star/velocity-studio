@@ -417,6 +417,7 @@ class ClipperViewModel(
                         pipelineStepLabel = "",
                         metadata = meta,
                         activeClip = attachedClip,
+                        isPlaying = true,
                         playbackPositionMs = safeStart,
                         seekTriggerMs = safeStart,
                         exportedFilePath = null,
