@@ -391,7 +391,7 @@ private fun VelocityLiveUpdatesWorkspace() {
                 connection.requestMethod = "GET"
                 connection.setRequestProperty("Cache-Control", "no-cache")
                 try {
-                    if (connection.responseCode !in 200..299) error("Server returned ${connection.responseCode}")
+                    if (connection.responseCode !in 200..299) throw IllegalStateException("Server returned ${connection.responseCode}")
                     connection.inputStream.bufferedReader().use { it.readText() }
                 } finally {
                     connection.disconnect()
