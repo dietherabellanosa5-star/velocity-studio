@@ -523,15 +523,16 @@ automationPanel.className='workspace-panel automation-workspace';
 automationPanel.innerHTML='<div class="heading"><div><div class="kicker">WORKFLOW SETTINGS</div><h1>Automation</h1><p>Save and reuse your clip settings on this device.</p></div></div><div class="workspace-note"><strong>Local workflow presets</strong>These presets store clip length, suggestion count, audio-activity preference, aspect ratio, quality, and audio settings in this browser. They do not run cloud automations or publish videos automatically.</div><div class="card" style="padding:18px;margin-top:16px"><div class="cardhead"><strong>PRESET MANAGEMENT</strong><span class="muted">This device only</span></div><div id="automationPresetSlot" style="padding:14px"></div><p class="footnote" style="padding:0 14px 14px">To create a preset, configure settings in Auto Clips, then return here and save it. Loading a preset applies those saved settings to Auto Clips.</p></div>';
 const reframePanel=document.createElement('section');
 reframePanel.className='workspace-panel reframe-workspace';
-reframePanel.innerHTML='<div class="heading"><div><div class="kicker">FRAME FORMAT</div><h1>Smart Reframe</h1><p>Set the output canvas for your clip.</p></div></div><div class="workspace-note"><strong>Current capability: centered crop</strong>Choose 9:16, 1:1, 16:9, or Original in the settings below. The current editor does not detect faces or track a moving subject, so check the preview before exporting.</div><div id="reframeSettingsSlot" style="margin-top:16px"></div>';
+reframePanel.innerHTML='<div class="heading"><div><div class="kicker">FRAME FORMAT</div><h1>Smart Reframe</h1><p>Set the output canvas for your clip.</p></div></div><div class="workspace-note"><strong>Current capability: centered crop</strong>Choose 9:16, 1:1, 16:9, or Original. The current editor does not detect faces or track a moving subject, so check the preview before exporting.</div><div class="card" style="padding:18px;margin-top:16px"><div class="field"><label for="reframeAspect">OUTPUT FRAME</label><select id="reframeAspect"><option value="original">Original</option><option value="9:16">9:16 · Vertical</option><option value="1:1">1:1 · Square</option><option value="16:9">16:9 · Landscape</option></select></div><p class="footnote">This control updates the export frame setting used by the clip renderer.</p></div>';
 const exportPanel=document.createElement('section');
 exportPanel.className='workspace-panel export-workspace';
 exportPanel.innerHTML='<div class="heading"><div><div class="kicker">OUTPUT</div><h1>Export Center</h1><p>Review quality and audio settings, then export the selected clip.</p></div></div><div id="exportSettingsSlot"></div>';
 mainRoot.append(automationPanel,reframePanel,exportPanel);
 const presetSlot=automationPanel.querySelector('#automationPresetSlot');
 if(presetActions&&presetSlot)presetSlot.append(presetActions);
-const reframeSlot=reframePanel.querySelector('#reframeSettingsSlot');
-if(exportCard&&reframeSlot){const clone=exportCard.cloneNode(true);clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));clone.querySelectorAll('button,a').forEach(el=>el.remove());reframeSlot.append(clone)}
+const reframeAspect=$('reframeAspect');
+reframeAspect.onchange=()=>{$('aspect').value=reframeAspect.value};
+$('aspect').addEventListener('change',()=>{reframeAspect.value=$('aspect').value});
 const exportSlot=exportPanel.querySelector('#exportSettingsSlot');
 if(exportCard&&exportSlot)exportSlot.append(exportCard);
 function showWorkspace(name){
