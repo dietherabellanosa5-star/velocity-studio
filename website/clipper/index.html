@@ -19,6 +19,85 @@ main{min-width:0;padding:27px clamp(15px,2.5vw,34px) 55px;max-width:1700px;width
 @media(max-width:1050px){.layout{grid-template-columns:68px minmax(0,1fr)}.rail{padding:18px 8px}.rail-brand,.navlabel,.navitem .txt,.rail-bottom{display:none}.navitem{justify-content:center;padding:13px 5px}.navitem .ico{font-size:17px}.workgrid{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}}
 @media(max-width:760px){.top{padding:0 13px;height:58px}.user-chip{display:none}.layout{grid-template-columns:1fr}.rail{position:sticky;top:58px;z-index:15;display:flex;flex-direction:row;padding:6px 9px;gap:4px;overflow:auto}.navgroup{display:flex;gap:4px}.navitem{white-space:nowrap;padding:9px 12px}.navitem .txt{display:inline}.navitem .ico{font-size:13px}.workgrid{grid-template-columns:1fr}.sidecol{grid-template-columns:1fr 1fr}.clips-card{grid-column:1/-1}main{padding:20px 12px 40px}.heading{align-items:flex-start;flex-direction:column}.privacy{white-space:normal}.sourcebar{grid-template-columns:1fr auto}.source-title{grid-column:1/-1}.urlbox{grid-column:1}.upload-btn{grid-column:2;grid-row:2}.heading h1{font-size:30px}}
 @media(max-width:480px){.sidecol{grid-template-columns:1fr}.clips-card{grid-column:auto}.sourcebar{grid-template-columns:1fr}.source-title,.urlbox,.upload-btn{grid-column:1;grid-row:auto}.urlbox{width:100%}.upload-btn{width:100%}.preview{min-height:170px}.clip{grid-template-columns:70px minmax(0,1fr)}}
+ 
+/* VELOCITY CREATOR WORKSPACE — visual system refresh */
+:root{--bg:#f3f5f8;--paper:#fff;--ink:#151922;--muted:#737c8a;--line:#e5e8ee;--soft:#f2f4f7;--red:#ed4e38;--red2:#fff0ed;--nav:#11151d;--green:#17875d;--shadow:0 8px 28px rgba(22,31,48,.055)}
+body{background:radial-gradient(ellipse at 70% -15%,#fff 0,transparent 43%),var(--bg);font-size:14px}
+.top{height:72px;padding:0 clamp(16px,3vw,42px);box-shadow:0 1px 0 rgba(20,25,35,.04)}
+.mark{border-radius:11px;background:#151922;box-shadow:0 5px 12px #171b251c}
+.brand{font-size:13px;letter-spacing:.16em}
+.user-chip{background:#f8f9fb;padding:8px 13px}
+.layout{grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 72px)}
+.rail{padding:25px 15px;gap:24px;background:linear-gradient(180deg,#151a23,#10141b)}
+.rail-brand{font-size:9px;letter-spacing:.2em;padding:0 12px}
+.navlabel{font-size:9px;letter-spacing:.16em;padding:9px 12px}
+.navitem{border-radius:10px;padding:12px 13px;font-size:11px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.navitem:hover{transform:translateX(2px)}
+.navitem.active{background:linear-gradient(90deg,#343944,#292e37);box-shadow:inset 2px 0 var(--red),0 5px 14px #0002}
+.rail-bottom{border-radius:14px;padding:15px;background:linear-gradient(145deg,#262c36,#1b2028)}
+main{padding:clamp(22px,3vw,42px) clamp(15px,3vw,42px) 64px;max-width:1800px}
+.heading{margin-bottom:23px}
+.heading h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.065em;font-weight:850}
+.heading p{font-size:13px;max-width:620px;line-height:1.65}
+.kicker{letter-spacing:.22em;font-size:9px}
+.privacy{background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:99px}
+.sourcebar{padding:16px;border-radius:16px;box-shadow:0 10px 35px #2026330a;margin-bottom:19px;grid-template-columns:minmax(190px,.9fr) minmax(220px,1.5fr) auto}
+.source-title{font-size:10px;letter-spacing:.11em}
+.urlbox input{padding:12px 14px;border-radius:10px 0 0 10px;background:#fbfcfd}
+.urlbox button{border-radius:0 10px 10px 0;padding:0 17px}
+.upload-btn{border-radius:10px;padding:12px 16px}
+.workgrid{gap:18px;grid-template-columns:minmax(0,1.58fr) minmax(285px,.72fr)}
+.maincol,.sidecol{gap:18px}
+.card{border-radius:16px;box-shadow:0 8px 26px rgba(22,31,48,.045);transition:box-shadow .2s ease,border-color .2s ease}
+.card:hover{box-shadow:0 12px 34px rgba(22,31,48,.075)}
+.cardhead,.clipshead{padding:16px 18px}
+.cardhead strong,.clipshead strong{font-size:10px;letter-spacing:.13em}
+.previewwrap{padding:15px}
+.preview{border-radius:12px;background:radial-gradient(ellipse at center,#252c37,#10141b 75%);min-height:220px}
+.previewtools{padding:13px 3px 2px}
+.mini,.clipactions button{border-radius:8px;padding:8px 11px;transition:all .16s ease}
+.mini:hover,.clipactions button:hover{background:#fff4f1;border-color:#f2b0a4;color:#c93e2b}
+.timeline{padding:17px 18px}
+.track{height:51px;border-radius:9px}
+.ranges{margin-top:9px}
+.trimfields input{border-radius:8px;padding:8px}
+.auto-card,.export{padding:18px}
+.auto-title strong,.export>strong{font-size:11px;letter-spacing:.12em}
+.ai-tag{padding:6px 9px}
+.auto-card p{font-size:11px;line-height:1.6}
+.option{font-size:11px}
+.option select,.exportrow select{border-radius:8px;padding:8px 10px}
+.primary{border-radius:10px;padding:13px 15px;letter-spacing:.08em;box-shadow:0 5px 13px #ed4e3821;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.primary:hover{background:#d9432f;transform:translateY(-1px);box-shadow:0 8px 18px #ed4e3830}
+.primary:active{transform:translateY(0)}
+.clip{padding:14px;grid-template-columns:92px minmax(0,1fr)}
+.thumb{border-radius:9px}
+.clipinfo strong{font-size:11px}
+.clipinfo p{font-size:10px}
+.score{letter-spacing:.05em}
+.exportrow{font-size:11px;margin-top:14px}
+.download{border-radius:9px;padding:12px}
+.footnote{font-size:9px;line-height:1.65}
+.ugc-grid{gap:18px}
+.ugc-form,.ugc-output{padding:19px}
+.ugc-script{border-radius:11px;line-height:1.75;padding:16px}
+.toast{border-radius:12px;padding:12px 17px}
+.caption-panel{display:none;margin:0 0 18px}
+.caption-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:18px}
+.caption-box{padding:18px}
+.caption-row{display:grid;grid-template-columns:82px 82px minmax(0,1fr) 34px;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.caption-row input{min-width:0;width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:10px}
+.caption-row button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px;color:#a23c30}
+.caption-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.caption-actions button{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 12px;font-size:10px;font-weight:850}
+.caption-actions .primary{background:var(--red);color:#fff;border:0}
+#captionOverlay{position:absolute;left:6%;right:6%;bottom:8%;z-index:4;text-align:center;pointer-events:none;font-size:clamp(14px,2vw,24px);font-weight:900;line-height:1.25;color:white;text-shadow:0 2px 3px #000,0 3px 12px #000;background:#0005;border-radius:7px;padding:5px 8px;display:none;white-space:pre-wrap}
+.preset-actions{display:flex;gap:7px;margin-top:5px}
+.preset-actions button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 6px;font-size:9px;font-weight:850}
+.preset-actions button:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:1050px){.layout{grid-template-columns:72px minmax(0,1fr)}.rail{padding:20px 8px}.workgrid{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}}
+@media(max-width:760px){.top{height:60px;padding:0 13px}.layout{grid-template-columns:1fr}.rail{top:60px;padding:7px 9px}.workgrid{grid-template-columns:1fr}.sidecol{grid-template-columns:1fr 1fr}.clips-card{grid-column:1/-1}main{padding:21px 12px 42px}.sourcebar{grid-template-columns:1fr auto}.source-title{grid-column:1/-1}.urlbox{grid-column:1}.upload-btn{grid-column:2;grid-row:2}.caption-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.sidecol{grid-template-columns:1fr}.clips-card{grid-column:auto}.sourcebar{grid-template-columns:1fr}.source-title,.urlbox,.upload-btn{grid-column:1;grid-row:auto}.upload-btn{width:100%}.preview{min-height:175px}.caption-row{grid-template-columns:68px 68px minmax(0,1fr) 32px}.caption-row input{padding:8px 6px}.heading h1{font-size:31px}}
 </style>
 </head>
 <body><div class="app">
@@ -51,11 +130,26 @@ main{min-width:0;padding:27px clamp(15px,2.5vw,34px) 55px;max-width:1700px;width
 <div class="ugc-actions"><button id="ugcCopy">COPY SCRIPT</button><button id="ugcDownload">DOWNLOAD .TXT</button><button id="ugcClear">CLEAR</button></div>
 </div></div>
 </div></section>
+<section class="caption-panel" id="captionPanel">
+<div class="heading"><div><div class="kicker">SUBTITLE WORKSPACE</div><h1>Caption Studio</h1><p>Create precisely timed subtitles, preview them over your video, and export an SRT file for your editor or publishing workflow.</p></div><div class="privacy"><i></i> Caption timing stays in this browser</div></div>
+<div class="caption-layout">
+<div class="card"><div class="cardhead"><strong>CAPTION TIMELINE</strong><span class="muted" id="captionCount">0 subtitle cues</span></div><div class="caption-box">
+<div class="muted" style="margin-bottom:12px">Enter start and end times in seconds, then write the subtitle. Example: 2.5</div>
+<div id="captionRows"></div>
+<div class="caption-actions"><button class="primary" id="addCaption">＋ ADD SUBTITLE</button><button id="captionFromRange">USE CURRENT TRIM RANGE</button><button id="exportSrt">EXPORT .SRT</button></div>
+<div class="footnote">This is a manual subtitle editor, not automatic speech recognition. Add the words yourself or import an SRT file in a future update.</div>
+</div></div>
+<div class="card"><div class="cardhead"><strong>PREVIEW & STYLE</strong><span class="muted">Live subtitle preview</span></div><div class="caption-box">
+<div class="field"><label for="captionStyle">Caption appearance</label><select id="captionStyle"><option value="solid">Bold with dark background</option><option value="outline">White with outline</option><option value="plain">Clean white text</option></select></div>
+<div class="field"><label for="captionSize">Text size</label><select id="captionSize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+<div class="ugc-note" id="captionStatus">Load a video and add subtitle cues to preview timed captions here.</div>
+</div></div>
+</div></section>
 <section class="workgrid">
 <div class="maincol">
 <div class="card">
 <div class="cardhead"><strong>VIDEO PREVIEW</strong><span class="muted" id="fileMeta">No source selected</span></div>
-<div class="previewwrap"><div class="preview"><div class="empty" id="empty"><div class="play">▶</div><strong>Your video preview</strong><span>Upload a long video to begin.</span></div><video id="video" playsinline controls></video></div>
+<div class="previewwrap"><div class="preview"><div id="captionOverlay"></div><div class="empty" id="empty"><div class="play">▶</div><strong>Your video preview</strong><span>Upload a long video to begin.</span></div><video id="video" playsinline controls></video></div>
 <div class="previewtools"><span class="time" id="clock">00:00.000 / 00:00.000</span><div class="toolrow"><button class="mini" id="playCut" disabled>Preview cut</button><button class="mini" id="pause" disabled>Pause</button></div></div></div></div>
 <div class="card" id="manualCard"><div class="cardhead"><strong>MANUAL TRIM / TIMELINE</strong><span class="muted">Fine-tune any selected clip</span></div><div class="timeline"><div class="track"><div class="selection" id="selection"></div></div><div class="ranges"><input id="startRange" type="range" min="0" max="100" step=".01" value="0" disabled><input id="endRange" type="range" min="0" max="100" step=".01" value="100" disabled></div><div class="timelabels"><span id="leftLabel">00:00.000</span><span id="rightLabel">00:00.000</span></div><div class="trimfields"><label>IN <input id="startTime" type="number" min="0" step=".01" value="0" disabled></label><label>OUT <input id="endTime" type="number" min="0" step=".01" value="0" disabled></label><button class="mini" id="fullVideo" disabled>Reset range</button></div></div></div>
 <div class="card clips-card"><div class="clipshead"><strong>GENERATED CLIPS</strong><span class="muted" id="clipCount">0 suggestions</span></div><div class="clipslist" id="clips"><div class="emptyclips"><b>No clips generated yet</b>Upload a video, then run Auto Clips to find active moments.</div></div></div>
@@ -94,13 +188,30 @@ function load(f){if(!f)return;if(url)URL.revokeObjectURL(url);file=f;url=URL.cre
 const video=$('video');$('chooseFile').onclick=()=>$('file').click();$('file').onchange=e=>load(e.target.files[0]);
 $('loadUrl').onclick=async()=>{let u=$('sourceUrl').value.trim();if(!u)return toast('Paste a direct MP4 or WebM video URL first.');try{status('Trying to load direct video URL…');const r=await fetch(u);if(!r.ok)throw Error('The host did not return a video file.');const b=await r.blob();if(!b.type.startsWith('video/'))throw Error('The URL did not return a video.');load(new File([b],'linked-video.'+(b.type.includes('webm')?'webm':'mp4'),{type:b.type}))}catch(e){status('Could not import this link. Video hosts such as YouTube block direct browser file access; upload a video file instead.');toast('This host blocks direct browser import.')}}
 $('startRange').oninput=e=>setStart(e.target.value);$('endRange').oninput=e=>setEnd(e.target.value);$('startTime').onchange=e=>setStart(e.target.value);$('endTime').onchange=e=>setEnd(e.target.value);$('fullVideo').onclick=()=>{start=0;end=duration;update()};
-$('playCut').onclick=async()=>{video.currentTime=start;previewing=true;await video.play()};$('pause').onclick=()=>{video.pause();previewing=false};video.ontimeupdate=()=>{if(previewing&&video.currentTime>=end){video.pause();previewing=false}update()};
-document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));b.classList.add('active');let t=b.dataset.tab;const ugc=$('ugcPanel');ugc.style.display=t==='ugc'?'block':'none';if(t==='ugc'){ugc.scrollIntoView({behavior:'smooth',block:'start'});return}if(t==='manual')$('manualCard').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='clips')$('clips').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='automation')$('analyze').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='export')$('export').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='captions')toast('Auto captions need a connected speech-to-text service; no fake transcript is generated.');else if(t==='reframe')toast('Choose 9:16 in Quick Export for a center crop. Face tracking needs a vision service.')});
+$('playCut').onclick=async()=>{video.currentTime=start;previewing=true;await video.play()};$('pause').onclick=()=>{video.pause();previewing=false};video.ontimeupdate=()=>{if(previewing&&video.currentTime>=end){video.pause();previewing=false}update();updateCaptionPreview()};
+document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));b.classList.add('active');let t=b.dataset.tab;const ugc=$('ugcPanel'),cap=$('captionPanel');ugc.style.display=t==='ugc'?'block':'none';cap.style.display=t==='captions'?'block':'none';if(t==='ugc'){ugc.scrollIntoView({behavior:'smooth',block:'start'});return}if(t==='captions'){cap.scrollIntoView({behavior:'smooth',block:'start'});return}if(t==='manual')$('manualCard').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='clips')$('clips').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='automation')$('analyze').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='export')$('export').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='reframe')toast('Choose 9:16 in Quick Export for a center crop. Face tracking needs a vision service.')});
 async function getEngine(){if(ffmpeg)return ffmpeg;status('Loading the video processing engine…');const m=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');const u=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');ffmpeg=new m.FFmpeg();ffmpeg.on('progress',p=>{$('progressFill').style.width=Math.round((p.progress||0)*100)+'%'});await ffmpeg.load({coreURL:await u.toBlobURL('https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await u.toBlobURL('https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm','application/wasm')});return ffmpeg}
 function renderClips(){let root=$('clips');$('clipCount').textContent=clips.length+' suggestions';if(!clips.length){root.innerHTML='<div class="emptyclips"><b>No clips generated yet</b>Upload a video, then run Auto Clips to find active moments.</div>';return}root.innerHTML=clips.map((c,i)=>'<article class="clip"><div class="thumb">▶<small>'+fmt(c.start)+' – '+fmt(c.end)+'</small></div><div class="clipinfo"><strong>Moment '+(i+1)+'</strong><p>'+fmt(c.end-c.start)+' · '+c.reason+'</p><span class="score">ACTIVITY '+c.score+'/100</span><div class="clipactions"><button data-preview="'+i+'">Preview</button><button data-select="'+i+'">Edit range</button><button data-export="'+i+'">Export</button></div></div></article>').join('');root.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{let c=clips[+b.dataset.preview];start=c.start;end=c.end;update();video.currentTime=start;previewing=true;video.play()});root.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{let c=clips[+b.dataset.select];selected=+b.dataset.select;start=c.start;end=c.end;update();$('manualCard').scrollIntoView({behavior:'smooth',block:'center'})});root.querySelectorAll('[data-export]').forEach(b=>b.onclick=async()=>{let c=clips[+b.dataset.export];start=c.start;end=c.end;update();await exportClip()})}
 $('analyze').onclick=async()=>{if(!file)return;let btn=$('analyze');btn.disabled=true;$('progress').style.display='block';$('progressFill').style.width='3%';try{let engine=await getEngine();status('Extracting a low-size audio signal…');let ext=(file.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'').toLowerCase();await engine.writeFile('source.'+ext,new Uint8Array(await file.arrayBuffer()));await engine.exec(['-i','source.'+ext,'-vn','-ac','1','-ar','8000','-f','u8','activity.raw']);status('Scanning audio activity for candidate moments…');let raw=await engine.readFile('activity.raw');let data=raw instanceof Uint8Array?raw:new Uint8Array(raw);const sampleRate=8000,windowSize=4000,hop=2000,energy=[];for(let i=0;i+windowSize<data.length;i+=hop){let sum=0;for(let j=0;j<windowSize;j+=4){let x=(data[i+j]-128)/128;sum+=x*x}energy.push({t:i/sampleRate,e:Math.sqrt(sum/(windowSize/4))})}if(!energy.length)throw Error('No audio track was found.');let len=Number($('clipLength').value),count=Number($('clipNumber').value),candidates=[];let maxE=Math.max(...energy.map(x=>x.e))||1;const stride=Math.max(1,Math.floor(len/(hop/sampleRate)));for(let i=0;i<energy.length;i+=Math.max(1,Math.floor(stride/3))){let t=energy[i].t,st=Math.max(0,Math.min(duration-len,t-len/2)),en=Math.min(duration,st+len);if(en-st<len*.45)continue;let a=Math.floor(st/(hop/sampleRate)),z=Math.min(energy.length,Math.floor(en/(hop/sampleRate))),sum=0,n=0,peak=0;for(let j=a;j<z;j++){sum+=energy[j].e;n++;peak=Math.max(peak,energy[j].e)}let avg=n?sum/n:0,score=Math.round(Math.min(100,(avg/maxE)*75+(peak/maxE)*25));candidates.push({start:st,end:en,score,reason:'High audio activity · review the moment'})}candidates.sort((a,b)=>b.score-a.score);clips=[];for(let c of candidates){if(clips.every(x=>Math.abs(x.start-c.start)>len*.65)){clips.push(c);if(clips.length>=count)break}}clips.sort((a,b)=>a.start-b.start);renderClips();$('progressFill').style.width='100%';status(clips.length?'Analysis complete. Suggestions are ranked by audio activity, not meaning.':'No suitable audio activity windows found.');if(!clips.length)toast('No candidate moments found in this audio.');}catch(e){console.error(e);status('Analysis could not finish: '+(e.message||'unsupported media or low device memory'));toast('Automation failed. Try a smaller MP4 with audio.')}finally{btn.disabled=false}};
 async function exportClip(){if(!file)return;let btn=$('export');btn.disabled=true;$('exportStatus').textContent='Preparing MP4…';$('download').style.display='none';try{let engine=await getEngine();let ext=(file.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'').toLowerCase();await engine.writeFile('source.'+ext,new Uint8Array(await file.arrayBuffer()));let args=['-ss',String(start),'-i','source.'+ext,'-t',String(end-start),'-map','0:v:0'];if($('audio').checked)args.push('-map','0:a?');else args.push('-an');let aspect=$('aspect').value;if(aspect!=='original'){let vf=aspect==='9:16'?'scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280':aspect==='1:1'?'scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080':'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720';args.push('-vf',vf)}args.push('-c:v','libx264','-preset','ultrafast','-crf',$('quality').value);if($('audio').checked)args.push('-c:a','aac');args.push('-movflags','+faststart','velocity-output.mp4');await engine.exec(args);let out=await engine.readFile('velocity-output.mp4');if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=URL.createObjectURL(new Blob([out.buffer],{type:'video/mp4'}));$('download').href=outputUrl;$('download').style.display='block';$('exportStatus').textContent='Export ready. Download your MP4.'}catch(e){console.error(e);$('exportStatus').textContent='Export failed: '+(e.message||'unsupported format or low device memory')}finally{btn.disabled=false}}
 $('export').onclick=exportClip;
+
+/* Local automation presets */
+const presetIds=['clipLength','clipNumber','activity','aspect','quality','audio'];
+function saveAutomationPreset(){const p={};presetIds.forEach(id=>{const e=$(id);p[id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem('velocity-cut-preset',JSON.stringify(p));toast('Automation preset saved on this device.')}
+function loadAutomationPreset(){try{const p=JSON.parse(localStorage.getItem('velocity-cut-preset')||'null');if(!p)return toast('No saved preset on this device yet.');presetIds.forEach(id=>{if(!(id in p))return;const e=$(id);if(e.type==='checkbox')e.checked=!!p[id];else e.value=p[id]});toast('Saved preset loaded.')}catch(e){toast('Could not load the saved preset.')}}
+const presetActions=document.createElement('div');presetActions.className='preset-actions';presetActions.innerHTML='<button type="button" id="savePreset">SAVE PRESET</button><button type="button" id="loadPreset">LOAD PRESET</button>';$('analyze').before(presetActions);$('savePreset').onclick=saveAutomationPreset;$('loadPreset').onclick=loadAutomationPreset;
+try{const p=JSON.parse(localStorage.getItem('velocity-cut-preset')||'null');if(p)presetIds.forEach(id=>{if(id in p){const e=$(id);if(e.type==='checkbox')e.checked=!!p[id];else e.value=p[id]}})}catch(e){}
+
+/* Manual timed captions with live preview and SRT export */
+let captionCues=[];
+const stampSrt=n=>{n=Math.max(0,Number(n)||0);const ms=Math.round(n*1000),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000),mill=ms%1000;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+','+String(mill).padStart(3,'0')};
+function renderCaptionRows(){const root=$('captionRows');$('captionCount').textContent=captionCues.length+' subtitle cues';root.replaceChildren();captionCues.forEach((c,i)=>{const row=document.createElement('div');row.className='caption-row';const a=document.createElement('input');a.type='number';a.min='0';a.step='.1';a.placeholder='Start';a.value=c.start;a.setAttribute('aria-label','Caption '+(i+1)+' start seconds');const b=document.createElement('input');b.type='number';b.min='0';b.step='.1';b.placeholder='End';b.value=c.end;b.setAttribute('aria-label','Caption '+(i+1)+' end seconds');const t=document.createElement('input');t.type='text';t.placeholder='Type subtitle text…';t.value=c.text;t.setAttribute('aria-label','Caption '+(i+1)+' text');[a,b,t].forEach((el,k)=>el.onchange=()=>{captionCues[i][['start','end','text'][k]]=k===2?el.value:Math.max(0,Number(el.value)||0);updateCaptionPreview()});const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete caption');del.onclick=()=>{captionCues.splice(i,1);renderCaptionRows();updateCaptionPreview()};row.append(a,b,t,del);root.append(row)});updateCaptionPreview()}
+function updateCaptionPreview(){const now=video.currentTime||0,c=captionCues.find(x=>now>=Number(x.start)&&now<Number(x.end)&&x.text.trim()),overlay=$('captionOverlay');if(c){overlay.textContent=c.text;overlay.style.display='block'}else{overlay.textContent='';overlay.style.display='none'}const style=$('captionStyle').value,size=$('captionSize').value;overlay.style.background=style==='solid'?'#0009':'transparent';overlay.style.textShadow=style==='outline'?'0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000':style==='plain'?'0 2px 8px #000':'0 2px 3px #000,0 3px 12px #000';overlay.style.fontSize=size==='small'?'14px':size==='large'?'clamp(20px,3vw,32px)':'clamp(16px,2vw,24px)';$('captionStatus').textContent=captionCues.length?(c?'Showing subtitle at '+stampSrt(now):captionCues.length+' cues ready · play the video to preview'):'Add a subtitle cue to begin.'}
+$('addCaption').onclick=()=>{const t=video.currentTime||0;captionCues.push({start:Number(t.toFixed(1)),end:Number(Math.min(duration||t+3,t+3).toFixed(1)),text:''});renderCaptionRows()};
+$('captionFromRange').onclick=()=>{if(!file)return toast('Load a video first.');captionCues.push({start:Number(start.toFixed(2)),end:Number(end.toFixed(2)),text:''});renderCaptionRows()};
+$('captionStyle').onchange=updateCaptionPreview;$('captionSize').onchange=updateCaptionPreview;
+$('exportSrt').onclick=()=>{const valid=captionCues.filter(c=>c.text.trim()&&Number(c.end)>Number(c.start)).sort((a,b)=>a.start-b.start);if(!valid.length)return toast('Add subtitle text with valid start and end times first.');const data=valid.map((c,i)=>(i+1)+'\\n'+stampSrt(c.start)+' --> '+stampSrt(c.end)+'\\n'+c.text.trim()).join('\\n\\n')+'\\n';const u=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='velocity-captions.srt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('SRT subtitle file exported.')};
 let ugcDraft='';
 function generateUGC(){
  const product=$('ugcProduct').value.trim(),audience=$('ugcAudience').value.trim(),benefit=$('ugcBenefit').value.trim(),platform=$('ugcPlatform').value,tone=$('ugcTone').value,cta=$('ugcCTA').value.trim()||'Learn more and decide if it is right for you.';
