@@ -103,10 +103,67 @@
 .products-menu-group button{padding:10px 9px;border:0;border-radius:8px;background:transparent;color:#e8ebef;text-align:left;font-size:11px;font-weight:700}
 .products-menu-group button:hover{background:#242a33;color:#fff}
 @media(max-width:760px){.products-menu{position:fixed;top:115px;left:10px;right:10px;width:auto;grid-template-columns:1fr 1fr;max-height:70vh;overflow:auto}}
+
+/* Main navigation drawer inspired by the supplied mobile reference. */
+.top{justify-content:flex-start;gap:14px}
+.drawer-trigger{width:39px;height:39px;flex:none;display:grid;align-content:center;justify-items:center;gap:5px;border:1px solid #3a414b;border-radius:10px;background:#f1f2f3;color:#11151a}
+.drawer-trigger span{display:block;width:17px;height:2px;border-radius:2px;background:#171b21}
+.drawer-trigger:hover{background:#fff}
+.drawer-trigger[aria-expanded="true"]{background:#252b34;border-color:#505a67}
+.drawer-trigger[aria-expanded="true"] span{background:#fff}
+.main-drawer{position:fixed;z-index:120;top:0;bottom:0;left:0;width:min(310px,86vw);display:flex;flex-direction:column;gap:13px;padding:17px 14px max(17px,env(safe-area-inset-bottom));overflow-y:auto;background:#101216;border-right:1px solid #343a43;box-shadow:22px 0 65px #0009;transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+.main-drawer.open{transform:translateX(0);visibility:visible}
+.drawer-backdrop{position:fixed;inset:0;z-index:110;background:#0009;backdrop-filter:blur(2px)}
+.drawer-backdrop[hidden]{display:none}
+.drawer-heading{display:flex;align-items:center;gap:11px;padding:3px 2px 14px;border-bottom:1px solid #2d323a}
+.drawer-heading .mark{width:36px;height:36px;flex:none}
+.drawer-heading>div{display:grid;gap:3px;min-width:0}
+.drawer-heading strong{font-size:11px;letter-spacing:.1em}
+.drawer-heading small,.drawer-group>small{font-size:8px;color:#858d99;letter-spacing:.15em;font-weight:900}
+.drawer-heading>button{margin-left:auto;width:32px;height:32px;border:1px solid #343b45;border-radius:8px;background:#1c222b;color:#fff;font-size:22px;line-height:1}
+.drawer-create{min-height:45px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;background:#f0f1f2;color:#11151a;font-size:17px;font-weight:800}
+.drawer-create span{font-size:10px;letter-spacing:.08em}
+.drawer-group{display:grid;gap:3px}
+.drawer-group>small{padding:8px 9px 4px}
+.drawer-group>button{min-height:37px;display:flex;align-items:center;gap:11px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#c7ccd4;text-align:left;font-size:11px;font-weight:700}
+.drawer-group>button>span{width:18px;text-align:center;color:#aab3c0;font-size:16px}
+.drawer-group>button>i{margin-left:auto;color:#7f8996;font-size:8px;font-style:normal;letter-spacing:.08em}
+.drawer-group>button:hover{background:#222831;color:#fff}
+.drawer-group>button.active{border-color:#4a3033;background:#2a1d20;color:#ff928a}
+.drawer-group>button.active>span{color:#ff928a}
+.drawer-footer{display:flex;align-items:center;gap:10px;margin-top:auto;padding:13px 10px;border:1px solid #2c333d;border-radius:10px;background:#171c23}
+.drawer-online{width:8px;height:8px;flex:none;border-radius:50%;background:#45d19a;box-shadow:0 0 10px #45d19a88}
+.drawer-footer div{display:grid;gap:3px}
+.drawer-footer strong{font-size:8px;letter-spacing:.1em}
+.drawer-footer small{font-size:9px;color:#8993a0}
+@media(max-width:760px){.top{justify-content:flex-start;gap:10px}.top-actions{margin-left:auto}.drawer-trigger{width:36px;height:36px}.main-drawer{width:min(320px,88vw)}}
+@media(prefers-reduced-motion:reduce){.main-drawer{transition:none}}
 </style>
 </head>
 <body><div class="app">
-<header class="top"><a class="brand" href="../"><span class="mark">V<b>×</b></span><span>VELOCITY <em>CUT</em></span></a><div class="top-actions"><button class="tabs-toggle" id="tabsToggle" type="button" aria-controls="workspaceTabs" aria-expanded="true" aria-label="Collapse workspace tabs"><span class="tabs-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="tabs-toggle-label">HIDE TABS</span></button><span class="top-link">VIDEO CREATION SUITE</span><span class="user-chip"><i></i> LOCAL WORKSPACE</span><a class="top-link" href="../">EXIT STUDIO ↗</a></div></header>
+<header class="top"><button class="drawer-trigger" id="drawerTrigger" type="button" aria-label="Open main menu" aria-controls="mainDrawer" aria-expanded="false"><span></span><span></span><span></span></button><a class="brand" href="../"><span class="mark">V<b>×</b></span><span>VELOCITY <em>CUT</em></span></a><div class="top-actions"><button class="tabs-toggle" id="tabsToggle" type="button" aria-controls="workspaceTabs" aria-expanded="true" aria-label="Collapse workspace tabs"><span class="tabs-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="tabs-toggle-label">HIDE TABS</span></button><span class="top-link">VIDEO CREATION SUITE</span><span class="user-chip"><i></i> LOCAL WORKSPACE</span><a class="top-link" href="../">EXIT STUDIO ↗</a></div></header>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="main-drawer" id="mainDrawer" aria-label="Main navigation" aria-hidden="true" inert>
+  <div class="drawer-heading"><span class="mark">V<b>×</b></span><div><strong>VELOCITY CUT</strong><small>CREATOR WORKSPACE</small></div><button type="button" id="drawerClose" aria-label="Close menu">×</button></div>
+  <button type="button" class="drawer-create" id="drawerCreate">＋ <span>NEW PROJECT</span></button>
+  <div class="drawer-group"><small>WORKSPACE</small>
+    <button type="button" data-drawer-action="home"><span>⌂</span>Home</button>
+    <button type="button" data-drawer-action="projects"><span>▱</span>Projects <i>QUEUE</i></button>
+  </div>
+  <div class="drawer-group"><small>EDIT &amp; CREATE</small>
+    <button type="button" data-drawer-workspace="clips"><span>◈</span>Auto Clips</button>
+    <button type="button" data-drawer-workspace="ugc"><span>✳</span>UGC Studio</button>
+    <button type="button" data-drawer-workspace="top5"><span>✦</span>Top 5 Moments</button>
+    <button type="button" data-drawer-workspace="automation"><span>⌘</span>Automation</button>
+    <button type="button" data-drawer-workspace="manual"><span>⌁</span>Manual Cut</button>
+    <button type="button" data-drawer-workspace="captions"><span>▤</span>Captions</button>
+  </div>
+  <div class="drawer-group"><small>OUTPUT</small>
+    <button type="button" data-drawer-workspace="reframe"><span>▣</span>Smart Reframe</button>
+    <button type="button" data-drawer-workspace="export"><span>↗</span>Export Center</button>
+  </div>
+  <div class="drawer-footer"><span class="drawer-online"></span><div><strong>LOCAL WORKSPACE</strong><small>Your videos stay in this browser.</small></div></div>
+</aside>
 <div class="product-toolbar" role="navigation" aria-label="Studio shortcuts">
   <button type="button" class="product-tool active" id="appHome" aria-label="Home"><span aria-hidden="true">⌂</span><b>HOME</b></button>
   <button type="button" class="product-tool" id="appProjects" aria-label="Projects and processing queue"><span aria-hidden="true">▱</span><b>PROJECTS</b></button>
@@ -427,12 +484,41 @@ $('aspect').addEventListener('change',()=>{reframeAspectControl.value=$('aspect'
 const exportGrid=document.createElement('div');exportGrid.className='workspace-stack';
 const exportNote=document.createElement('div');exportNote.className='workspace-note';exportNote.innerHTML='<strong>Export pipeline</strong>MP4 export runs locally in your browser using FFmpeg. Large files may exceed available phone memory; use a shorter source clip if processing fails.';
 exportGrid.append(exportNote,exportCard);pages.export.append(exportGrid);
+const drawer=$('mainDrawer'),drawerTrigger=$('drawerTrigger'),drawerBackdrop=$('drawerBackdrop');
+function setDrawer(open){
+ drawer.classList.toggle('open',open);
+ drawer.setAttribute('aria-hidden',String(!open));
+ drawer.inert=!open;
+ drawerTrigger.setAttribute('aria-expanded',String(open));
+ drawerTrigger.setAttribute('aria-label',open?'Close main menu':'Open main menu');
+ drawerBackdrop.hidden=!open;
+ if(open)$('drawerClose').focus();else drawerTrigger.focus();
+}
+drawerTrigger.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
+$('drawerClose').addEventListener('click',()=>setDrawer(false));
+drawerBackdrop.addEventListener('click',()=>setDrawer(false));
+$('drawerCreate').addEventListener('click',()=>{setDrawer(false);$('file').click()});
+drawer.querySelectorAll('[data-drawer-workspace]').forEach(button=>button.addEventListener('click',()=>{
+ const target=button.dataset.drawerWorkspace;
+ if(!pages[target])return;
+ if(new URLSearchParams(location.search).get('page')!==target)history.pushState({page:target},'','?page='+encodeURIComponent(target));
+ showWorkspace(target);setDrawer(false);window.scrollTo({top:0,behavior:'smooth'});
+}));
+drawer.querySelector('[data-drawer-action="home"]').addEventListener('click',()=>{
+ history.pushState({page:'clips'},'','?page=clips');showWorkspace('clips');setDrawer(false);window.scrollTo({top:0,behavior:'smooth'});
+});
+drawer.querySelector('[data-drawer-action="projects"]').addEventListener('click',()=>{
+ showWorkspace('clips');setDrawer(false);
+ requestAnimationFrame(()=>$('queueList')?.closest('.queue-card')?.scrollIntoView({behavior:'smooth',block:'start'}));
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&drawer.classList.contains('open'))setDrawer(false)});
 function showWorkspace(name){
  const selected=pages[name]?name:'clips';
  document.title='Velocity Cut — '+pageTitles[selected][0];
  mainRoot.dataset.view=selected;
  Object.entries(pages).forEach(([key,page])=>page.classList.toggle('active',key===selected));
  navItems.forEach(b=>{const active=b.dataset.tab===selected;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ drawer.querySelectorAll('[data-drawer-workspace]').forEach(b=>b.classList.toggle('active',b.dataset.drawerWorkspace===selected));
  const mediaPage=['clips','manual','captions'].includes(selected);
  if(mediaPage){
    const pageContent=pages[selected];
