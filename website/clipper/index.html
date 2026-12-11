@@ -94,6 +94,15 @@
  .product-create{width:39px;justify-content:center;padding:0}
 }
 @media(prefers-reduced-motion:reduce){.product-create{transition:none}}
+
+.products-menu-wrap{position:relative}
+.products-menu{position:absolute;top:calc(100% + 12px);left:0;z-index:100;width:245px;display:grid;grid-template-columns:1fr;gap:13px;padding:15px;background:#101318;border:1px solid #343a43;border-radius:16px;box-shadow:0 22px 60px #000b}
+.products-menu[hidden]{display:none}
+.products-menu-group{display:grid;gap:4px}
+.products-menu-group small{padding:4px 8px;color:#7e8793;font-size:8px;font-weight:950;letter-spacing:.16em}
+.products-menu-group button{padding:10px 9px;border:0;border-radius:8px;background:transparent;color:#e8ebef;text-align:left;font-size:11px;font-weight:700}
+.products-menu-group button:hover{background:#242a33;color:#fff}
+@media(max-width:760px){.products-menu{position:fixed;top:115px;left:10px;right:10px;width:auto;grid-template-columns:1fr 1fr;max-height:70vh;overflow:auto}}
 </style>
 </head>
 <body><div class="app">
@@ -101,6 +110,7 @@
 <div class="product-toolbar" role="navigation" aria-label="Studio shortcuts">
   <button type="button" class="product-tool active" id="appHome" aria-label="Home"><span aria-hidden="true">⌂</span><b>HOME</b></button>
   <button type="button" class="product-tool" id="appProjects" aria-label="Projects and processing queue"><span aria-hidden="true">▱</span><b>PROJECTS</b></button>
+  <div class="products-menu-wrap"><button type="button" class="product-tool" id="appProducts" aria-expanded="false" aria-controls="productsMenu"><span aria-hidden="true">▦</span><b>PRODUCTS</b><span aria-hidden="true">⌄</span></button><div class="products-menu" id="productsMenu" hidden><div class="products-menu-group"><small>AI CLIPPING</small><button type="button" data-product-workspace="clips">Auto Clips</button><button type="button" data-product-workspace="top5">Top 5 Moments</button><button type="button" data-product-workspace="manual">Manual Cut</button><button type="button" data-product-workspace="captions">Captions</button></div><div class="products-menu-group"><small>CREATOR TOOLS</small><button type="button" data-product-workspace="ugc">UGC Studio</button><button type="button" data-product-workspace="automation">Automation</button><button type="button" data-product-workspace="reframe">Smart Reframe</button><button type="button" data-product-workspace="export">Export Center</button></div></div></div>
   <span class="product-tool-spacer"></span>
   <span class="product-status"><i></i> LOCAL WORKSPACE</span>
   <button type="button" class="product-create" id="appCreate" aria-label="Create project"><span aria-hidden="true">＋</span><b>NEW PROJECT</b></button>
@@ -458,6 +468,11 @@ showWorkspace(new URLSearchParams(location.search).get('page')||'clips');
 $('appHome').addEventListener('click',()=>{showWorkspace('clips');window.scrollTo({top:0,behavior:'smooth'});$('appHome').classList.add('active');$('appProjects').classList.remove('active')});
 $('appProjects').addEventListener('click',()=>{showWorkspace('clips');$('appProjects').classList.add('active');$('appHome').classList.remove('active');requestAnimationFrame(()=>{$('queueList')?.closest('.queue-card')?.scrollIntoView({behavior:'smooth',block:'start'})})});
 $('appCreate').addEventListener('click',()=>$('file').click());
+const productsButton=$('appProducts'),productsMenu=$('productsMenu');
+productsButton.addEventListener('click',()=>{const opening=productsMenu.hidden;productsMenu.hidden=!opening;productsButton.setAttribute('aria-expanded',String(opening))});
+productsMenu.querySelectorAll('[data-product-workspace]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.productWorkspace;showWorkspace(target);productsMenu.hidden=true;productsButton.setAttribute('aria-expanded','false');$('appHome').classList.remove('active');$('appProjects').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})}));
+document.addEventListener('click',event=>{if(!event.target.closest('.products-menu-wrap')){productsMenu.hidden=true;productsButton.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){productsMenu.hidden=true;productsButton.setAttribute('aria-expanded','false')}});
 renderTopFive();
 
 
