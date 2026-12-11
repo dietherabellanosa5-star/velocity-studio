@@ -180,6 +180,140 @@ main{overflow-x:clip}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 
+
+/* VELOCITY CUT — workflow-led responsive redesign */
+:root{--bg:#f7f8fa;--paper:#fff;--ink:#171a21;--muted:#747b87;--line:#e8eaf0;--soft:#f4f5f7;--red:#ef4d37;--red2:#fff0ed;--nav:#fff;--green:#16875b;--shadow:0 5px 22px rgba(20,27,40,.045)}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{background:#f7f8fa;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{min-height:100vh}
+.top{height:64px;padding:0 max(18px,calc((100vw - 1180px)/2));background:#fff;border-bottom:1px solid var(--line);box-shadow:none}
+.brand{font-size:14px;letter-spacing:.11em}
+.mark{width:31px;height:31px;border-radius:9px;background:#171a21}
+.top-link{font-size:12px}
+.user-chip{font-size:10px;background:#fafafa}
+.layout{display:block;min-height:calc(100vh - 64px)}
+.rail{position:sticky;top:64px;z-index:18;height:54px;min-height:54px;width:100%;padding:0 max(18px,calc((100vw - 1180px)/2));display:flex;flex-direction:row;align-items:center;gap:18px;overflow-x:auto;overflow-y:hidden;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail-brand,.navlabel,.rail-bottom{display:none!important}
+.navgroup{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.navitem{width:auto;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:8px;color:#68707d;font-size:11px;white-space:nowrap}
+.navitem .ico{width:auto;font-size:13px}
+.navitem .txt{display:inline}
+.navitem:hover,.navitem.active{background:#fff1ee;color:#cf432f;transform:none}
+.navitem.active{box-shadow:inset 0 -2px var(--red)}
+main{width:min(1180px,100%);max-width:1180px;margin:0 auto;padding:34px 24px 70px}
+.heading{align-items:flex-start;margin-bottom:22px}
+.heading h1{font-size:clamp(30px,4vw,44px);font-weight:820;letter-spacing:-.06em;line-height:1.02;margin:8px 0 10px}
+.heading p{font-size:13px;line-height:1.6;max-width:640px;color:#68707d}
+.kicker{font-size:10px;letter-spacing:.17em}
+.privacy{font-size:10px;background:#fff;border:1px solid var(--line);padding:8px 11px;border-radius:8px}
+.sourcebar{grid-template-columns:minmax(190px,.8fr) minmax(250px,1.5fr) auto;gap:10px;padding:17px;border:1px solid #e3e6ec;border-radius:13px;background:#fff;box-shadow:0 5px 20px #18202d08;margin-bottom:18px}
+.source-title{font-size:11px;letter-spacing:.06em}
+.source-title small{font-size:10px;line-height:1.5;color:#7b8390}
+.urlbox input{font-size:12px;padding:12px 13px;background:#fff;border-color:#e2e5eb}
+.urlbox button{font-size:11px;background:#171a21;padding:0 17px}
+.upload-btn{font-size:11px;padding:12px 16px;border-color:#dfe3e9}
+.workgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.78fr);gap:15px;align-items:start}
+.maincol,.sidecol{display:contents}
+.workgrid>.maincol,.workgrid>.sidecol{display:contents}
+.workgrid .maincol>.card:first-child{grid-column:1;grid-row:1}
+.workgrid .sidecol>.auto-card{grid-column:2;grid-row:1}
+.workgrid .maincol>#manualCard{grid-column:1/-1;grid-row:2}
+.workgrid .maincol>.clips-card{grid-column:1/-1;grid-row:3}
+.workgrid .sidecol>.export{grid-column:2;grid-row:2}
+.card{border-radius:13px;border:1px solid #e6e9ef;box-shadow:0 4px 18px rgba(20,27,40,.035);background:#fff}
+.card:hover{box-shadow:0 6px 22px rgba(20,27,40,.05)}
+.cardhead,.clipshead{padding:14px 16px}
+.cardhead strong,.clipshead strong{font-size:10px;letter-spacing:.1em}
+.previewwrap{padding:12px}
+.preview{min-height:0;aspect-ratio:16/9;border-radius:9px;background:#151922}
+.preview video{max-height:520px}
+.empty strong{font-size:13px}
+.empty span{font-size:11px}
+.previewtools{padding:12px 2px 1px}
+.mini{font-size:10px;padding:8px 11px;border-radius:7px}
+.auto-card,.export{padding:16px}
+.auto-title strong,.export>strong{font-size:11px;letter-spacing:.1em}
+.auto-card p{font-size:11px;line-height:1.55}
+.option{font-size:11px}
+.option select,.exportrow select{font-size:11px;min-height:35px;padding:7px 9px;border-radius:7px}
+.primary{min-height:42px;border-radius:8px;font-size:11px;letter-spacing:.02em;padding:11px 14px;box-shadow:none}
+.primary:hover{transform:none;box-shadow:none}
+.progress{height:5px}
+.status{font-size:10px;line-height:1.45}
+.timeline{padding:15px 16px}
+.track{height:44px}
+.clipslist{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+.clip{grid-template-columns:78px minmax(0,1fr);border-bottom:1px solid var(--line);padding:13px}
+.clip:nth-child(odd){border-right:1px solid var(--line)}
+.emptyclips{grid-column:1/-1}
+.clipinfo strong{font-size:11px}
+.clipinfo p{font-size:10px;line-height:1.4}
+.clipactions button{font-size:9px;padding:7px 8px}
+.score{font-size:8px}
+.ugc-panel,.caption-panel{margin-bottom:18px}
+.ugc-grid,.caption-layout{gap:15px}
+.ugc-form,.ugc-output,.caption-box{padding:16px}
+.toast{font-size:11px}
+@media(max-width:850px){
+ .rail{padding:0 12px;gap:8px}
+ main{padding:26px 16px 55px}
+ .sourcebar{grid-template-columns:minmax(0,1fr) auto}
+ .source-title{grid-column:1/-1}
+ .urlbox{grid-column:1;grid-row:2}
+ .upload-btn{grid-column:2;grid-row:2}
+ .workgrid{grid-template-columns:minmax(0,1fr)}
+ .workgrid .maincol>.card:first-child{grid-column:1;grid-row:1}
+ .workgrid .sidecol>.auto-card{grid-column:1;grid-row:2}
+ .workgrid .maincol>#manualCard{grid-column:1;grid-row:3}
+ .workgrid .sidecol>.export{grid-column:1;grid-row:4}
+ .workgrid .maincol>.clips-card{grid-column:1;grid-row:5}
+}
+@media(max-width:560px){
+ .top{height:58px;padding:0 13px}
+ .layout{min-height:calc(100dvh - 58px)}
+ .rail{top:58px;height:49px;min-height:49px;padding:0 9px;gap:0}
+ .navgroup{gap:3px}
+ .navitem{min-height:34px;padding:7px 10px;font-size:10px}
+ .navitem .ico{display:none}
+ main{padding:21px 12px 42px}
+ .heading{gap:9px;margin-bottom:16px}
+ .heading h1{font-size:clamp(29px,8.4vw,36px);max-width:100%}
+ .heading p{font-size:12px;line-height:1.55}
+ .privacy{font-size:9px;padding:7px 9px}
+ .sourcebar{grid-template-columns:minmax(0,1fr);gap:9px;padding:12px;margin-bottom:14px}
+ .source-title,.urlbox,.upload-btn{grid-column:1;grid-row:auto;width:100%}
+ .source-title{font-size:10px}
+ .source-title small{font-size:10px}
+ .urlbox{display:flex}
+ .urlbox input{flex:1 1 auto;width:1%;min-width:0;padding:12px 10px;font-size:11px}
+ .urlbox button{flex:0 0 auto;padding:0 12px;font-size:10px}
+ .upload-btn{min-height:42px;font-size:11px}
+ .workgrid{gap:12px}
+ .card{border-radius:11px}
+ .cardhead,.clipshead{padding:12px 13px}
+ .previewwrap{padding:9px}
+ .preview{min-height:0;aspect-ratio:16/9}
+ .previewtools{gap:6px;flex-wrap:wrap}
+ .time{font-size:9px}
+ .toolrow{gap:5px}
+ .mini{padding:7px 9px}
+ .auto-card,.export,.timeline{padding:13px}
+ .option select{max-width:53%}
+ .cliplist{grid-template-columns:1fr}
+ .clipslist{grid-template-columns:1fr}
+ .clip{grid-template-columns:72px minmax(0,1fr);border-right:0!important;padding:11px}
+ .clipactions{flex-wrap:wrap}
+ .clipactions button{min-height:32px}
+ .trimfields{flex-wrap:wrap}
+ .trimfields input{width:82px}
+ .ugc-grid,.caption-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ugc-form,.ugc-output,.caption-box{padding:12px}
+ .caption-row{grid-template-columns:58px 58px minmax(0,1fr) 30px;gap:5px}
+ .caption-row input{padding:8px 5px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body><div class="app">
@@ -192,8 +326,8 @@ main{overflow-x:clip}
 <div class="rail-bottom"><strong>VELOCITY CUT</strong><p>Find moments. Shape clips. Keep creating.</p></div>
 </aside>
 <main>
-<div class="heading"><div><div class="kicker">VIDEO REPURPOSING WORKSPACE</div><h1>Turn one video into more content.</h1><p>Find active moments, review your cuts, and prepare short-form videos in one place.</p></div><div class="privacy"><i></i> Source media stays in your browser</div></div>
-<section class="sourcebar"><div class="source-title">ADD YOUR SOURCE VIDEO<small>Upload a file to start. Direct video URLs work only when the host permits browser access.</small></div><div class="urlbox"><input id="sourceUrl" placeholder="Paste a direct MP4 / WebM link (YouTube links are not supported yet)" aria-label="Direct video URL"><button id="loadUrl">ADD LINK</button></div><button class="upload-btn" id="chooseFile">＋ Upload video</button><input id="file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi"></section>
+<div class="heading"><div><div class="kicker">VELOCITY CUT · AI VIDEO WORKSPACE</div><h1>Turn long videos into short clips.</h1><p>Upload your video, find moments worth reviewing, then shape and export clips for Shorts, Reels, and TikTok.</p></div><div class="privacy"><i></i> Source media stays in your browser</div></div>
+<section class="sourcebar"><div class="source-title">ADD A VIDEO TO GET STARTED<small>Upload an MP4 or WebM, or paste a direct video-file link. YouTube links are not connected yet.</small></div><div class="urlbox"><input id="sourceUrl" placeholder="Paste a direct video link…" aria-label="Direct video URL"><button id="loadUrl">ADD LINK</button></div><button class="upload-btn" id="chooseFile">Choose video file</button><input id="file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi"></section>
 <section class="ugc-panel" id="ugcPanel">
 <div class="heading"><div><div class="kicker">CREATOR CAMPAIGN WORKSPACE</div><h1>UGC Studio</h1><p>Build a creator-ready short-form ad concept, script, and shot list from your brief.</p></div><div class="privacy"><i></i> Runs locally in this browser</div></div>
 <div class="ugc-grid">
@@ -231,24 +365,24 @@ main{overflow-x:clip}
 <div class="maincol">
 <div class="card">
 <div class="cardhead"><strong>VIDEO PREVIEW</strong><span class="muted" id="fileMeta">No source selected</span></div>
-<div class="previewwrap"><div class="preview"><div id="captionOverlay"></div><div class="empty" id="empty"><div class="play">▶</div><strong>Your video preview</strong><span>Upload a long video to begin.</span></div><video id="video" playsinline controls></video></div>
+<div class="previewwrap"><div class="preview"><div id="captionOverlay"></div><div class="empty" id="empty"><div class="play">▶</div><strong>Your video preview</strong><span>Upload a video to get started.</span></div><video id="video" playsinline controls></video></div>
 <div class="previewtools"><span class="time" id="clock">00:00.000 / 00:00.000</span><div class="toolrow"><button class="mini" id="playCut" disabled>Preview cut</button><button class="mini" id="pause" disabled>Pause</button></div></div></div></div>
 <div class="card" id="manualCard"><div class="cardhead"><strong>MANUAL TRIM / TIMELINE</strong><span class="muted">Fine-tune any selected clip</span></div><div class="timeline"><div class="track"><div class="selection" id="selection"></div></div><div class="ranges"><input id="startRange" type="range" min="0" max="100" step=".01" value="0" disabled><input id="endRange" type="range" min="0" max="100" step=".01" value="100" disabled></div><div class="timelabels"><span id="leftLabel">00:00.000</span><span id="rightLabel">00:00.000</span></div><div class="trimfields"><label>IN <input id="startTime" type="number" min="0" step=".01" value="0" disabled></label><label>OUT <input id="endTime" type="number" min="0" step=".01" value="0" disabled></label><button class="mini" id="fullVideo" disabled>Reset range</button></div></div></div>
-<div class="card clips-card"><div class="clipshead"><strong>GENERATED CLIPS</strong><span class="muted" id="clipCount">0 suggestions</span></div><div class="clipslist" id="clips"><div class="emptyclips"><b>No clips generated yet</b>Upload a video, then run Auto Clips to find active moments.</div></div></div>
+<div class="card clips-card"><div class="clipshead"><strong>YOUR CLIPS</strong><span class="muted" id="clipCount">0 suggestions</span></div><div class="clipslist" id="clips"><div class="emptyclips"><b>No clips generated yet</b>Upload a video, then run Auto Clips to find active moments.</div></div></div>
 </div>
 <aside class="sidecol">
 <div class="card auto-card">
-<div class="auto-title"><strong>AUTOMATION STUDIO</strong><span class="ai-tag">AUTO WORKFLOW</span></div>
-<p>Analyze the audio activity in your video and suggest short sections worth reviewing. You stay in control of every cut.</p>
+<div class="auto-title"><strong>CLIP SETTINGS</strong><span class="ai-tag">STEP 02</span></div>
+<p>Choose how many moments to find and how long each clip should be. Current suggestions are based on audio activity.</p>
 <div class="auto-options">
 <div class="option"><span>Clip length</span><select id="clipLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
 <div class="option"><span>Number of suggestions</span><select id="clipNumber"><option>3</option><option selected>5</option><option>8</option></select></div>
 <label class="option check"><span>Prioritize high audio activity</span><input id="activity" type="checkbox" checked></label>
 </div>
-<button class="primary" id="analyze" disabled>✦ &nbsp; FIND CLIP MOMENTS</button><div class="progress" id="progress"><b id="progressFill"></b></div><div class="status" id="status">Add a video to enable automation.</div>
+<button class="primary" id="analyze" disabled>Find clip moments</button><div class="progress" id="progress"><b id="progressFill"></b></div><div class="status" id="status">Upload a video to enable clip analysis.</div>
 </div>
 <div class="card export">
-<strong>QUICK EXPORT</strong>
+<strong>FORMAT & EXPORT</strong>
 <div class="exportrow"><span>Aspect ratio</span><select id="aspect"><option value="original">Original</option><option value="9:16" selected>9:16 · Shorts</option><option value="1:1">1:1 · Square</option><option value="16:9">16:9 · Landscape</option></select></div>
 <div class="exportrow"><span>Output quality</span><select id="quality"><option value="23">High</option><option value="27">Balanced</option><option value="30">Smaller file</option></select></div>
 <div class="exportrow"><span>Include source audio</span><input id="audio" type="checkbox" checked></div>
