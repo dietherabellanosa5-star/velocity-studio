@@ -138,6 +138,64 @@
 .drawer-footer small{font-size:9px;color:#8993a0}
 @media(max-width:760px){.top{justify-content:flex-start;gap:10px}.top-actions{margin-left:auto}.drawer-trigger{width:36px;height:36px}.main-drawer{width:min(320px,88vw)}}
 @media(prefers-reduced-motion:reduce){.main-drawer{transition:none}}
+
+/* Reference-matched navigation pass: workspace tools live in the side drawer, never as a home-screen tab strip. */
+.drawer-trigger{width:38px;height:38px;border:0!important;border-radius:8px!important;background:transparent!important;position:relative;padding:0;box-shadow:none!important}
+.drawer-trigger span{display:none!important}
+.drawer-trigger:before{content:"";width:21px;height:19px;border:2px solid #f1f3f6;border-radius:3px;display:block;box-sizing:border-box}
+.drawer-trigger:after{content:"";position:absolute;left:18px;top:10px;height:18px;border-left:2px solid #f1f3f6}
+.drawer-trigger[aria-expanded="true"]{background:#202630!important}
+.drawer-trigger[aria-expanded="true"]:before{border-color:#ff665d}
+.drawer-trigger[aria-expanded="true"]:after{border-color:#ff665d}
+.tabs-toggle{display:none!important}
+.layout{display:block!important;min-height:calc(100vh - 128px)}
+.rail{display:none!important}
+.product-toolbar{top:70px;height:66px;padding:0 clamp(14px,3vw,42px);gap:10px;background:#0b0d11;border-bottom:1px solid #292d34}
+.product-tool{height:43px;min-width:43px;justify-content:center;border:1px solid #343a43;background:#171b21;border-radius:12px;color:#e9edf2;padding:0 13px}
+.product-tool span{font-size:19px;color:inherit}
+.product-tool b{font-size:9px;letter-spacing:.08em}
+#appHome{width:48px;height:48px;background:#f1f2f3;color:#11151a;border:0;border-radius:12px;box-shadow:0 4px 18px #0005}
+#appHome span{font-size:22px;color:#11151a}
+#appHome b{display:none}
+#appProjects{background:transparent;border-color:#343a43;color:#cbd2dc}
+#appProjects span{font-size:20px}
+#appProjects b{display:none}
+.products-menu-wrap{display:none!important}
+.product-status{margin-left:auto}
+.product-create{height:43px;border-radius:12px;background:#f2f3f4;color:#11151a;padding:0 16px}
+.mark{position:relative;overflow:hidden;background:linear-gradient(145deg,#ff665d,#e62d35 72%,#a91925)!important;border:1px solid #ff9189;border-radius:10px!important;box-shadow:0 5px 18px #ef343b35!important;color:#fff!important;font-size:21px!important;font-weight:950!important;letter-spacing:-.12em}
+.mark b{position:absolute;right:5px;bottom:1px;color:#fff!important;font-size:12px!important;line-height:1;font-weight:1000}
+.brand{gap:10px}
+.brand>span:last-child{font-size:12px;letter-spacing:.17em}
+.brand em{color:#ff7770}
+.drawer-heading .mark{width:39px;height:39px}
+.main-drawer{width:min(340px,88vw);background:#090a0c;border-right:1px solid #30343b;padding:18px 15px max(18px,env(safe-area-inset-bottom));gap:15px}
+.drawer-heading{padding-bottom:17px}
+.drawer-heading strong{font-size:14px;letter-spacing:.06em}
+.drawer-heading small{font-size:9px}
+.drawer-group{gap:4px}
+.drawer-group>small{padding:9px 10px 5px;font-size:9px;color:#747d89}
+.drawer-group>button{min-height:43px;padding:9px 12px;border-radius:9px;font-size:13px;font-weight:600}
+.drawer-group>button>span{font-size:19px;color:#d1d6de}
+.drawer-group>button.active{background:#1a1d22;border-color:#2a3038;color:#fff;box-shadow:inset 3px 0 #f04438}
+.drawer-create{min-height:48px;border-radius:9px;font-size:19px}
+.drawer-create span{font-size:12px}
+.drawer-footer{background:#111419;border-color:#292f38}
+@media(max-width:760px){
+ .top{height:59px;gap:8px;padding:0 12px}
+ .drawer-trigger{width:36px;height:36px}
+ .drawer-trigger:before{width:20px;height:18px}
+ .drawer-trigger:after{left:17px;top:10px;height:16px}
+ .brand{font-size:11px}
+ .top-actions{gap:7px}
+ .top-actions>.top-link,.top-actions>.user-chip{display:none}
+ .product-toolbar{top:59px;height:58px;padding:0 13px}
+ .product-status{font-size:8px}
+ .product-create{height:40px;padding:0 12px}
+ .product-create b{font-size:8px}
+ main{padding-top:23px}
+}
+
 </style>
 </head>
 <body><div class="app">
@@ -166,7 +224,7 @@
 </aside>
 <div class="product-toolbar" role="navigation" aria-label="Studio shortcuts">
   <button type="button" class="product-tool active" id="appHome" aria-label="Home"><span aria-hidden="true">⌂</span><b>HOME</b></button>
-  <button type="button" class="product-tool" id="appProjects" aria-label="Projects and processing queue"><span aria-hidden="true">▱</span><b>PROJECTS</b></button>
+  <button type="button" class="product-tool" id="appProjects" aria-label="Projects and processing queue"><span aria-hidden="true">▤</span><b>PROJECTS</b></button>
   <div class="products-menu-wrap"><button type="button" class="product-tool" id="appProducts" aria-expanded="false" aria-controls="productsMenu"><span aria-hidden="true">▦</span><b>PRODUCTS</b><span aria-hidden="true">⌄</span></button><div class="products-menu" id="productsMenu" hidden><div class="products-menu-group"><small>AI CLIPPING</small><button type="button" data-product-workspace="clips">Auto Clips</button><button type="button" data-product-workspace="top5">Top 5 Moments</button><button type="button" data-product-workspace="manual">Manual Cut</button><button type="button" data-product-workspace="captions">Captions</button></div><div class="products-menu-group"><small>CREATOR TOOLS</small><button type="button" data-product-workspace="ugc">UGC Studio</button><button type="button" data-product-workspace="automation">Automation</button><button type="button" data-product-workspace="reframe">Smart Reframe</button><button type="button" data-product-workspace="export">Export Center</button></div></div></div>
   <span class="product-tool-spacer"></span>
   <span class="product-status"><i></i> LOCAL WORKSPACE</span>
