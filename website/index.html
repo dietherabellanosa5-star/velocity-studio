@@ -416,13 +416,123 @@ section{border-top-color:#ffffff12}
 .nav-cta{background:#f1f1f2;color:#111216}
 @media(max-width:760px){.hero{padding:55px 0 48px}.hero-art{min-height:300px}.brand{font-size:12px}}
 
+
+/* Welcome-first product landing page */
+:root{--bg:#08090c;--panel:#121419;--panel2:#0e1014;--line:#2b2e35;--white:#f5f5f6;--muted:#a1a4aa;--cyan:#ff655d;--lime:#ff7b73;--gold:#e3e3e6}
+body{background:radial-gradient(ellipse at 75% -15%,#42191b 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#18191d 0,transparent 34%),#08090c;color:var(--white)}
+header{background:#08090ceF;border-bottom:1px solid #ffffff18}
+.brand em,.eyebrow,.tagline,.num,.signature .scribble{color:#ff6b63}
+.mark{background:linear-gradient(145deg,#ff6d64,#e62d35 72%,#a91925);color:#fff;box-shadow:0 8px 25px #e52c3638}
+.welcome-hero{padding:88px 0 76px;overflow:hidden}
+.welcome-grid{display:grid;grid-template-columns:1fr .92fr;gap:56px;align-items:center}
+.welcome-copy{max-width:650px}
+.welcome-copy .eyebrow{margin-top:32px}
+.welcome-copy h1{font-size:clamp(48px,6.5vw,82px);max-width:670px;margin:17px 0 22px;line-height:.98}
+.welcome-copy h1 span{background:linear-gradient(100deg,#fff 0%,#ff7770 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-lead{font-size:17px;line-height:1.85;color:#b4b7bd;max-width:620px}
+.welcome-actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 28px}
+.welcome-proof{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid #ffffff18;padding-top:18px;color:#9da1a9;font-size:10px;letter-spacing:.07em}
+.welcome-proof b{display:block;color:#fff;font-size:9px;letter-spacing:.15em;margin-bottom:4px}
+.welcome-visual{position:relative;padding:25px 15px 30px}
+.visual-label{font-size:9px;letter-spacing:.2em;font-weight:900;color:#b3b8c0;margin:0 0 12px 8px}
+.live-dot{display:inline-block;width:7px;height:7px;background:#ff6259;border-radius:50%;margin-right:8px;box-shadow:0 0 12px #ff6259}
+.visual-screen{position:relative;z-index:1;padding:22px;border:1px solid #363940;border-radius:20px;background:linear-gradient(145deg,#17191e,#0c0e12);box-shadow:0 30px 90px #0009;transform:perspective(1000px) rotateY(-5deg) rotateX(2deg)}
+.visual-screen-top,.visual-screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8f969f;font-size:8px;letter-spacing:.13em;font-weight:900}
+.mini-brand{color:#fff}.mini-brand i{display:inline-grid;place-items:center;width:23px;height:23px;background:#ef433d;border-radius:7px;color:#fff;font-style:normal;font-size:14px;margin-right:7px}
+.screen-status{padding:6px 9px;border:1px solid #343840;border-radius:99px}
+.visual-screen-title{font-size:clamp(34px,4vw,52px);font-weight:950;line-height:.96;letter-spacing:-.07em;margin:36px 0 28px}
+.visual-screen-title em{font-style:normal;color:#ff7169}
+.visual-modules{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.visual-module{min-height:77px;padding:13px;border:1px solid #30353d;border-radius:11px;background:#12161c;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.visual-module b{font-size:9px;color:#ff7770}.visual-module span{font-size:9px;font-weight:900;letter-spacing:.08em;color:#dce0e5}.visual-module i{display:none}
+.visual-module.module-red{background:linear-gradient(135deg,#3a1b1d,#17171b);border-color:#7c3536}
+.visual-screen-bottom{border-top:1px solid #2a2d33;margin-top:23px;padding-top:14px}
+.visual-float{position:absolute;z-index:2;border:1px solid #3a3d44;background:#17191f;color:#e5e7eb;padding:12px 16px;border-radius:10px;font-size:9px;letter-spacing:.12em;font-weight:900;box-shadow:0 15px 35px #0008}
+.visual-float-one{top:14px;right:-4px}.visual-float-one b{color:#ff6d65;margin-left:8px}.visual-float-two{bottom:8px;left:-10px;color:#ff8982}
+.trust{background:#0e1014;border-block:1px solid #ffffff15}
+.trust-row strong{color:#ff6b63}
+.showcase-section{background:linear-gradient(180deg,#0b0d11,#101115);border-block:1px solid #ffffff12}
+.showcase-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px}
+.showcase-feature,.showcase-card{overflow:hidden;border:1px solid #2d3037;border-radius:18px;background:linear-gradient(145deg,#17191e,#0d0f13)}
+.showcase-media{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#15171b}
+.showcase-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) brightness(.72);transition:transform .5s}
+.showcase-media:hover img{transform:scale(1.04)}
+.media-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;display:grid;place-items:center;border:1px solid #ffffff9a;border-radius:50%;background:#090a0caa;color:white;padding-left:3px}
+.media-tag{position:absolute;bottom:13px;left:14px;background:#08090cd9;padding:7px 10px;border-radius:5px;color:#fff;font-size:8px;font-weight:900;letter-spacing:.15em}
+.showcase-copy{padding:19px 20px 21px}
+.showcase-copy h3{font-size:19px;letter-spacing:-.04em;margin:8px 0}
+.showcase-copy p{color:#a4a8af;font-size:12px;line-height:1.8;margin:0}
+.showcase-copy>a{display:inline-block;margin-top:13px;color:#ff7770;font-size:10px;font-weight:850}
+.showcase-card-art{height:170px;position:relative;overflow:hidden;border-bottom:1px solid #2b3038}
+.art-clips{padding:17px;background:radial-gradient(ellipse at 50% 130%,#7a2426,#181216 65%,#0d1015)}
+.art-topline{display:flex;justify-content:space-between;color:#c7cbd1;font-size:8px;font-weight:900;letter-spacing:.14em}
+.art-topline span{color:#ff7972}
+.art-film{position:absolute;left:17px;right:17px;top:68px;height:35px;display:flex;gap:5px;overflow:hidden}
+.art-film i{flex:1;border-radius:4px;background:linear-gradient(145deg,#d18a6b,#2b3840 52%,#111820);border:1px solid #ffffff25}
+.art-caption{position:absolute;bottom:16px;left:18px;font-size:17px;font-weight:950;line-height:1.05;letter-spacing:-.04em}
+.art-caption b{color:#ff7770}
+.art-automation{background:radial-gradient(circle at 50% 50%,#442024,#111319 65%)}
+.automation-orbit{position:absolute;border:1px solid #7e3b3e;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg)}
+.orbit-one{width:210px;height:82px}.orbit-two{width:170px;height:140px;transform:translate(-50%,-50%) rotate(35deg);border-color:#4c555e}
+.automation-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:13px;background:#ed403b;display:grid;place-items:center;color:white;font-size:27px;font-weight:950;box-shadow:0 0 34px #ef3c3c55}
+.automation-core span{position:absolute;font-size:10px;right:5px;bottom:3px}
+.automation-node{position:absolute;background:#191d24;border:1px solid #4a515c;border-radius:6px;padding:6px 8px;color:#d9dce1;font-size:7px;font-weight:900;letter-spacing:.1em}
+.node-a{top:20px;left:22px}.node-b{right:17px;top:77px}.node-c{bottom:17px;left:28px}
+.showcase-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 2px 0;color:#838991;font-size:8px;font-weight:900;letter-spacing:.16em}
+.academy-box{position:relative;overflow:hidden;background:linear-gradient(145deg,#24191b,#101216);border-color:#493033}
+.academy-photo{position:absolute;inset:0;opacity:.22}
+.academy-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.1)}
+.academy-box>*:not(.academy-photo){position:relative;z-index:1}
+.academy-symbol{color:#fff}.academy-box .academy-symbol span{color:#ff7770!important}
+.academy-copy .gradient{background:linear-gradient(95deg,#fff,#ff6c64);-webkit-background-clip:text;background-clip:text;color:transparent}
+.academy-copy .step b{color:#ff7770}
+.card,.person,.step,.founder,.download-panel,.academy-box{background-color:#121419;border-color:#2b3037}
+.card:hover{border-color:#a94343}
+.icon{background:#f044381a;color:#ff7169}
+.btn{border-color:#ffffff2a}.btn.primary,.nav-cta{background:#f1f1f2;color:#111216}
+.clip-now-bar{position:relative;display:block;overflow:hidden;margin-top:35px;background:linear-gradient(100deg,#f7f7f8,#d9d9dc);color:#111216}
+.clip-now-inner{min-height:94px;width:min(1220px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.clip-now-kicker{font-size:9px;font-weight:950;letter-spacing:.2em;color:#686a70}
+.clip-now-inner strong{font-size:clamp(28px,5vw,52px);letter-spacing:-.06em;font-weight:1000}
+.clip-now-arrow{width:43px;height:43px;display:grid;place-items:center;border:1px solid #777980;border-radius:50%;font-size:22px;transition:transform .2s}
+.clip-now-bar:hover .clip-now-arrow{transform:translate(4px,-4px)}
+@media(max-width:900px){.welcome-grid{grid-template-columns:1fr;gap:34px}.welcome-copy{max-width:760px}.welcome-visual{width:min(620px,100%);margin:auto}.showcase-grid{grid-template-columns:1fr 1fr}.showcase-feature{grid-column:1/-1}}
+@media(max-width:760px){.welcome-hero{padding:56px 0 48px}.welcome-copy h1{font-size:clamp(43px,12vw,65px)}.welcome-lead{font-size:14px}.welcome-actions{display:grid;grid-template-columns:1fr}.welcome-actions .btn{width:100%}.welcome-proof{gap:13px}.welcome-visual{padding:20px 7px 24px}.visual-screen{padding:16px;transform:none}.visual-screen-title{font-size:39px;margin:28px 0 22px}.visual-float-one{right:-2px}.visual-float-two{left:0}.showcase-grid{grid-template-columns:1fr}.showcase-feature{grid-column:auto}.showcase-card-art{height:190px}.clip-now-inner{min-height:76px;width:calc(100% - 28px)}.clip-now-kicker{font-size:7px}.clip-now-arrow{width:37px;height:37px}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark velocity-mark" aria-label="Velocity X logo"><strong>V</strong><b>×</b></span> VELOCITY <em>STUDIO</em></a><nav class="links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="./clipper/">Web Clipper ↗</a><a href="#updates">Updates</a><a href="#live-team">Live Team</a><a href="#release-history">Releases</a><a href="#academy">Academy</a><a href="#story">Our story</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get the app ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark velocity-mark" aria-label="Velocity X logo"><strong>V</strong><b>×</b></span> VELOCITY <em>STUDIO</em></a><nav class="links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#platform">Explore</a><a href="#updates">Updates</a><a href="#live-team">Live Team</a><a href="#release-history">Releases</a><a href="#academy">Academy</a><a href="#story">Our story</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get the app ↗</a></nav></div></header>
 <main id="top">
-<div class="wrap hero"><div><div class="pill"><i class="pulse"></i> THE CREATOR WORKSPACE / ANDROID</div><h1>Make more.<br><span>Move faster.</span></h1><p class="lead">One focused workspace for video clipping, AI-assisted creation, and project organization. Build an idea, shape the video, and keep your creative work moving.</p><div class="actions"><a class="btn primary" href="./clipper/">Open Web Clipper ↗</a><a class="btn" href="#download">Get the Android app ↓</a></div><p class="subnote">Designed for creators who would rather make something than just talk about it.</p></div>
-<div class="hero-art" aria-label="Illustration of the Velocity Studio creator workspace"><div class="float-tag tag-a"><b>CREATE</b>Turn an idea into a project</div><div class="app-window"><div class="windowbar"><span>VELOCITY / DASHBOARD</span><span class="dots"><i></i><i></i><i></i></span></div><div class="dash-title">Your creative space.<small>MAKE SOMETHING THAT MOVES.</small></div><div class="project"><div class="project-top"><span>FEATURED PROJECT</span><span>IN PROGRESS</span></div><div class="fake-video"><div class="play">▶</div></div><div class="timeline"><i style="--h:12px"></i><i style="--h:25px"></i><i style="--h:34px"></i><i style="--h:21px"></i><i style="--h:30px"></i><i style="--h:35px"></i><i style="--h:18px"></i><i style="--h:27px"></i><i style="--h:34px"></i><i style="--h:22px"></i><i style="--h:31px"></i><i style="--h:14px"></i><i style="--h:29px"></i><i style="--h:35px"></i><i style="--h:20px"></i><i style="--h:31px"></i><i style="--h:24px"></i><i style="--h:34px"></i><i style="--h:17px"></i><i style="--h:29px"></i></div></div><div class="dash-foot"><span>IDEA → CREATE → REFINE</span><span>VS / 001</span></div></div><div class="float-tag tag-b"><b>KEEP LEARNING</b>Build skills with every project</div></div></div>
+<section class="welcome-hero" aria-labelledby="welcome-title">
+ <div class="wrap welcome-grid">
+  <div class="welcome-copy">
+   <div class="pill"><i class="pulse"></i> VELOCITY STUDIO / CREATIVE WORKSPACE</div>
+   <div class="eyebrow">WELCOME TO VELOCITY</div>
+   <h1 id="welcome-title">Your ideas deserve <span>momentum.</span></h1>
+   <p class="welcome-lead">Velocity Studio brings video creation, creator automation, and practical learning into one connected creative ecosystem. It is built for people who want to turn raw ideas into organized projects, make better content, and keep improving their skills.</p>
+   <div class="welcome-actions"><a class="btn primary" href="#platform">Explore the platform ↓</a><a class="btn" href="#academy">Discover Velocity Academy</a></div>
+   <div class="welcome-proof"><span><b>CREATE</b> videos and stories</span><span><b>ORGANIZE</b> your projects</span><span><b>LEARN</b> as you build</span></div>
+  </div>
+  <div class="welcome-visual">
+   <div class="visual-label"><span class="live-dot"></span> ONE CREATIVE ECOSYSTEM</div>
+   <div class="visual-screen">
+    <div class="visual-screen-top"><span class="mini-brand"><i>V</i> VELOCITY STUDIO</span><span class="screen-status">YOUR WORKSPACE</span></div>
+    <div class="visual-screen-title">Make the next<br><em>great thing.</em></div>
+    <div class="visual-modules">
+     <div class="visual-module module-red"><b>01</b><span>VIDEO CLIPPING</span><i>↗</i></div>
+     <div class="visual-module"><b>02</b><span>CREATOR AUTOMATION</span><i>↗</i></div>
+     <div class="visual-module"><b>03</b><span>PROJECT WORKSPACE</span><i>↗</i></div>
+     <div class="visual-module"><b>04</b><span>VELOCITY ACADEMY</span><i>↗</i></div>
+    </div>
+    <div class="visual-screen-bottom"><span>IDEA → BUILD → IMPROVE</span><span>VX / 001</span></div>
+   </div>
+   <div class="visual-float visual-float-one">MAKE IT REAL <b>✦</b></div>
+   <div class="visual-float visual-float-two">PROGRESS OVER PERFECTION</div>
+  </div>
+ </div>
+</section>
+<div class="trust"><div class="wrap trust-row"><span><strong>CREATE</strong> with intention</span><span><strong>REFINE</strong> with purpose</span><span><strong>LEARN</strong> by doing</span><span><strong>MOVE</strong> with momentum</span></div></div>
 <div class="trust"><div class="wrap trust-row"><span><strong>CREATE</strong> with intention</span><span><strong>REFINE</strong> with purpose</span><span><strong>LEARN</strong> by doing</span><span><strong>MOVE</strong> with momentum</span></div></div>
 <section id="platform"><div class="wrap"><div class="section-head"><div class="eyebrow">Inside Velocity</div><h2>A workspace for the whole creative process.</h2><p>Move between focused tools without losing sight of the project. Each workspace has a clear job, from finding a moment to organizing the finished work.</p></div><div class="grid">
 <article class="card"><div class="icon">✦</div><div class="tagline">01 / Generate</div><h3>Auto Studio</h3><p>Turn a concept into a video workflow with AI-assisted ideas, scripts, scene planning, narration, and visual styles. Review the result and refine it before exporting.</p></article>
@@ -432,7 +542,21 @@ section{border-top-color:#ffffff12}
 <article class="card"><div class="icon">⚙</div><div class="tagline">05 / Personalize</div><h3>Settings & Feedback</h3><p>Find app preferences and share feedback to help shape future improvements to the Velocity experience.</p></article>
 <article class="card"><div class="icon">↗</div><div class="tagline">06 / Improve</div><h3>Always evolving</h3><p>Velocity is a work in progress. Features and workflows may change as the project is tested, improved, and expanded.</p></article>
 </div></div></section>
-<section id="web-clipper"><div class="wrap"><div class="section-head"><div class="eyebrow">Browser-based tool</div><h2>Clip videos without opening the Android app.</h2><p>Open Velocity Cut in your browser to trim a local video, keep a selected moment, or remove an unwanted section. It has its own focused workspace, separate from the Android app interface.</p></div><div class="download-panel"><div class="download-content"><div class="eyebrow">VELOCITY CUT / WEB CLIPPER</div><h2>One video. The exact moment.</h2><p>Upload a video from your device, set precise in and out points, preview the result, and export an MP4. Processing runs in your browser.</p><div class="download-actions"><a class="btn primary" href="./clipper/">Launch Web Clipper ↗</a><a class="btn" href="#platform">Explore Velocity Studio</a></div></div></div></div></section>
+<section id="showcase" class="showcase-section"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">A closer look</div><h2>One place for the whole creative journey.</h2><p>Velocity is more than a single video tool. It connects the stages around making content: planning, finding moments, building repeatable workflows, organizing projects, and learning how to improve the next version.</p></div>
+ <div class="showcase-grid">
+  <article class="showcase-feature showcase-video">
+   <a class="showcase-media" href="https://www.pexels.com/video/creative-home-office-with-modern-laptop-setup-32275826/" target="_blank" rel="noopener" aria-label="View creative workspace video on Pexels">
+    <img src="https://images.pexels.com/videos/32275826/desk-32275826.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="Creative desk setup with a laptop and books" loading="lazy">
+    <span class="media-play">▶</span><span class="media-tag">CREATIVE WORKFLOW</span>
+   </a>
+   <div class="showcase-copy"><div class="tagline">THE CREATOR'S PROCESS</div><h3>From a rough idea to a finished project.</h3><p>See the kind of creative environment Velocity is designed to support: focused work, thoughtful editing, repeatable steps, and room to experiment. This is illustrative stock footage, not a recording of the live Velocity interface.</p><a href="https://www.pexels.com/video/creative-home-office-with-modern-laptop-setup-32275826/" target="_blank" rel="noopener">View source video ↗</a></div>
+  </article>
+  <article class="showcase-card"><div class="showcase-card-art art-clips"><div class="art-topline">VELOCITY CUT <span>01 / CLIPS</span></div><div class="art-film"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-caption">FIND THE MOMENT.<br><b>SHAPE THE STORY.</b></div></div><div class="showcase-copy"><div class="tagline">01 / VIDEO CREATION</div><h3>Velocity Cut</h3><p>Review footage, choose the moments worth keeping, refine the edit, prepare captions, and export a share-ready result from supported source files.</p></div></article>
+  <article class="showcase-card"><div class="showcase-card-art art-automation"><div class="automation-orbit orbit-one"></div><div class="automation-orbit orbit-two"></div><div class="automation-core">V<span>×</span></div><div class="automation-node node-a">TRIGGER</div><div class="automation-node node-b">ACTION</div><div class="automation-node node-c">OUTPUT</div></div><div class="showcase-copy"><div class="tagline">02 / CREATOR AUTOMATION</div><h3>Repeatable workflows</h3><p>Build a sequence of steps, define what starts it, add actions and conditions, and make routine creative tasks easier to repeat and manage.</p></div></article>
+ </div>
+ <div class="showcase-bottom"><span>BUILT FOR CREATORS, LEARNERS, AND SMALL TEAMS</span><span>PLAN · CREATE · ORGANIZE · IMPROVE</span></div>
+</div></section>
 <section id="how-it-works"><div class="wrap"><div class="section-head"><div class="eyebrow">How Velocity works</div><h2>Clipping, automation, and AI — working together.</h2><p>Three connected parts of the creator workflow: find the moments worth sharing, shape repeatable video projects, and get practical creative help along the way.</p></div><div class="grid">
 <article class="card"><div class="icon">⌁</div><div class="tagline">01 / VIDEO CLIPPING</div><h3>Find the moments that matter.</h3><p>Clipper helps review source footage and identify engaging moments, including gaming highlights, podcast segments, and funny moments. Fine-tune the selected clip, captions, and presentation before export. To render a finished MP4, attach a local MP4/MOV file that you own or have permission to use; a social link alone may be analyzable but is not itself an exportable video file.</p></article>
 <article class="card"><div class="icon">↻</div><div class="tagline">02 / CREATOR AUTOMATION</div><h3>Make repeatable work easier.</h3><p>Auto Studio is designed to help organize a video workflow from an idea through planning and creation. Use AI-assisted concepts, scripts, scene direction, narration planning, and visual approaches, then review and refine the output. Automation supports the creative process; you stay in control of what gets approved and published.</p></article>
@@ -518,7 +642,7 @@ section{border-top-color:#ffffff12}
  </div>
 </div></section>
 
-<section id="academy"><div class="wrap split"><div class="academy-box"><div><div class="eyebrow">The learning side</div><div class="academy-symbol">V<span style="color:var(--cyan)">A.</span></div></div><blockquote>“Learn the craft.<br>Build the confidence.<br>Make the next move.”</blockquote><small>VELOCITY ACADEMY / LEARN BY DOING</small></div><div class="academy-copy"><div class="eyebrow">What is Velocity Academy?</div><h2>Not just tools.<br><span class="gradient">A way to grow.</span></h2><p><strong>Velocity Academy</strong> is the learning and development idea behind the Velocity project. It represents a place and mindset for people who want to build practical creative and digital skills — especially through making real projects, testing ideas, learning from mistakes, and improving step by step.</p><p>It is about progress over perfection. You do not need to know everything before you begin. Start with an idea, learn the tools, make something, review it, and make the next version better.</p><div class="steps"><div class="step"><b>01</b><span><strong>Learn</strong> — understand a skill, tool, or creative technique.</span></div><div class="step"><b>02</b><span><strong>Build</strong> — put what you learned into a real project.</span></div><div class="step"><b>03</b><span><strong>Improve</strong> — use feedback and practice to keep getting better.</span></div></div></div></div></section>
+<section id="academy"><div class="wrap split"><div class="academy-box"><div class="academy-photo"><img src="https://images.pexels.com/videos/32275826/desk-32275826.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="A creative workspace used as an illustration for learning and making projects" loading="lazy"></div><div><div class="eyebrow">The learning side</div><div class="academy-symbol">V<span style="color:var(--cyan)">A.</span></div></div><blockquote>“Learn the craft.<br>Build the confidence.<br>Make the next move.”</blockquote><small>VELOCITY ACADEMY / LEARN BY DOING</small></div><div class="academy-copy"><div class="eyebrow">What is Velocity Academy?</div><h2>Not just tools.<br><span class="gradient">A way to grow.</span></h2><p><strong>Velocity Academy</strong> is the learning and development idea behind the Velocity project. It represents a place and mindset for people who want to build practical creative and digital skills — especially through making real projects, testing ideas, learning from mistakes, and improving step by step.</p><p>It is about progress over perfection. You do not need to know everything before you begin. Start with an idea, learn the tools, make something, review it, and make the next version better.</p><div class="steps"><div class="step"><b>01</b><span><strong>Learn</strong> — understand a skill, tool, or creative technique.</span></div><div class="step"><b>02</b><span><strong>Build</strong> — put what you learned into a real project.</span></div><div class="step"><b>03</b><span><strong>Improve</strong> — use feedback and practice to keep getting better.</span></div></div></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="eyebrow">The Velocity method</div><h2>Simple steps. Real progress.</h2><p>A practical loop for turning an idea into something you can share, learn from, and improve.</p></div><div class="workflow"><article class="card"><div class="num">STEP 01</div><h3>Imagine</h3><p>Start with a topic, story, or goal worth exploring.</p></article><article class="card"><div class="num">STEP 02</div><h3>Create</h3><p>Use the tools to shape the idea into a first version.</p></article><article class="card"><div class="num">STEP 03</div><h3>Refine</h3><p>Review the details, make adjustments, and learn from the process.</p></article><article class="card"><div class="num">STEP 04</div><h3>Move forward</h3><p>Export, share where appropriate, and take the next step.</p></article></div></div></section>
 <section id="story"><div class="wrap"><div class="section-head"><div class="eyebrow">The story behind the project</div><h2>Built from an idea — led with ambition.</h2><p>Velocity Studio began with a simple belief: creative technology should help people move from thinking about an idea to actually building it.</p></div><div class="founder"><div><div class="eyebrow">Founder & project lead</div><h3>Diether Abellanosa</h3><p>Founder of Velocity Studio and the person leading its direction — bringing together the product vision, creative goals, and the people helping shape the project. The aim is to keep building, keep learning, and make the platform more useful with every iteration.</p></div><div class="signature"><span class="scribble">Diether</span><small>Founder • Velocity Studio</small></div></div></div></section>
 <section id="team"><div class="wrap"><div class="section-head"><div class="eyebrow">The people behind Velocity</div><h2>Built with a team mindset.</h2><p>Different roles, shared effort. The project is shaped by the people who contribute ideas, support, and work along the way.</p></div><div class="team">
@@ -532,7 +656,7 @@ section{border-top-color:#ffffff12}
 </div></div></section>
 <section id="download"><div class="wrap"><div class="download-panel"><div class="download-content"><div class="eyebrow">Velocity Studio for Android</div><h2>Make room for your next big idea.</h2><p>Get the newest successfully published Android build. The download button below always points to the latest Velocity Studio release. The app opens into a short animated launch sequence and keeps local preview accessible when cloud connectivity is unavailable.</p><div class="download-meta"><span class="meta-chip">ANDROID APK</span><span class="meta-chip">OFFICIAL RELEASE</span><span class="meta-chip">FREE TO DOWNLOAD</span></div><div class="download-actions"><a class="btn primary" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases/latest/download/velocity-studio.apk">⬇ Download Velocity Studio <span>↗</span></a><a class="btn" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases">View release details</a></div><p class="fineprint">This link is kept in sync with the latest published APK. Android may ask you to approve installation from your browser. Only install builds from the official project release page. Some features require an internet connection.</p></div></div></div></section>
 </main>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span class="footer-brand">VELOCITY STUDIO</span><span>© <span id="year"></span> Velocity Studio. Keep moving forward.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
+<a class="clip-now-bar" href="./clipper/" aria-label="Clip now, open Velocity Cut"><span class="clip-now-inner"><span class="clip-now-kicker">READY TO CREATE?</span><strong>CLIP NOW</strong><span class="clip-now-arrow">↗</span></span></a><footer><div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span class="footer-brand">VELOCITY STUDIO</span><span>© <span id="year"></span> Velocity Studio. Keep moving forward.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
