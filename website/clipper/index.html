@@ -564,6 +564,10 @@ workspaceStyle.textContent=`
 @keyframes workspaceIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:850px){#workspaceHost .workspace-page .workspace-two-col{grid-template-columns:1fr}}
 @media(max-width:760px){#workspaceHost .workspace-page>.heading{margin-bottom:15px}#workspaceHost .workspace-page .preview{min-height:175px}#workspaceHost .workspace-page .workspace-card{padding:14px}}
+
+#workspaceHost [data-workspace="captions"] .caption-layout{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr)}
+#workspaceHost [data-workspace="captions"] .caption-layout>.card:first-child{grid-column:1/-1}
+#workspaceHost [data-workspace="automation"] .auto-card{display:block!important}
 `;
 document.head.append(workspaceStyle);
 const workspaceHost=document.createElement('div');
@@ -631,9 +635,11 @@ function showWorkspace(name){
  Object.entries(pages).forEach(([key,page])=>page.classList.toggle('active',key===selected));
  navItems.forEach(b=>{const active=b.dataset.tab===selected;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  sourceBar.style.display=['clips','manual','captions'].includes(selected)?'grid':'none';
- if(selected==='clips'){previewCard.style.display='block';clipList.style.display='block';settingsCard.style.display='block';manualCard.style.display='none'}
- if(selected==='manual'){previewCard.style.display='block';manualCard.style.display='block'}
- if(selected==='captions'){previewCard.style.display='block'}
+ /* The shared source preview follows the active media workspace; it is never duplicated. */
+ if(selected==='clips'){clipsLeft.prepend(previewCard);clipsRight.append(settingsCard);clipsLeft.append(clipList);previewCard.style.display='block';clipList.style.display='block';settingsCard.style.display='block';manualCard.style.display='none'}
+ if(selected==='manual'){manualGrid.prepend(previewCard);manualGrid.append(manualCard);previewCard.style.display='block';manualCard.style.display='block'}
+ if(selected==='captions'){captionLayout.prepend(previewCard);previewCard.style.display='block'}
+ if(selected==='automation'){automationCard.append(settingsCard);settingsCard.style.display='block'}
  if(selected==='ugc')ugcPanel.style.display='block';
  if(selected==='captions')captionPanel.style.display='block';
 }
