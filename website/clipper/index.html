@@ -98,6 +98,88 @@ main{padding:clamp(22px,3vw,42px) clamp(15px,3vw,42px) 64px;max-width:1800px}
 @media(max-width:1050px){.layout{grid-template-columns:72px minmax(0,1fr)}.rail{padding:20px 8px}.workgrid{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}}
 @media(max-width:760px){.top{height:60px;padding:0 13px}.layout{grid-template-columns:1fr}.rail{top:60px;padding:7px 9px}.workgrid{grid-template-columns:1fr}.sidecol{grid-template-columns:1fr 1fr}.clips-card{grid-column:1/-1}main{padding:21px 12px 42px}.sourcebar{grid-template-columns:1fr auto}.source-title{grid-column:1/-1}.urlbox{grid-column:1}.upload-btn{grid-column:2;grid-row:2}.caption-layout{grid-template-columns:1fr}}
 @media(max-width:480px){.sidecol{grid-template-columns:1fr}.clips-card{grid-column:auto}.sourcebar{grid-template-columns:1fr}.source-title,.urlbox,.upload-btn{grid-column:1;grid-row:auto}.upload-btn{width:100%}.preview{min-height:175px}.caption-row{grid-template-columns:68px 68px minmax(0,1fr) 32px}.caption-row input{padding:8px 6px}.heading h1{font-size:31px}}
+
+/* MOBILE-FIRST REPAIR — prevent desktop workspace overflow on narrow screens */
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body,.app,.layout,main,.maincol,.sidecol,.workgrid,.card,.sourcebar{min-width:0;max-width:100%}
+body{overflow-x:hidden}
+button,input,select,textarea{max-width:100%;min-width:0}
+img,video,canvas,svg{max-width:100%}
+main{overflow-x:clip}
+.heading h1{overflow-wrap:anywhere}
+.urlbox{min-width:0}
+.urlbox input{min-width:0}
+@media(max-width:760px){
+  .top{height:58px;min-height:58px;padding:0 14px;gap:8px}
+  .brand{gap:7px;font-size:12px;letter-spacing:.11em;white-space:nowrap}
+  .mark{width:29px;height:29px;flex:0 0 29px}
+  .top-actions{min-width:0}
+  .top-link{font-size:10px;padding:7px 8px;white-space:nowrap}
+  .user-chip{display:none}
+  .layout{display:flex;flex-direction:column;width:100%;min-height:calc(100dvh - 58px)}
+  .rail{position:sticky;top:58px;z-index:25;width:100%;max-width:100%;height:54px;min-height:54px;flex:0 0 54px;display:flex;flex-direction:row;align-items:center;gap:0;padding:6px 9px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-bottom:1px solid #303640}
+  .rail::-webkit-scrollbar{display:none}
+  .rail-brand,.navlabel,.rail-bottom{display:none!important}
+  .navgroup{display:flex;flex:0 0 auto;align-items:center;gap:5px;width:max-content}
+  .navitem{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;min-height:38px;width:auto;white-space:nowrap;padding:9px 12px;border-radius:9px;font-size:11px}
+  .navitem .txt{display:inline!important}
+  .navitem .ico{width:auto;font-size:13px}
+  main{width:100%;max-width:100%;margin:0;padding:19px 13px 42px;overflow-x:clip}
+  .heading{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:17px}
+  .heading h1{font-size:clamp(27px,8vw,34px);line-height:1.04;letter-spacing:-.055em;margin:7px 0}
+  .heading p{font-size:12px;line-height:1.55}
+  .privacy{font-size:9px;white-space:normal;padding:7px 10px}
+  .sourcebar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:13px;border-radius:13px;margin-bottom:14px}
+  .source-title,.urlbox,.upload-btn{grid-column:1;grid-row:auto;width:100%}
+  .source-title{font-size:10px}
+  .source-title small{font-size:10px;line-height:1.45}
+  .urlbox{display:flex;width:100%}
+  .urlbox input{width:1%;flex:1 1 auto;padding:12px 10px;font-size:11px}
+  .urlbox button{flex:0 0 auto;padding:0 12px;font-size:10px}
+  .upload-btn{min-height:43px;font-size:11px}
+  .workgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;width:100%}
+  .maincol,.sidecol{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;width:100%}
+  .clips-card{grid-column:auto}
+  .card{width:100%;border-radius:13px}
+  .cardhead,.clipshead{padding:13px 14px}
+  .previewwrap{padding:10px}
+  .preview{width:100%;min-height:0;aspect-ratio:16/9}
+  .preview video{max-height:55dvh}
+  .empty{padding:14px}
+  .timeline,.auto-card,.export{padding:13px}
+  .track{height:42px}
+  .trimfields{flex-wrap:wrap}
+  .trimfields input{width:min(34vw,110px)}
+  .option{gap:10px}
+  .option select{max-width:48%;min-width:0}
+  .primary{min-height:43px}
+  .clip{grid-template-columns:76px minmax(0,1fr);gap:10px;padding:11px}
+  .clipactions{flex-wrap:wrap}
+  .clipactions button{min-height:34px}
+  .ugc-grid,.caption-layout{grid-template-columns:minmax(0,1fr);gap:13px}
+  .ugc-form,.ugc-output,.caption-box{padding:13px}
+  .caption-row{grid-template-columns:64px 64px minmax(0,1fr) 32px;gap:5px}
+  .caption-row input{min-width:0;padding:8px 5px;font-size:10px}
+  .caption-row button{min-height:34px}
+  .caption-panel,.ugc-panel{width:100%;min-width:0}
+}
+@media(max-width:390px){
+  main{padding-left:10px;padding-right:10px}
+  .top{padding-left:10px;padding-right:10px}
+  .top-link{font-size:9px;padding:6px}
+  .navitem{padding:8px 10px;font-size:10px}
+  .navitem .ico{display:none}
+  .heading h1{font-size:27px}
+  .cardhead strong,.clipshead strong{font-size:9px}
+  .caption-row{grid-template-columns:58px 58px minmax(0,1fr) 30px}
+  .caption-row input{font-size:9px}
+  .clip{grid-template-columns:66px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body><div class="app">
@@ -111,7 +193,7 @@ main{padding:clamp(22px,3vw,42px) clamp(15px,3vw,42px) 64px;max-width:1800px}
 </aside>
 <main>
 <div class="heading"><div><div class="kicker">VIDEO REPURPOSING WORKSPACE</div><h1>Turn one video into more content.</h1><p>Find active moments, review your cuts, and prepare short-form videos in one place.</p></div><div class="privacy"><i></i> Source media stays in your browser</div></div>
-<section class="sourcebar"><div class="source-title">ADD YOUR SOURCE VIDEO<small>Upload a file to start. Direct video URLs work only when the host permits browser access.</small></div><div class="urlbox"><input id="sourceUrl" placeholder="Paste a direct video URL (MP4/WebM)…" aria-label="Direct video URL"><button id="loadUrl">ADD LINK</button></div><button class="upload-btn" id="chooseFile">＋ Upload video</button><input id="file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi"></section>
+<section class="sourcebar"><div class="source-title">ADD YOUR SOURCE VIDEO<small>Upload a file to start. Direct video URLs work only when the host permits browser access.</small></div><div class="urlbox"><input id="sourceUrl" placeholder="Paste a direct MP4 / WebM link (YouTube links are not supported yet)" aria-label="Direct video URL"><button id="loadUrl">ADD LINK</button></div><button class="upload-btn" id="chooseFile">＋ Upload video</button><input id="file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi"></section>
 <section class="ugc-panel" id="ugcPanel">
 <div class="heading"><div><div class="kicker">CREATOR CAMPAIGN WORKSPACE</div><h1>UGC Studio</h1><p>Build a creator-ready short-form ad concept, script, and shot list from your brief.</p></div><div class="privacy"><i></i> Runs locally in this browser</div></div>
 <div class="ugc-grid">
@@ -186,7 +268,7 @@ function update(){if(!duration)return;start=Math.max(0,Math.min(start,end-.02));
 function setStart(v){start=Math.max(0,Math.min(Number(v)||0,end-.02));update()}function setEnd(v){end=Math.min(duration,Math.max(Number(v)||0,start+.02));update()}
 function load(f){if(!f)return;if(url)URL.revokeObjectURL(url);file=f;url=URL.createObjectURL(f);video.src=url;video.style.display='block';$('empty').style.display='none';$('fileMeta').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';$('download').style.display='none';clips=[];selected=-1;renderClips();video.onloadedmetadata=()=>{duration=video.duration||0;start=0;end=duration;$('startRange').max=duration;$('endRange').max=duration;$('startTime').max=duration;$('endTime').max=duration;enabled(duration>0);update();status('Ready. Run Find Clip Moments to analyze audio activity.')};video.onerror=()=>status('This browser cannot preview this format. Try MP4 or WebM.')}
 const video=$('video');$('chooseFile').onclick=()=>$('file').click();$('file').onchange=e=>load(e.target.files[0]);
-$('loadUrl').onclick=async()=>{let u=$('sourceUrl').value.trim();if(!u)return toast('Paste a direct MP4 or WebM video URL first.');try{status('Trying to load direct video URL…');const r=await fetch(u);if(!r.ok)throw Error('The host did not return a video file.');const b=await r.blob();if(!b.type.startsWith('video/'))throw Error('The URL did not return a video.');load(new File([b],'linked-video.'+(b.type.includes('webm')?'webm':'mp4'),{type:b.type}))}catch(e){status('Could not import this link. Video hosts such as YouTube block direct browser file access; upload a video file instead.');toast('This host blocks direct browser import.')}}
+$('loadUrl').onclick=async()=>{let u=$('sourceUrl').value.trim();if(!u)return toast('Paste a direct MP4 or WebM video URL first.');let host='';try{host=new URL(u).hostname.toLowerCase()}catch(e){status('Enter a complete https:// video URL.');return toast('That link does not look valid.')}if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be'||host.endsWith('.youtu.be')){status('YouTube import is not connected in this version. This browser-only editor cannot retrieve YouTube video files. Upload a video file you have permission to use.');toast('YouTube import is not available yet.');return}try{status('Trying to load direct video URL…');const r=await fetch(u);if(!r.ok)throw Error('The host did not return a video file.');const b=await r.blob();if(!b.type.startsWith('video/'))throw Error('The URL did not return a video.');load(new File([b],'linked-video.'+(b.type.includes('webm')?'webm':'mp4'),{type:b.type}))}catch(e){status('Could not import this link. The host may block browser access (CORS), or the URL may not point directly to a video file. Upload an MP4 or WebM instead.');toast('Direct link blocked. Try uploading the video file.')}}
 $('startRange').oninput=e=>setStart(e.target.value);$('endRange').oninput=e=>setEnd(e.target.value);$('startTime').onchange=e=>setStart(e.target.value);$('endTime').onchange=e=>setEnd(e.target.value);$('fullVideo').onclick=()=>{start=0;end=duration;update()};
 $('playCut').onclick=async()=>{video.currentTime=start;previewing=true;await video.play()};$('pause').onclick=()=>{video.pause();previewing=false};video.ontimeupdate=()=>{if(previewing&&video.currentTime>=end){video.pause();previewing=false}update();updateCaptionPreview()};
 document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));b.classList.add('active');let t=b.dataset.tab;const ugc=$('ugcPanel'),cap=$('captionPanel');ugc.style.display=t==='ugc'?'block':'none';cap.style.display=t==='captions'?'block':'none';if(t==='ugc'){ugc.scrollIntoView({behavior:'smooth',block:'start'});return}if(t==='captions'){cap.scrollIntoView({behavior:'smooth',block:'start'});return}if(t==='manual')$('manualCard').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='clips')$('clips').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='automation')$('analyze').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='export')$('export').scrollIntoView({behavior:'smooth',block:'center'});else if(t==='reframe')toast('Choose 9:16 in Quick Export for a center crop. Face tracking needs a vision service.')});
