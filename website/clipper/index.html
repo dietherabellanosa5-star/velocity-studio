@@ -314,6 +314,56 @@ main{width:min(1180px,100%);max-width:1180px;margin:0 auto;padding:34px 24px 70p
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* WORKSPACE ISOLATION: each navigation item owns a dedicated workspace */
+.workspace-intro{margin:0 0 20px}
+.workspace-note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted);font-size:12px;line-height:1.7}
+.workspace-note strong{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
+.workspace-panel{display:none}
+main[data-view="clips"] .workspace-panel[data-panel="clips"],
+main[data-view="ugc"] .workspace-panel[data-panel="ugc"],
+main[data-view="automation"] .workspace-panel[data-panel="automation"],
+main[data-view="manual"] .workspace-panel[data-panel="manual"],
+main[data-view="captions"] .workspace-panel[data-panel="captions"],
+main[data-view="reframe"] .workspace-panel[data-panel="reframe"],
+main[data-view="export"] .workspace-panel[data-panel="export"]{display:block}
+.workspace-panel .heading{margin-bottom:20px}
+.workspace-panel .sourcebar{margin-bottom:18px}
+.workspace-panel .workgrid{margin-top:0}
+main[data-view="clips"] .ugc-panel,main[data-view="clips"] .caption-panel{display:none!important}
+main[data-view="ugc"] .workgrid,main[data-view="ugc"] .caption-panel{display:none!important}
+main[data-view="automation"] .workgrid,main[data-view="automation"] .ugc-panel,main[data-view="automation"] .caption-panel{display:none!important}
+main[data-view="manual"] .ugc-panel,main[data-view="manual"] .caption-panel{display:none!important}
+main[data-view="captions"] .ugc-panel{display:none!important}
+main[data-view="reframe"] .ugc-panel,main[data-view="reframe"] .caption-panel,main[data-view="reframe"] .workgrid{display:none!important}
+main[data-view="export"] .ugc-panel,main[data-view="export"] .caption-panel,main[data-view="export"] .workgrid{display:none!important}
+main[data-view="automation"] .workgrid .maincol,
+main[data-view="automation"] .workgrid .sidecol,
+main[data-view="reframe"] .workgrid .sidecol,
+main[data-view="export"] .workgrid .sidecol{display:none!important}
+main[data-view="manual"] .workgrid .clips-card,
+main[data-view="manual"] .workgrid .sidecol{display:none!important}
+main[data-view="manual"] .workgrid .maincol{display:grid;grid-template-columns:1fr}
+main[data-view="manual"] .workgrid .maincol>.card:nth-child(3){display:none!important}
+main[data-view="captions"] .workgrid .manualCard,
+main[data-view="captions"] .workgrid .clips-card,
+main[data-view="captions"] .workgrid .sidecol{display:none!important}
+main[data-view="captions"] .workgrid .maincol>.card:nth-child(2){display:none!important}
+main[data-view="captions"] .workgrid{display:block}
+main[data-view="captions"] .workgrid .maincol{display:block}
+main[data-view="captions"] .workgrid .maincol>.card:first-child{max-width:900px;margin:0 auto 18px}
+main[data-view="clips"] .workgrid .maincol>.card:nth-child(2){display:none!important}
+main[data-view="clips"] .workgrid .maincol>.card:first-child{display:block}
+main[data-view="clips"] .workgrid .sidecol{display:grid}
+main[data-view="clips"] .workgrid .sidecol>.card:first-child{display:block}
+main[data-view="clips"] .workgrid .sidecol>.card:last-child{display:block}
+main[data-view="clips"] .workgrid .maincol>.clips-card{display:block}
+main[data-view="automation"] .automation-workspace{display:block}
+main[data-view="reframe"] .reframe-workspace{display:block}
+main[data-view="export"] .export-workspace{display:block}
+.navitem[aria-current="page"]{background:#343a45;color:#fff;box-shadow:inset 3px 0 var(--red)}
+@media(max-width:760px){.workspace-note{padding:15px}.workspace-panel .heading{margin-bottom:15px}}
+
 </style>
 </head>
 <body><div class="app">
@@ -445,5 +495,69 @@ $('ugcGenerate').onclick=generateUGC;
 $('ugcCopy').onclick=async()=>{if(!ugcDraft)return toast('Generate a script first.');try{await navigator.clipboard.writeText(ugcDraft);toast('Script copied.')}catch(e){toast('Clipboard access blocked by this browser. Use Download .TXT instead.')}};
 $('ugcDownload').onclick=()=>{if(!ugcDraft)return toast('Generate a script first.');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([ugcDraft],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='velocity-ugc-script.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)};
 $('ugcClear').onclick=()=>{['ugcProduct','ugcAudience','ugcBenefit','ugcCTA'].forEach(id=>$(id).value='');ugcDraft='';$('ugcResult').textContent='Your generated script will appear here. Add a product and its real benefit, then generate a draft.';$('ugcState').textContent='Waiting for brief'};
+
+/* Isolated workspaces: navigation never stacks unrelated tools together. */
+const mainRoot=document.querySelector('main');
+const originalHeading=mainRoot.querySelector(':scope > .heading');
+const sourceBar=$('sourceUrl').closest('.sourcebar');
+const workGrid=mainRoot.querySelector(':scope > .workgrid');
+const previewCard=workGrid.querySelector('.maincol>.card:first-child');
+const manualCard=$('manualCard');
+const clipList=workGrid.querySelector('.clips-card');
+const settingsCard=workGrid.querySelector('.auto-card');
+const exportCard=workGrid.querySelector('.export');
+const ugcPanel=$('ugcPanel');
+const captionPanel=$('captionPanel');
+const navItems=[...document.querySelectorAll('.navitem[data-tab]')];
+const pageCopy={
+ clips:['AUTO CLIPS','Find reviewable moments from your uploaded video.'],
+ ugc:['UGC STUDIO','Build a creator brief, script, and shot list.'],
+ automation:['AUTOMATION','Manage reusable local presets for your editing workflow.'],
+ manual:['MANUAL CUT','Set precise in and out points, preview the selection, and export it.'],
+ captions:['CAPTIONS','Create timed subtitles, preview their appearance, and export SRT.'],
+ reframe:['SMART REFRAME','Choose an output frame. Current reframing uses a centered crop; subject tracking is not available.'],
+ export:['EXPORT CENTER','Choose output format settings and export the selected clip.']
+};
+const automationPanel=document.createElement('section');
+automationPanel.className='workspace-panel automation-workspace';
+automationPanel.innerHTML='<div class="heading"><div><div class="kicker">WORKFLOW SETTINGS</div><h1>Automation</h1><p>Save and reuse your clip settings on this device.</p></div></div><div class="workspace-note"><strong>Local workflow presets</strong>These presets store clip length, suggestion count, audio-activity preference, aspect ratio, quality, and audio settings in this browser. They do not run cloud automations or publish videos automatically.</div><div class="card" style="padding:18px;margin-top:16px"><div class="cardhead"><strong>PRESET MANAGEMENT</strong><span class="muted">This device only</span></div><div id="automationPresetSlot" style="padding:14px"></div><p class="footnote" style="padding:0 14px 14px">To create a preset, configure settings in Auto Clips, then return here and save it. Loading a preset applies those saved settings to Auto Clips.</p></div>';
+const reframePanel=document.createElement('section');
+reframePanel.className='workspace-panel reframe-workspace';
+reframePanel.innerHTML='<div class="heading"><div><div class="kicker">FRAME FORMAT</div><h1>Smart Reframe</h1><p>Set the output canvas for your clip.</p></div></div><div class="workspace-note"><strong>Current capability: centered crop</strong>Choose 9:16, 1:1, 16:9, or Original in the settings below. The current editor does not detect faces or track a moving subject, so check the preview before exporting.</div><div id="reframeSettingsSlot" style="margin-top:16px"></div>';
+const exportPanel=document.createElement('section');
+exportPanel.className='workspace-panel export-workspace';
+exportPanel.innerHTML='<div class="heading"><div><div class="kicker">OUTPUT</div><h1>Export Center</h1><p>Review quality and audio settings, then export the selected clip.</p></div></div><div id="exportSettingsSlot"></div>';
+mainRoot.append(automationPanel,reframePanel,exportPanel);
+const presetSlot=automationPanel.querySelector('#automationPresetSlot');
+if(presetActions&&presetSlot)presetSlot.append(presetActions);
+const reframeSlot=reframePanel.querySelector('#reframeSettingsSlot');
+if(exportCard&&reframeSlot){const clone=exportCard.cloneNode(true);clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));clone.querySelectorAll('button,a').forEach(el=>el.remove());reframeSlot.append(clone)}
+const exportSlot=exportPanel.querySelector('#exportSettingsSlot');
+if(exportCard&&exportSlot)exportSlot.append(exportCard);
+function showWorkspace(name){
+ mainRoot.dataset.view=name;
+ navItems.forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const [title,desc]=pageCopy[name]||pageCopy.clips;
+ originalHeading.querySelector('.kicker').textContent='VELOCITY CUT · '+title;
+ originalHeading.querySelector('h1').textContent=title;
+ originalHeading.querySelector('p').textContent=desc;
+ originalHeading.style.display=name==='ugc'||name==='captions'?'none':'flex';
+ sourceBar.style.display=name==='ugc'||name==='automation'?'none':'grid';
+ ugcPanel.style.display=name==='ugc'?'block':'none';
+ captionPanel.style.display=name==='captions'?'block':'none';
+ workGrid.style.display=['clips','manual','captions'].includes(name)?'grid':'none';
+ if(name==='manual'){manualCard.style.display='block';}
+ if(name==='clips'){manualCard.style.display='none';}
+ if(name==='captions'){previewCard.style.display='block';}
+ if(name==='clips'){previewCard.style.display='block';clipList.style.display='block';settingsCard.style.display='block';}
+ if(name==='manual'){previewCard.style.display='block';clipList.style.display='none';settingsCard.style.display='none';}
+ if(name==='captions'){previewCard.style.display='block';clipList.style.display='none';settingsCard.style.display='none';}
+ automationPanel.style.display=name==='automation'?'block':'none';
+ reframePanel.style.display=name==='reframe'?'block':'none';
+ exportPanel.style.display=name==='export'?'block':'none';
+}
+navItems.forEach(b=>b.addEventListener('click',()=>showWorkspace(b.dataset.tab)));
+showWorkspace('clips');
+
 enabled(false);
 </script></body></html>
