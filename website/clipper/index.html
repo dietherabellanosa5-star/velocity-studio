@@ -127,9 +127,7 @@ exportPanel.innerHTML='<div class="heading"><div><div class="kicker">OUTPUT</div
 mainRoot.append(automationPanel,reframePanel,exportPanel);
 const presetSlot=automationPanel.querySelector('#automationPresetSlot');
 if(presetActions&&presetSlot)presetSlot.append(presetActions);
-const reframeAspect=$('reframeAspect');
-reframeAspect.onchange=()=>{$('aspect').value=reframeAspect.value};
-$('aspect').addEventListener('change',()=>{reframeAspect.value=$('aspect').value});
+/* The reframe control is created inside its dedicated workspace below. */
 const exportSlot=exportPanel.querySelector('#exportSettingsSlot');
 if(exportCard&&exportSlot)exportSlot.append(exportCard);
 /* Dedicated workspace architecture: move each tool into its own page region. */
@@ -213,8 +211,9 @@ pages.automation.append(automationCard,automationSettings);
 const reframeCard=document.createElement('div');reframeCard.className='workspace-card';
 reframeCard.innerHTML='<h2>OUTPUT FRAME</h2><div class="field"><label for="reframeAspect">ASPECT RATIO</label><select id="reframeAspect"><option value="original">Original</option><option value="9:16">9:16 · Vertical</option><option value="1:1">1:1 · Square</option><option value="16:9">16:9 · Landscape</option></select></div><p class="workspace-lead">Current rendering uses a centered crop. It does not detect faces or track a moving subject.</p>';
 pages.reframe.append(reframeCard);
-reframeAspect.onchange=()=>{$('aspect').value=reframeAspect.value};
-$('aspect').addEventListener('change',()=>{reframeAspect.value=$('aspect').value});
+const reframeAspectControl=reframeCard.querySelector('#reframeAspect');
+reframeAspectControl.addEventListener('change',()=>{$('aspect').value=reframeAspectControl.value});
+$('aspect').addEventListener('change',()=>{reframeAspectControl.value=$('aspect').value});
 const exportGrid=document.createElement('div');exportGrid.className='workspace-stack';
 const exportNote=document.createElement('div');exportNote.className='workspace-note';exportNote.innerHTML='<strong>Export pipeline</strong>MP4 export runs locally in your browser using FFmpeg. Large files may exceed available phone memory; use a shorter source clip if processing fails.';
 exportGrid.append(exportNote,exportCard);pages.export.append(exportGrid);
@@ -242,13 +241,17 @@ function showWorkspace(name){
    previewCard.style.display='block';manualCard.style.display='block';
  }
  if(selected==='captions'){
-   captionLayout.prepend(previewCard);previewCard.style.display='block';captionPanel.style.display='block';
+   if(captionLayout)captionLayout.prepend(previewCard);
+   previewCard.style.display='block';captionPanel.style.display='block';
  }
 }
 navItems.forEach(b=>b.addEventListener('click',()=>{
  const target=b.dataset.tab;
  if(!pages[target])return;
- location.href='?page='+encodeURIComponent(target);
+ if(new URLSearchParams(location.search).get('page')!==target){
+   history.pushState({page:target},'','?page='+encodeURIComponent(target));
+ }
+ showWorkspace(target);
 }));
 window.addEventListener('popstate',()=>showWorkspace(new URLSearchParams(location.search).get('page')||'clips'));
 showWorkspace(new URLSearchParams(location.search).get('page')||'clips');
