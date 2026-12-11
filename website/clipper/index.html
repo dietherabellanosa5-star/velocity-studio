@@ -257,13 +257,6 @@ for(const [key,meta] of Object.entries(pageTitles)){
  page.innerHTML='<div class="heading"><div><div class="kicker">VELOCITY CUT / '+meta[0]+'</div><h1>'+meta[0]+'</h1><p>'+meta[1]+'</p></div><div class="privacy"><i></i> '+(key==='ugc'?'Creator brief workspace':key==='automation'?'Local presets':'Source media stays in this browser')+'</div></div>';
  workspaceHost.append(page);pages[key]=page;
 }
-const previewCard=workGrid.querySelector('.maincol>.card:first-child');
-const manualCard=$('manualCard');
-const clipList=workGrid.querySelector('.clips-card');
-const settingsCard=workGrid.querySelector('.auto-card');
-const exportCard=workGrid.querySelector('.export');
-const ugcPanel=$('ugcPanel');
-const captionPanel=$('captionPanel');
 const presetActionsEl=document.querySelector('.preset-actions');
 const oldGeneratedPanels=[automationPanel,reframePanel,exportPanel];
 oldGeneratedPanels.forEach(p=>p.remove());
@@ -290,7 +283,6 @@ pages.automation.append(automationCard,automationSettings);
 const reframeCard=document.createElement('div');reframeCard.className='workspace-card';
 reframeCard.innerHTML='<h2>OUTPUT FRAME</h2><div class="field"><label for="reframeAspect">ASPECT RATIO</label><select id="reframeAspect"><option value="original">Original</option><option value="9:16">9:16 · Vertical</option><option value="1:1">1:1 · Square</option><option value="16:9">16:9 · Landscape</option></select></div><p class="workspace-lead">Current rendering uses a centered crop. It does not detect faces or track a moving subject.</p>';
 pages.reframe.append(reframeCard);
-const reframeAspect=$('reframeAspect');
 reframeAspect.onchange=()=>{$('aspect').value=reframeAspect.value};
 $('aspect').addEventListener('change',()=>{reframeAspect.value=$('aspect').value});
 const exportGrid=document.createElement('div');exportGrid.className='workspace-stack';
@@ -298,20 +290,38 @@ const exportNote=document.createElement('div');exportNote.className='workspace-n
 exportGrid.append(exportNote,exportCard);pages.export.append(exportGrid);
 function showWorkspace(name){
  const selected=pages[name]?name:'clips';
+ document.title='Velocity Cut — '+pageTitles[selected][0];
  mainRoot.dataset.view=selected;
  Object.entries(pages).forEach(([key,page])=>page.classList.toggle('active',key===selected));
  navItems.forEach(b=>{const active=b.dataset.tab===selected;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- sourceBar.style.display=['clips','manual','captions'].includes(selected)?'grid':'none';
- /* The shared source preview follows the active media workspace; it is never duplicated. */
- if(selected==='clips'){clipsLeft.prepend(previewCard);clipsRight.append(settingsCard);clipsLeft.append(clipList);previewCard.style.display='block';clipList.style.display='block';settingsCard.style.display='block';manualCard.style.display='none'}
- if(selected==='manual'){manualGrid.prepend(previewCard);manualGrid.append(manualCard);previewCard.style.display='block';manualCard.style.display='block'}
- if(selected==='captions'){captionLayout.prepend(previewCard);previewCard.style.display='block'}
- if(selected==='automation'){automationCard.append(settingsCard);settingsCard.style.display='block'}
- if(selected==='ugc')ugcPanel.style.display='block';
- if(selected==='captions')captionPanel.style.display='block';
+ const mediaPage=['clips','manual','captions'].includes(selected);
+ if(mediaPage){
+   const pageContent=pages[selected];
+   pageContent.insertBefore(sourceBar,pageContent.children[1]||null);
+   sourceBar.style.display='grid';
+ }else{
+   sourceBar.style.display='none';
+ }
+ /* Only the active page receives the source preview; unrelated tool panels remain isolated. */
+ if(selected==='clips'){
+   clipsLeft.prepend(previewCard);clipsRight.append(settingsCard);clipsLeft.append(clipList);
+   previewCard.style.display='block';clipList.style.display='block';settingsCard.style.display='block';
+ }
+ if(selected==='manual'){
+   manualGrid.prepend(previewCard);manualGrid.append(manualCard);
+   previewCard.style.display='block';manualCard.style.display='block';
+ }
+ if(selected==='captions'){
+   captionLayout.prepend(previewCard);previewCard.style.display='block';captionPanel.style.display='block';
+ }
 }
-navItems.forEach(b=>b.addEventListener('click',()=>showWorkspace(b.dataset.tab)));
-showWorkspace('clips');
+navItems.forEach(b=>b.addEventListener('click',()=>{
+ const target=b.dataset.tab;
+ if(!pages[target])return;
+ location.href='?page='+encodeURIComponent(target);
+}));
+window.addEventListener('popstate',()=>showWorkspace(new URLSearchParams(location.search).get('page')||'clips'));
+showWorkspace(new URLSearchParams(location.search).get('page')||'clips');
 
 
 enabled(false);
