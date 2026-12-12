@@ -575,10 +575,24 @@ workspaceStyle.textContent=`
 workspaceStyle.textContent += "\n#workspaceHost [data-workspace=\"automation\"] .workflow-builder{display:grid!important}\n";
 workspaceStyle.textContent += `
 #workspaceHost .queue-card{margin-top:16px}
-#workspaceHost .calendar-form .field{display:grid;gap:6px;min-width:0}
-#workspaceHost .calendar-form input,#workspaceHost .calendar-form select,#workspaceHost .calendar-form textarea{width:100%;min-width:0;background:#0b1119;color:#f4f6fa;border:1px solid #354253;border-radius:9px;padding:11px;font:inherit}
-#workspaceHost .calendar-form label span{font-size:9px;letter-spacing:.1em;color:#aab5c3}
-@media(max-width:620px){#workspaceHost .calendar-form{grid-template-columns:1fr!important}#workspaceHost .calendar-form label{grid-column:1/-1!important}}
+#workspaceHost [data-workspace="calendar"] .workspace-card{padding:22px;border-radius:16px}
+#workspaceHost [data-workspace="calendar"] .queue-card-head h2{font-size:17px;letter-spacing:-.02em;color:#f7f8fa}
+#workspaceHost [data-workspace="calendar"] .workspace-lead{font-size:13px;line-height:1.55;color:#aeb8c5;letter-spacing:0}
+#workspaceHost .calendar-form{margin-top:22px!important}
+#workspaceHost .calendar-form .field{display:grid;gap:8px;min-width:0}
+#workspaceHost .calendar-form input,#workspaceHost .calendar-form select,#workspaceHost .calendar-form textarea{width:100%;min-width:0;background:#111923;color:#f4f6fa;border:1px solid #344253;border-radius:11px;padding:13px;font:inherit;font-size:14px;min-height:46px}
+#workspaceHost .calendar-form input:focus,#workspaceHost .calendar-form select:focus,#workspaceHost .calendar-form textarea:focus{outline:2px solid #b84b50;outline-offset:1px;border-color:#b84b50}
+#workspaceHost .calendar-form label span{font-size:11px;letter-spacing:.02em;color:#d0d7e0;font-weight:700}
+#workspaceHost .calendar-form input::placeholder,#workspaceHost .calendar-form textarea::placeholder{color:#748194}
+#workspaceHost [data-workspace="calendar"] #savePost,#workspaceHost [data-workspace="calendar"] #exportCalendar{min-height:44px;padding:11px 16px;border-radius:10px;font-size:12px;letter-spacing:0}
+#workspaceHost [data-workspace="calendar"] #exportCalendar{background:#202a36;border:1px solid #455366;color:#f4f6fa}
+#workspaceHost [data-workspace="calendar"] #calendarFeedback{margin-top:13px;padding:12px 14px;border-radius:10px;background:#111923;border:1px solid #293646;font-size:12px}
+#workspaceHost [data-workspace="calendar"] .queue-count{font-size:10px;letter-spacing:0;text-transform:none}
+#workspaceHost [data-workspace="calendar"] .queue-row{padding:15px;border-radius:12px}
+#workspaceHost [data-workspace="calendar"] .queue-file-info strong{font-size:14px}
+#workspaceHost [data-workspace="calendar"] .queue-file-info small{font-size:12px;line-height:1.5}
+#workspaceHost [data-workspace="calendar"] .queue-row>button{font-size:11px;padding:9px 12px;border-radius:9px}
+@media(max-width:620px){#workspaceHost .calendar-form{grid-template-columns:1fr!important}#workspaceHost .calendar-form label{grid-column:1/-1!important}#workspaceHost [data-workspace="calendar"] .workspace-card{padding:16px}#workspaceHost [data-workspace="calendar"] .queue-card-head{flex-direction:column}}
 #workspaceHost .queue-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #workspaceHost .queue-card-head h2{margin:0 0 5px}
 #workspaceHost .queue-count{flex:none;padding:6px 9px;border:1px solid #354252;border-radius:99px;color:#b9c5d3;font-size:9px;font-weight:850;letter-spacing:.08em}
@@ -620,19 +634,19 @@ for(const [key,meta] of Object.entries(pageTitles)){
 const calendarPanel=document.createElement('div');calendarPanel.className='workspace-stack';
 calendarPanel.innerHTML=`
  <section class="workspace-card">
-  <div class="queue-card-head"><div><h2>PLAN YOUR NEXT POSTS</h2><p class="workspace-lead">Create a local publishing schedule and export it to your calendar. This planner does not upload posts automatically.</p></div><span class="queue-count">LOCAL PLANNER</span></div>
+  <div class="queue-card-head"><div><h2>Plan your posts</h2><p class="workspace-lead">Add the videos you want to publish and keep your schedule organized in one place.</p></div><span class="queue-count">Your schedule</span></div>
   <div class="calendar-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px">
-   <label class="field"><span>POST TITLE</span><input id="postTitle" maxlength="90" placeholder="e.g. Best moments from the match"></label>
-   <label class="field"><span>PUBLISH DATE</span><input id="postDate" type="date"></label>
-   <label class="field"><span>PUBLISH TIME</span><input id="postTime" type="time" value="18:00"></label>
-   <label class="field"><span>PLATFORM</span><select id="postPlatform"><option value="TikTok">TikTok</option><option value="Instagram">Instagram</option><option value="YouTube">YouTube</option><option value="All three">All three platforms</option></select></label>
-   <label class="field" style="grid-column:1/-1"><span>CAPTION / NOTES</span><textarea id="postCaption" rows="3" maxlength="2200" placeholder="Write your caption or publishing notes…"></textarea></label>
+   <label class="field"><span>Post title</span><input id="postTitle" maxlength="90" placeholder="e.g. Best moments from the match"></label>
+   <label class="field"><span>Publish date</span><input id="postDate" type="date"></label>
+   <label class="field"><span>Publish time</span><input id="postTime" type="time" value="18:00"></label>
+   <label class="field"><span>Platform</span><select id="postPlatform"><option value="TikTok">TikTok</option><option value="Instagram">Instagram</option><option value="YouTube">YouTube</option><option value="All three">All three platforms</option></select></label>
+   <label class="field" style="grid-column:1/-1"><span>Caption or notes</span><textarea id="postCaption" rows="3" maxlength="2200" placeholder="Write your caption or publishing notes…"></textarea></label>
   </div>
-  <div class="workspace-toolbar"><button class="primary" type="button" id="savePost">ADD TO CALENDAR</button><button type="button" id="exportCalendar">EXPORT .ICS CALENDAR</button></div>
-  <p class="workspace-lead" id="calendarFeedback" aria-live="polite">Posts are saved in this browser on this device. Export an .ics file to add planned dates to your calendar.</p>
+  <div class="workspace-toolbar"><button class="primary" type="button" id="savePost">Save post</button><button type="button" id="exportCalendar">Download calendar file</button></div>
+  <p class="workspace-lead" id="calendarFeedback" aria-live="polite">Your plans stay on this device. Download a calendar file to add these dates to Google Calendar, Apple Calendar, or Outlook.</p>
  </section>
- <section class="workspace-card"><div class="queue-card-head"><div><h2>UPCOMING CONTENT</h2><p class="workspace-lead">Your saved publishing plan, ordered by date.</p></div><span class="queue-count" id="postCount">0 POSTS</span></div><div id="scheduledPosts" class="workspace-stack" style="margin-top:14px"><div class="workspace-empty">No posts scheduled yet.</div></div></section>
- <section class="workspace-card"><h2>SOCIAL ACCOUNT CONNECTIONS</h2><p class="workspace-lead">Automatic publishing is not enabled in this static website. Each platform requires an approved developer integration, secure account authorization, and a hosted scheduler before it can publish while the app is closed.</p>
+ <section class="workspace-card"><div class="queue-card-head"><div><h2>Upcoming posts</h2><p class="workspace-lead">Your saved posts, arranged by date.</p></div><span class="queue-count" id="postCount">0 POSTS</span></div><div id="scheduledPosts" class="workspace-stack" style="margin-top:14px"><div class="workspace-empty">No posts scheduled yet.</div></div></section>
+ <section class="workspace-card"><h2>Publish directly from your accounts</h2><p class="workspace-lead">Automatic posting is not available yet. Connecting Instagram, YouTube, or TikTok requires approved platform access and a secure publishing service.</p>
  <div class="workspace-toolbar"><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing/" target="_blank" rel="noopener" style="color:#f4f6fa">Instagram API guide ↗</a><a href="https://developers.google.com/youtube/v3" target="_blank" rel="noopener" style="color:#f4f6fa">YouTube API guide ↗</a><a href="https://developers.tiktok.com/products/content-posting-api/" target="_blank" rel="noopener" style="color:#f4f6fa">TikTok API guide ↗</a></div></section>`;
 pages.calendar.append(calendarPanel);
 const postStoreKey='velocity-cut-scheduled-posts-v1';
