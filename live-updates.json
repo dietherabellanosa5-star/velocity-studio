@@ -1,0 +1,41 @@
+{
+  "last_updated": "2026-12-08",
+  "updates": [
+    {
+      "date": "Dec 8, 2026",
+      "status": "LIVE",
+      "title": "Website and app live-update feed",
+      "description": "Building one shared update feed so the website and Velocity Studio app show the same team progress."
+    },
+    {
+      "date": "Dec 8, 2026",
+      "status": "RELEASED",
+      "title": "Velocity X production update published",
+      "description": "The latest signed APK includes the detailed V/X launcher icon, Clipper preview and caption improvements, and Automation audio-processing fixes."
+    },
+    {
+      "date": "Dec 8, 2026",
+      "status": "TESTING",
+      "title": "Clipper playback and captions",
+      "description": "The YouTube preview uses the official embedded player. Local MP4/MOV attachment supports caption generation when source captions are unavailable. Device playback and export still need real-world testing."
+    },
+    {
+      "date": "Dec 8, 2026",
+      "status": "TESTING",
+      "title": "Automation audio and scene movement",
+      "description": "Improved voiceover WAV handling, MP4 audio/video muxing, and eased camera pan and zoom. Full AI-generated character or object animation is still a future feature."
+    },
+    {
+      "date": "Dec 8, 2026",
+      "status": "IN DEVELOPMENT",
+      "title": "UGC Auto Editor direction",
+      "description": "Planning a more complete short-form UGC editing workflow with motivational, encouraging, and high-energy editing presets."
+    },
+    {
+      "date": "Dec 8, 2026",
+      "status": "IN DEVELOPMENT",
+      "title": "Clipping monetization research",
+      "description": "Reviewing short-form editing as a business model and documenting age eligibility and payout limitations. Some paid programs are adults-only."
+    }
+  ]
+}

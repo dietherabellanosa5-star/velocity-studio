@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="Velocity Studio is a mobile-first creator workspace for video clipping, AI-assisted video production, project organization and creative learning.">
+<title>Velocity Studio — Create Without Standing Still</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111927;--panel2:#0d1420;--line:#273448;--white:#f4f7fb;--muted:#9baabd;--cyan:#69d9ff;--lime:#b7ffce;--gold:#ffd78a;--max:1220px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#17374b 0,transparent 34%),radial-gradient(ellipse at 5% 38%,#15253b 0,transparent 30%),var(--bg);color:var(--white);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080b12d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.13em;font-size:14px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--cyan),var(--lime));display:grid;place-items:center;color:#07111b;font-weight:1000;font-size:22px;box-shadow:0 8px 28px #69d9ff30}.brand em{font-style:normal;color:var(--cyan)}.links{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}.links a:hover{color:white}.nav-cta{padding:10px 15px;border-radius:10px;background:#eafaff;color:#07111b;font-weight:850}
+.hero{padding:104px 0 92px;display:grid;grid-template-columns:1.04fr .96fr;gap:58px;align-items:center}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.2em;font-weight:900;text-transform:uppercase}.pill{display:inline-flex;gap:9px;align-items:center;padding:7px 11px;border:1px solid #ffffff20;border-radius:99px;color:#d5e5f1;font-size:11px;letter-spacing:.08em}.pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}h1{font-size:clamp(52px,7.3vw,92px);line-height:.94;letter-spacing:-.075em;margin:22px 0 25px;max-width:720px}h1 span,.gradient{background:linear-gradient(95deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:18px;max-width:580px;color:#b7c5d4}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:12px;font-weight:850;border:1px solid #ffffff25;transition:.22s ease}.btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 12px 32px #0005}.primary{background:linear-gradient(110deg,var(--cyan),var(--lime));color:#07121a;border:0}.subnote{font-size:12px;color:#8293a7;margin-top:15px}
+.hero-art{min-height:470px;position:relative;border:1px solid #ffffff20;border-radius:28px;padding:24px;background:linear-gradient(145deg,#172a3d,#0c121d 70%);box-shadow:0 35px 100px #0008;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}.hero-art:before{width:270px;height:270px;background:#54d4ff30;right:-70px;top:-70px}.hero-art:after{width:230px;height:230px;background:#a2ffbd1c;left:-100px;bottom:-100px}.app-window{position:relative;z-index:1;border:1px solid #ffffff20;border-radius:18px;background:#080f19e8;padding:18px;box-shadow:0 20px 50px #0006}.windowbar{display:flex;justify-content:space-between;align-items:center;color:#8da1b5;font-size:10px;letter-spacing:.15em;margin-bottom:18px}.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#587086}.dash-title{font-size:20px;font-weight:850;letter-spacing:-.04em}.dash-title small{display:block;color:#8498ad;font-size:10px;letter-spacing:.14em;font-weight:700;margin-top:3px}.project{margin-top:17px;border:1px solid #ffffff17;background:#101d2b;border-radius:13px;padding:14px}.project-top{display:flex;justify-content:space-between;color:#a7b8c9;font-size:11px}.fake-video{height:165px;margin-top:12px;border-radius:10px;background:linear-gradient(135deg,#1d5a70,#1b3450 55%,#111b2b);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.fake-video:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff06}.play{width:48px;height:48px;border-radius:50%;background:#f4fcff;color:#07111b;display:grid;place-items:center;font-size:16px;z-index:1}.timeline{display:flex;gap:4px;height:35px;align-items:center;margin-top:13px}.timeline i{width:4px;border-radius:5px;background:linear-gradient(var(--cyan),var(--lime));height:var(--h)}.dash-foot{display:flex;justify-content:space-between;margin-top:15px;color:#8195aa;font-size:9px;letter-spacing:.13em}.float-tag{position:absolute;z-index:2;padding:12px 15px;background:#101e2beF;border:1px solid #ffffff25;border-radius:12px;box-shadow:0 12px 30px #0006;font-size:11px;color:#dceaf5}.float-tag b{display:block;color:var(--lime);font-size:14px}.tag-a{right:5px;top:48px}.tag-b{left:4px;bottom:43px}
+.trust{border-block:1px solid #ffffff12;padding:21px 0}.trust-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#9aabba;font-size:11px;letter-spacing:.15em;text-transform:uppercase}.trust-row strong{color:#e6f3fc}
+section{padding:94px 0;border-top:1px solid #ffffff10}.section-head{max-width:700px;margin-bottom:38px}h2{font-size:clamp(34px,4.6vw,55px);line-height:1.04;letter-spacing:-.06em;margin:13px 0 17px}.section-head p{color:var(--muted);font-size:16px;max-width:620px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#131f2e,#0d1420);border:1px solid var(--line);border-radius:19px;padding:25px;min-height:210px;transition:.22s}.card:hover{transform:translateY(-5px);border-color:#69d9ff88}.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#69d9ff15;color:var(--cyan);font-size:22px}.card h3{font-size:19px;margin:17px 0 7px}.card p{margin:0;color:var(--muted);font-size:14px}.tagline{color:var(--lime);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}.academy-box{border:1px solid #ffffff20;border-radius:25px;padding:30px;background:radial-gradient(circle at 85% 15%,#23506a 0,transparent 43%),linear-gradient(145deg,#14283a,#0d1420);min-height:350px;display:flex;flex-direction:column;justify-content:space-between}.academy-symbol{font-size:62px;line-height:1;color:var(--lime);font-weight:950;letter-spacing:-.1em}.academy-box blockquote{margin:28px 0 0;font-size:24px;line-height:1.25;letter-spacing:-.04em;font-weight:750}.academy-box small{color:#9db0c4;letter-spacing:.13em;text-transform:uppercase;font-size:10px}.academy-copy p{color:var(--muted)}.steps{display:grid;gap:13px;margin-top:25px}.step{display:flex;gap:14px;padding:14px;border:1px solid #ffffff13;border-radius:13px;background:#ffffff05}.step b{color:var(--cyan);font-size:12px;letter-spacing:.1em}.step span{font-size:13px;color:#c3d0dc}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.workflow .card{min-height:170px}.num{color:var(--cyan);font-weight:950;font-size:12px;letter-spacing:.15em}
+.founder{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:34px;border:1px solid #ffffff1d;border-radius:24px;background:linear-gradient(120deg,#142538,#0e1723)}.founder h3{font-size:30px;letter-spacing:-.05em;margin:7px 0}.founder p{color:var(--muted);margin:0}.signature{justify-self:end;text-align:right}.signature .scribble{font-family:"Segoe Script","Bradley Hand",cursive;font-size:clamp(32px,5vw,52px);font-style:italic;color:var(--lime);transform:rotate(-5deg);display:block;text-shadow:0 0 28px #b7ffce33}.signature small{display:block;color:#9babbc;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.person{padding:19px;border:1px solid var(--line);border-radius:15px;background:#0d1721}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#69d9ff,#b7ffce);color:#07121a;display:grid;place-items:center;font-weight:950;margin-bottom:13px}.person strong{display:block}.person span{color:var(--muted);font-size:12px}
+.download-panel{position:relative;overflow:hidden;padding:clamp(26px,5vw,55px);border-radius:27px;border:1px solid #7adfff55;background:radial-gradient(ellipse at 90% 0%,#2a6072 0,transparent 43%),linear-gradient(120deg,#142f42,#10251f 75%);box-shadow:0 30px 80px #0006}.download-panel:after{content:"V";position:absolute;right:30px;bottom:-110px;font-size:300px;line-height:1;font-weight:1000;color:#ffffff08;pointer-events:none}.download-content{position:relative;z-index:1;max-width:730px}.download-content p{color:#c0d1db}.download-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.meta-chip{border:1px solid #ffffff28;background:#08141b70;border-radius:9px;padding:8px 11px;font-size:11px;color:#c7d7e2}.download-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.fineprint{font-size:11px!important;color:#9db2bf!important;margin-top:15px}
+footer{padding:34px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff12}.footer-brand{color:#e8f5fb;font-weight:850;letter-spacing:.12em}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:76px 0 65px;gap:35px}.hero-art{min-height:410px}.split{grid-template-columns:1fr;gap:30px}.workflow{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.founder{grid-template-columns:1fr}.signature{justify-self:start;text-align:left}}
+@media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{height:68px}.links{gap:12px;font-size:11px}.links a:nth-child(2),.links a:nth-child(3){display:none}.nav-cta{padding:9px 11px}.hero{padding:64px 0 54px}h1{font-size:clamp(49px,15vw,72px)}.lead{font-size:16px}.hero-art{padding:13px;min-height:360px}.fake-video{height:125px}.tag-a{right:0;top:30px}.tag-b{left:0;bottom:22px}.float-tag{font-size:10px}.grid,.team,.workflow{grid-template-columns:1fr}section{padding:68px 0}.trust-row{font-size:9px}.download-panel{padding:25px 20px}.download-panel:after{font-size:210px;right:-5px}.founder{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Responsive refinement: compact, deliberate, and safe on narrow phones */
+html{scroll-padding-top:76px}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+.wrap{min-width:0}
+.hero>* ,.split>* ,.founder>* ,.card,.person,.download-content{min-width:0}
+h1,h2,h3,p,a,strong,span{overflow-wrap:anywhere}
+header{padding-top:env(safe-area-inset-top)}
+.nav{min-width:0}
+.brand{white-space:nowrap;flex-shrink:0}
+.links{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.hero-art{min-width:0}
+.app-window{min-width:0}
+.fake-video{min-width:0}
+.card,.person{height:100%}
+.btn{max-width:100%;text-align:center}
+.download-actions a{white-space:normal}
+footer .wrap{min-width:0}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{gap:12px}
+ .links{gap:15px;white-space:nowrap}
+ .links a:nth-child(2),.links a:nth-child(3){display:inline}
+ .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:58px 0 48px}
+ .hero>div:first-child{max-width:650px}
+ .hero-art{width:100%;min-height:350px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .split{grid-template-columns:minmax(0,1fr);gap:28px}
+ .founder{grid-template-columns:minmax(0,1fr)}
+ .signature{justify-self:start;text-align:left}
+}
+@media(max-width:520px){
+ .wrap{width:calc(100% - 28px)}
+ .nav{height:auto;min-height:62px;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+ .brand{font-size:12px;letter-spacing:.09em}
+ .mark{width:32px;height:32px;border-radius:10px}
+ .links{order:2;width:100%;justify-content:flex-start;padding:3px 0 2px;gap:18px;font-size:11px}
+ .links a:nth-child(2),.links a:nth-child(3){display:inline}
+ .links .nav-cta{padding:0;background:none;color:var(--lime);font-weight:800}
+ .hero{padding:48px 0 42px}
+ h1{font-size:clamp(43px,12.5vw,64px);letter-spacing:-.065em}
+ h2{font-size:clamp(30px,9vw,43px)}
+ .lead{font-size:15px;line-height:1.6}
+ .actions{gap:9px}
+ .btn{padding:12px 14px;font-size:13px}
+ .hero-art{min-height:300px;padding:11px;border-radius:19px}
+ .app-window{padding:12px;border-radius:13px}
+ .dash-title{font-size:17px}
+ .fake-video{height:112px}
+ .float-tag{font-size:9px;padding:8px 10px}
+ .tag-a{right:2px;top:12px}
+ .tag-b{left:2px;bottom:12px}
+ .trust-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ section{padding:56px 0}
+ .section-head{margin-bottom:25px}
+ .section-head p{font-size:14px}
+ .grid,.team{grid-template-columns:minmax(0,1fr);gap:11px}
+ .card{min-height:0;padding:20px}
+ .card h3{margin:12px 0 6px}
+ .academy-box{min-height:270px;padding:23px;border-radius:19px}
+ .academy-box blockquote{font-size:21px}
+ .workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .workflow .card{padding:16px}
+ .workflow .card h3{font-size:16px}
+ .founder{padding:22px;gap:24px}
+ .signature .scribble{font-size:40px}
+ .download-panel{padding:25px 19px;border-radius:20px}
+ .download-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .download-actions .btn{width:100%}
+ .download-meta{gap:7px}
+ .meta-chip{font-size:9px;padding:7px 8px}
+ footer .wrap{display:grid!important;grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:360px){
+ .wrap{width:calc(100% - 22px)}
+ .brand{font-size:11px}
+ .links{gap:14px;font-size:10px}
+ h1{font-size:42px}
+ .hero-art{min-height:270px;padding:8px}
+ .float-tag{display:none}
+ .fake-video{height:96px}
+ .workflow{grid-template-columns:minmax(0,1fr)}
+ .trust-row{font-size:8px;letter-spacing:.1em}
+ .download-panel{padding:21px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* Quiet motion: small, purposeful feedback instead of template-like effects */
+@keyframes velocity-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes velocity-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes velocity-glow{0%,100%{box-shadow:0 0 0 0 #69d9ff00}50%{box-shadow:0 0 22px #69d9ff18}}
+.hero>div:first-child{animation:velocity-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-art{animation:velocity-rise .8s .12s cubic-bezier(.2,.7,.2,1) both}
+.float-tag{animation:velocity-drift 5s ease-in-out infinite}
+.tag-b{animation-delay:-2.2s}
+.pulse{animation:velocity-glow 2.4s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.card,.person,.step,.download-panel,.founder{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.card:hover,.person:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0003}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+ .hero>div:first-child,.hero-art,.float-tag,.pulse{animation:none!important}
+ .reveal{opacity:1;transform:none;transition:none}
+ .card,.person,.step,.download-panel,.founder{transition:none}
+}
+
+
+/* 2026 visual refresh — stronger product identity and clearer hierarchy */
+:root{--bg:#070a12;--panel:#101a2b;--panel2:#0b1320;--line:#263b52;--cyan:#65dcff;--lime:#b8ffd4;--violet:#a99bff;--max:1280px}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 72% 3%,#164d6650 0,transparent 36%),radial-gradient(ellipse at 8% 22%,#433c8b30 0,transparent 32%),linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;background-position:center,center,-1px -1px,-1px -1px}
+header{background:#070a12e8;border-bottom-color:#8bdfff22}
+.nav{height:82px}.mark{border-radius:13px;background:linear-gradient(145deg,#6be4ff,#a99bff 65%,#b8ffd4);box-shadow:0 0 32px #65dcff35}
+.brand{font-size:15px}.links{gap:28px;font-weight:650}.nav-cta{border-radius:999px;padding:11px 19px;box-shadow:0 6px 24px #65dcff25}
+.hero{padding:112px 0 100px;gap:64px;grid-template-columns:1.08fr .92fr}
+.pill{background:#101e2dbb;border-color:#65dcff45;color:#dff6ff;box-shadow:inset 0 0 22px #65dcff0c}
+h1{font-size:clamp(58px,7.6vw,104px);letter-spacing:-.085em;line-height:.91;margin:25px 0 28px}
+h1 span,.gradient{background:linear-gradient(100deg,#65dcff 0%,#a99bff 52%,#b8ffd4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;line-height:1.7;color:#c0d0e1;max-width:600px}
+.btn{border-radius:999px;padding:15px 23px}.primary{background:linear-gradient(110deg,#65dcff,#a99bff 58%,#b8ffd4);box-shadow:0 10px 30px #65dcff20}
+.hero-art{min-height:510px;border-radius:32px;padding:26px;background:linear-gradient(145deg,#152c43eF,#101626 62%,#17152c);border-color:#8bdfff40;box-shadow:0 40px 110px #0009,0 0 70px #65dcff0b}
+.app-window{border-radius:22px;padding:22px;background:linear-gradient(145deg,#0b1422f5,#080e18f5);border-color:#8bdfff32}
+.windowbar{font-weight:800}.project{background:linear-gradient(135deg,#142a3b,#111a2a);border-color:#65dcff30;border-radius:16px}
+.fake-video{height:190px;background:radial-gradient(ellipse at 50% 42%,#5acbe655,transparent 34%),linear-gradient(135deg,#1b526b,#262c58 58%,#101a2a)}
+.fake-video:before{width:210px;height:210px;border-color:#c2f5ff45;box-shadow:0 0 0 32px #ffffff08,0 0 0 64px #ffffff05}
+.play{box-shadow:0 0 35px #65dcff60}
+.float-tag{border-radius:15px;background:#0c1725f2;border-color:#65dcff44;backdrop-filter:blur(12px)}
+.tag-a{right:-5px;top:38px}.tag-b{left:-5px;bottom:30px}
+.trust{background:#0b1420aa;border-color:#ffffff18}.trust-row{font-size:12px;letter-spacing:.13em}
+section{padding:108px 0;border-top-color:#ffffff14}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.22em}
+h2{font-size:clamp(38px,4.8vw,62px);letter-spacing:-.07em}
+.section-head{max-width:760px}.section-head p{font-size:17px;line-height:1.7}
+.grid{gap:19px}.card{position:relative;overflow:hidden;min-height:230px;border-radius:22px;padding:29px;background:linear-gradient(145deg,#142337,#0c1421 78%);border-color:#31445c}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#65dcff99,#a99bff77,transparent);opacity:.65}
+.card:hover{border-color:#65dcff9c;box-shadow:0 20px 44px #0005,0 0 35px #65dcff0d}
+.icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#65dcff24,#a99bff20);border:1px solid #65dcff28;color:#a8eaff}
+.card h3{font-size:21px;letter-spacing:-.035em}.card p{font-size:14px;line-height:1.75;color:#aebed0}
+.tagline{color:#a99bff}
+.academy-box{border-radius:30px;border-color:#65dcff3d;background:radial-gradient(circle at 85% 15%,#245e7c 0,transparent 46%),radial-gradient(circle at 0 100%,#51418a55,transparent 42%),linear-gradient(145deg,#172c42,#0b1421);box-shadow:0 30px 80px #0005}
+.academy-symbol{color:var(--lime);text-shadow:0 0 45px #65dcff55}
+.step{background:#101c2c;border-color:#ffffff1b;border-radius:15px;padding:17px}
+.workflow{gap:15px}.workflow .card{min-height:190px}
+.founder{border-radius:28px;border-color:#65dcff36;background:radial-gradient(ellipse at 90% 10%,#334c7950,transparent 45%),linear-gradient(120deg,#172a40,#0d1421);padding:42px}
+.founder h3{font-size:34px}.signature .scribble{color:#b8ffd4;text-shadow:0 0 30px #b8ffd433}
+.team{gap:14px}.person{border-radius:18px;padding:22px;background:linear-gradient(145deg,#142236,#0c1420);border-color:#2b4058}
+.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#65dcff,#a99bff 65%,#b8ffd4);box-shadow:0 7px 20px #65dcff20}
+.download-panel{border-radius:32px;border-color:#65dcff70;background:radial-gradient(ellipse at 90% 0%,#286b80 0,transparent 45%),radial-gradient(ellipse at 0 100%,#51418a60 0,transparent 48%),linear-gradient(120deg,#152e43,#10201f 78%);box-shadow:0 35px 100px #0007,0 0 55px #65dcff10}
+.download-panel:after{color:#ffffff0b}
+.meta-chip{border-radius:999px;background:#08141b9c;border-color:#ffffff32;padding:9px 14px}
+footer{border-top-color:#ffffff1a}
+@media(max-width:850px){.hero{padding:78px 0 72px;gap:38px}.hero-art{min-height:440px}section{padding:82px 0}}
+@media(max-width:600px){.nav{height:auto;min-height:70px}.hero{padding:58px 0 54px}.hero-art{min-height:350px}.fake-video{height:130px}section{padding:65px 0}.card{border-radius:18px}.founder{padding:26px}.download-panel{border-radius:23px}}
+@media(max-width:380px){h1{font-size:43px}.hero-art{min-height:290px}.fake-video{height:105px}}
+
+
+/* Device-first layout: phone-sized screens stay genuinely mobile; desktop stays spacious. */
+@media (max-width: 640px) {
+  html { width:100%; overflow-x:hidden; scroll-padding-top:112px; }
+  body { width:100%; min-width:0; overflow-x:hidden; font-size:15px; }
+  .wrap { width: min(100% - 28px, 520px); margin-inline:auto; }
+  header { position:sticky; top:0; }
+  .nav { min-height:0; height:auto; padding:10px 0 8px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+  .brand { font-size:12px; gap:8px; letter-spacing:.08em; }
+  .mark { width:31px; height:31px; border-radius:10px; font-size:19px; }
+  .links { order:2; flex:0 0 100%; width:100%; display:flex; gap:20px; overflow-x:auto; padding:5px 1px 7px; font-size:11px; white-space:nowrap; }
+  .links a:nth-child(n) { display:inline-flex; flex:0 0 auto; }
+  .links .nav-cta { padding:0; background:none; color:var(--lime); box-shadow:none; border-radius:0; }
+  .hero { display:grid; grid-template-columns:minmax(0,1fr); gap:25px; padding:44px 0 38px; }
+  .hero > div:first-child { min-width:0; }
+  h1 { font-size:clamp(42px, 12.4vw, 62px); line-height:.96; letter-spacing:-.065em; }
+  .lead { font-size:15px; line-height:1.6; }
+  .actions { display:grid; grid-template-columns:1fr; gap:10px; }
+  .actions .btn { width:100%; min-height:46px; }
+  .hero-art { width:100%; min-width:0; min-height:0; aspect-ratio: 1.08 / 1; padding:12px; border-radius:20px; }
+  .app-window { padding:12px; }
+  .fake-video { height:clamp(100px, 31vw, 145px); }
+  .float-tag { font-size:9px; padding:8px 10px; }
+  .tag-a { top:9px; right:5px; }
+  .tag-b { bottom:9px; left:5px; }
+  .trust-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; font-size:9px; letter-spacing:.08em; }
+  section { padding:54px 0; }
+  .section-head { margin-bottom:24px; }
+  h2 { font-size:clamp(30px, 8.7vw, 42px); line-height:1.06; }
+  .section-head p { font-size:14px; line-height:1.65; }
+  .grid, .team, .workflow { grid-template-columns:minmax(0,1fr); gap:11px; }
+  .card, .workflow .card { min-height:0; padding:20px; border-radius:17px; }
+  .card h3 { font-size:19px; }
+  .split { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .academy-box { min-height:255px; padding:22px; border-radius:20px; }
+  .academy-box blockquote { font-size:20px; }
+  .founder { grid-template-columns:minmax(0,1fr); gap:20px; padding:22px; }
+  .founder h3 { font-size:27px; }
+  .signature { justify-self:start; text-align:left; }
+  .signature .scribble { font-size:38px; }
+  .person { padding:18px; }
+  .download-panel { padding:24px 18px; border-radius:20px; }
+  .download-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .download-actions .btn { width:100%; min-height:48px; }
+  .download-meta { gap:7px; }
+  .meta-chip { font-size:9px; padding:7px 9px; }
+  footer .wrap { display:grid !important; grid-template-columns:minmax(0,1fr); gap:9px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .wrap { width:calc(100% - 40px); }
+  .hero { grid-template-columns:minmax(0,1fr); gap:36px; padding:76px 0 66px; }
+  .hero-art { width:100%; min-height:420px; }
+  .split { grid-template-columns:minmax(0,1fr); gap:30px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .team { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 901px) {
+  .wrap { width:min(var(--max), calc(100% - 64px)); }
+  .hero { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); }
+}
+@media (max-width: 360px) {
+  .wrap { width:calc(100% - 22px); }
+  h1 { font-size:40px; }
+  .hero-art { aspect-ratio:1 / 1; }
+  .float-tag { display:none; }
+}
+
+/* Velocity website refresh: pure black + electric blue visual system */
+:root{--bg:#000000;--panel:#071321;--panel2:#050d18;--line:#12324b;--white:#f3faff;--muted:#9ab3c8;--cyan:#55dfff;--lime:#55dfff;--gold:#55dfff;--violet:#268cff}
+body{background:#000;background-image:radial-gradient(ellipse at 78% 0%,#06304b66 0,transparent 38%),radial-gradient(ellipse at 8% 45%,#061c3260 0,transparent 34%)}
+header{background:#000000ed;border-bottom:1px solid #55dfff2b}
+.mark{background:#061a2a;border:1px solid #55dfff75;color:#55dfff;box-shadow:0 0 26px #55dfff24}
+.mark svg{width:27px;height:27px;display:block}
+h1 span,.gradient{background:linear-gradient(100deg,#55dfff,#268cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary{background:linear-gradient(110deg,#55dfff,#268cff);color:#00101a;box-shadow:0 10px 30px #168bff25}
+.pulse{background:#55dfff;box-shadow:0 0 14px #55dfff}
+.eyebrow,.tagline,.num,.step b{color:#55dfff}
+.hero-art{background:linear-gradient(145deg,#061c2c,#050b14 72%);border-color:#55dfff40}
+.hero-art:before{background:#168bff38}
+.hero-art:after{background:#55dfff20}
+.project,.card,.person{background:linear-gradient(145deg,#071a2b,#030a12 82%);border-color:#12344d}
+.card:before{background:linear-gradient(90deg,transparent,#55dfff99,#268cff88,transparent)}
+.icon,.avatar{background:linear-gradient(145deg,#55dfff25,#268cff22);border-color:#55dfff45;color:#8be8ff}
+.academy-box,.founder,.download-panel{background:radial-gradient(ellipse at 88% 4%,#07507866 0,transparent 48%),linear-gradient(125deg,#061b2b,#02070d 80%);border-color:#55dfff55}
+.academy-symbol,.signature .scribble{color:#55dfff;text-shadow:0 0 30px #55dfff35}
+.trust{background:#030a11;border-color:#55dfff22}
+.step,.meta-chip{background:#061321;border-color:#12344d}
+.float-tag{background:#020b14f5;border-color:#55dfff55}
+.download-panel{box-shadow:0 30px 90px #000b,0 0 55px #168bff10}
+#how-it-works .card{min-height:260px}
+#how-it-works .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){#how-it-works .steps{grid-template-columns:minmax(0,1fr)}}
+
+/* 2026-12-06 brand refresh: clean white, graphite, and a restrained red accent */
+:root{
+ --bg:#ffffff;--panel:#ffffff;--panel2:#f7f7f8;--line:#e5e5e7;
+ --white:#191a1d;--muted:#70737a;--cyan:#292b30;--lime:#cc3344;
+ --gold:#cc3344;--violet:#cc3344;--max:1280px
+}
+body{
+ color:var(--white);
+ background:#fff;
+ background-image:radial-gradient(ellipse at 78% 0%,#f4f4f5 0,transparent 38%),radial-gradient(ellipse at 8% 45%,#faf1f2 0,transparent 34%);
+}
+header{background:#fffffff0;border-bottom:1px solid #e8e8ea}
+.brand em{color:#cc3344}
+.mark{position:relative;background:#fff;border:1px solid #e5e5e7;color:#24262a;box-shadow:0 5px 18px #17181b0d}
+.mark:after{content:none}.mark svg{display:block;width:100%;height:100%;padding:3px;overflow:visible}
+.links{color:#6f737a}
+.links a:hover{color:#cc3344}
+.nav-cta{background:#202226;color:#fff;box-shadow:none}
+.eyebrow,.tagline,.num,.step b{color:#cc3344}
+.pill{background:#fafafa;border-color:#e7e7e9;color:#555960;box-shadow:none}
+.pulse{background:#cc3344;box-shadow:0 0 9px #cc334433}
+h1 span,.gradient{background:linear-gradient(100deg,#292b30,#cc3344);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead,.section-head p,.card p,.academy-copy p,.founder p,.person span{color:#666a72}
+.btn{border-color:#dedee1;color:#24262a;background:#fff}
+.btn:hover{border-color:#cc3344;box-shadow:0 10px 26px #17181b0c}
+.primary{background:#222429;color:#fff;border:0;box-shadow:0 8px 22px #17181b14}
+.primary:hover{background:#303238;border-color:transparent}
+.hero-art{background:linear-gradient(145deg,#fafafa,#f1f1f3);border-color:#e5e5e7;box-shadow:0 25px 70px #17181b0c}
+.hero-art:before{background:#cc334410}
+.hero-art:after{background:#292b3008}
+.app-window{background:#fff;border-color:#e5e5e7;box-shadow:0 12px 35px #17181b0a}
+.windowbar,.dash-title small,.project-top,.dash-foot{color:#777b82}
+.project{background:#f7f7f8;border-color:#e7e7e9}
+.fake-video{background:linear-gradient(135deg,#e9e9eb,#f6f6f7 58%,#e6e6e8)}
+.fake-video:before{border-color:#ffffffcc;box-shadow:0 0 0 25px #22222205,0 0 0 50px #22222203}
+.play{background:#222429;color:#fff;box-shadow:0 5px 16px #17181b20}
+.timeline i{background:linear-gradient(#cc3344,#bfc0c4)}
+.float-tag{background:#fff;border-color:#e5e5e7;color:#666a72;box-shadow:0 10px 26px #17181b0c}
+.float-tag b{color:#cc3344}
+.trust{background:#fafafa;border-color:#e9e9eb}
+.trust-row{color:#777b82}
+.trust-row strong{color:#24262a}
+section{border-top-color:#ededee}
+.card,.person{background:#fff;border-color:#e6e6e8;box-shadow:0 8px 24px #17181b05}
+.card:before{background:linear-gradient(90deg,transparent,#cc334455,transparent);opacity:.8}
+.card:hover,.person:hover{border-color:#cc334466;box-shadow:0 15px 32px #17181b0b}
+.icon,.avatar{background:#f7f7f8;border:1px solid #ececee;color:#cc3344}
+.academy-box{background:linear-gradient(145deg,#fafafa,#f1f1f3);border-color:#e5e5e7;box-shadow:0 18px 45px #17181b08}
+.academy-symbol{color:#292b30;text-shadow:none}
+.academy-symbol span{color:#cc3344!important}
+.academy-box blockquote{color:#24262a}
+.academy-box small,.signature small{color:#777b82}
+.step{background:#fafafa;border-color:#e8e8ea}
+.step span{color:#555960}
+.founder{background:linear-gradient(120deg,#fafafa,#f3f3f4);border-color:#e5e5e7}
+.signature .scribble{color:#cc3344;text-shadow:none}
+.download-panel{background:linear-gradient(120deg,#fafafa,#f2f2f3);border-color:#e5e5e7;box-shadow:0 22px 60px #17181b0a}
+.download-panel:after{color:#22222208}
+.download-content p{color:#666a72}
+.meta-chip{background:#fff;border-color:#e5e5e7;color:#666a72}
+.fineprint{color:#777b82!important}
+footer{border-top-color:#e8e8ea;color:#777b82}
+.footer-brand{color:#24262a}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid #cc3344;outline-offset:4px}
+@media(max-width:520px){.links .nav-cta{background:none;color:#cc3344}}
+
+
+/* Updates roadmap */
+.updates-intro{max-width:760px}
+.roadmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.roadmap-panel{border:1px solid #e5e5e7;border-radius:22px;background:#fff;padding:clamp(22px,3vw,32px);box-shadow:0 8px 24px #17181b05}
+.roadmap-panel h3{font-size:24px;letter-spacing:-.045em;margin:10px 0 8px}
+.roadmap-panel>p{color:#70737a;font-size:14px;margin:0 0 20px}
+.roadmap-list{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.roadmap-list li{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid #ededee;border-radius:12px;background:#fafafa;color:#34363b;font-size:14px}
+.roadmap-list li:before{content:"↗";color:#cc3344;font-weight:900;flex:0 0 auto}
+.roadmap-note{margin-top:20px;padding:15px 17px;border-radius:13px;background:#faf1f2;border:1px solid #f0dadd;color:#555960;font-size:13px}
+.roadmap-feedback{margin-top:20px;padding:22px;border:1px solid #e5e5e7;border-radius:18px;background:#fafafa;color:#555960}
+.roadmap-feedback strong{color:#24262a}
+@media(max-width:760px){.roadmap-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+
+/* Shared live team updates */
+.live-team-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.live-feed,.whop-panel{border:1px solid #e5e5e7;border-radius:20px;background:#fff;padding:clamp(20px,3vw,28px);box-shadow:0 8px 24px #17181b05}
+.live-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.live-feed-head h3,.whop-panel h3{font-size:23px;letter-spacing:-.045em;margin:0;color:#24262a}
+.live-status{display:inline-flex;align-items:center;gap:7px;color:#c83242;font-size:10px;font-weight:900;letter-spacing:.13em}
+.live-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#e32638;box-shadow:0 0 0 4px #e326381a}
+.live-update-list{display:grid;gap:11px}
+.live-update{padding:14px;border:1px solid #ededee;border-radius:13px;background:#fafafa}
+.live-update-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+.live-update-tag{font-size:10px;letter-spacing:.09em;font-weight:900;color:#c83242}
+.live-update-date{font-size:11px;color:#858891}
+.live-update h4{font-size:15px;margin:0 0 5px;color:#27292e}
+.live-update p{font-size:13px;line-height:1.55;margin:0;color:#656971}
+.live-updated-note{font-size:11px;color:#858891;margin-top:14px}
+.whop-panel{background:linear-gradient(150deg,#fff,#fff8f8)}
+.whop-panel p{font-size:14px;color:#656971}
+.whop-panel .btn{margin-top:8px}
+.whop-note{padding:13px 14px;border:1px solid #f0dadd;border-radius:12px;background:#fff7f8;color:#555960;font-size:12px;margin-top:14px}
+@media(max-width:760px){.live-team-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Completed release notes */
+.release-log{border:1px solid #e5e5e7;border-radius:20px;background:#fff;padding:24px;box-shadow:0 8px 24px #17181b05}
+.release-empty{color:#70737a;font-size:14px;margin:8px 0 0}
+.release-version{display:inline-flex;padding:6px 10px;border-radius:99px;background:#faf1f2;color:#cc3344;font-size:11px;font-weight:900;letter-spacing:.08em}
+
+
+/* Velocity X visual identity refresh — graphite, white, and signal red. */
+:root{color-scheme:dark;--bg:#08090c;--panel:#121419;--panel2:#0d0f13;--line:#2b2e35;--white:#f5f5f6;--muted:#a1a4aa;--cyan:#ff554c;--lime:#ff7770;--gold:#d9d9dc}
+body{background:radial-gradient(ellipse at 50% -18%,#351416 0,transparent 38%),#08090c;color:var(--white)}
+header{background:#08090ce8;border-bottom-color:#ffffff18}
+.brand em,.eyebrow,.tagline,.num,.signature .scribble{color:#ff655d}
+.velocity-mark{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,#ff6b62,#df2934 75%,#941b28);border:1px solid #ff938b;box-shadow:0 8px 25px #e52c3638;color:#fff}
+.velocity-mark strong{font-size:25px;line-height:1;font-weight:1000;letter-spacing:-.12em}
+.velocity-mark b{position:absolute;right:5px;bottom:1px;font-size:12px;line-height:1;color:#fff;font-weight:1000}
+h1 span,.gradient{background:linear-gradient(95deg,#fff,#ff5a52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{border-color:#ffffff22;background:#111318}
+.pulse{background:#ff6259;box-shadow:0 0 14px #ff6259}
+.primary,.nav-cta{background:#f1f1f2;color:#101114}
+.primary:hover,.btn:hover{border-color:#ff6259}
+.hero{grid-template-columns:1fr;gap:36px;padding-top:80px;padding-bottom:75px;text-align:center}
+.hero>div:first-child{display:grid;justify-items:center}
+.hero .lead{max-width:760px}
+.hero .actions{justify-content:center}
+.hero-art{width:min(760px,100%);min-height:390px;margin:0 auto;border-color:#34363d;background:linear-gradient(145deg,#17191e,#0d0e12)}
+.hero-art:before{background:#ff554c20}.hero-art:after{background:#ffffff0c}
+.fake-video{background:linear-gradient(135deg,#54272b,#29252c 55%,#101216)}
+.timeline i{background:linear-gradient(#ff6259,#b8bbc1)}
+.trust{border-color:#ffffff16}
+.trust-row strong{color:#ff746d}
+section{border-top-color:#ffffff12}
+.card,.person,.step,.roadmap-panel,.release-log,.live-feed,.whop-panel,.download-panel,.academy-box,.founder{background:linear-gradient(145deg,#15171c,#0d0f13);border-color:#2c3037}
+.card:hover{border-color:#a94343}
+.icon{background:#f044381a;color:#ff7169}
+.btn{border-color:#ffffff2a}
+.btn.primary{background:#f1f1f2;color:#111216}
+.nav-cta{background:#f1f1f2;color:#111216}
+@media(max-width:760px){.hero{padding:55px 0 48px}.hero-art{min-height:300px}.brand{font-size:12px}}
+
+
+/* Welcome-first product landing page */
+:root{--bg:#08090c;--panel:#121419;--panel2:#0e1014;--line:#2b2e35;--white:#f5f5f6;--muted:#a1a4aa;--cyan:#ff655d;--lime:#ff7b73;--gold:#e3e3e6}
+body{background:radial-gradient(ellipse at 75% -15%,#42191b 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#18191d 0,transparent 34%),#08090c;color:var(--white)}
+header{background:#08090ceF;border-bottom:1px solid #ffffff18}
+.brand em,.eyebrow,.tagline,.num,.signature .scribble{color:#ff6b63}
+.mark{background:linear-gradient(145deg,#ff6d64,#e62d35 72%,#a91925);color:#fff;box-shadow:0 8px 25px #e52c3638}
+.welcome-hero{padding:88px 0 76px;overflow:hidden}
+.welcome-grid{display:grid;grid-template-columns:1fr .92fr;gap:56px;align-items:center}
+.welcome-copy{max-width:650px}
+.welcome-copy .eyebrow{margin-top:32px}
+.welcome-copy h1{font-size:clamp(48px,6.5vw,82px);max-width:670px;margin:17px 0 22px;line-height:.98}
+.welcome-copy h1 span{background:linear-gradient(100deg,#fff 0%,#ff7770 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-lead{font-size:17px;line-height:1.85;color:#b4b7bd;max-width:620px}
+.welcome-actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 28px}
+.welcome-proof{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid #ffffff18;padding-top:18px;color:#9da1a9;font-size:10px;letter-spacing:.07em}
+.welcome-proof b{display:block;color:#fff;font-size:9px;letter-spacing:.15em;margin-bottom:4px}
+.welcome-visual{position:relative;padding:25px 15px 30px}
+.visual-label{font-size:9px;letter-spacing:.2em;font-weight:900;color:#b3b8c0;margin:0 0 12px 8px}
+.live-dot{display:inline-block;width:7px;height:7px;background:#ff6259;border-radius:50%;margin-right:8px;box-shadow:0 0 12px #ff6259}
+.visual-screen{position:relative;z-index:1;padding:22px;border:1px solid #363940;border-radius:20px;background:linear-gradient(145deg,#17191e,#0c0e12);box-shadow:0 30px 90px #0009;transform:perspective(1000px) rotateY(-5deg) rotateX(2deg)}
+.visual-screen-top,.visual-screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8f969f;font-size:8px;letter-spacing:.13em;font-weight:900}
+.mini-brand{color:#fff}.mini-brand i{display:inline-grid;place-items:center;width:23px;height:23px;background:#ef433d;border-radius:7px;color:#fff;font-style:normal;font-size:14px;margin-right:7px}
+.screen-status{padding:6px 9px;border:1px solid #343840;border-radius:99px}
+.visual-screen-title{font-size:clamp(34px,4vw,52px);font-weight:950;line-height:.96;letter-spacing:-.07em;margin:36px 0 28px}
+.visual-screen-title em{font-style:normal;color:#ff7169}
+.visual-modules{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.visual-module{min-height:77px;padding:13px;border:1px solid #30353d;border-radius:11px;background:#12161c;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.visual-module b{font-size:9px;color:#ff7770}.visual-module span{font-size:9px;font-weight:900;letter-spacing:.08em;color:#dce0e5}.visual-module i{display:none}
+.visual-module.module-red{background:linear-gradient(135deg,#3a1b1d,#17171b);border-color:#7c3536}
+.visual-screen-bottom{border-top:1px solid #2a2d33;margin-top:23px;padding-top:14px}
+.visual-float{position:absolute;z-index:2;border:1px solid #3a3d44;background:#17191f;color:#e5e7eb;padding:12px 16px;border-radius:10px;font-size:9px;letter-spacing:.12em;font-weight:900;box-shadow:0 15px 35px #0008}
+.visual-float-one{top:14px;right:-4px}.visual-float-one b{color:#ff6d65;margin-left:8px}.visual-float-two{bottom:8px;left:-10px;color:#ff8982}
+.trust{background:#0e1014;border-block:1px solid #ffffff15}
+.trust-row strong{color:#ff6b63}
+.showcase-section{background:linear-gradient(180deg,#0b0d11,#101115);border-block:1px solid #ffffff12}
+.showcase-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px}
+.showcase-feature,.showcase-card{overflow:hidden;border:1px solid #2d3037;border-radius:18px;background:linear-gradient(145deg,#17191e,#0d0f13)}
+.showcase-media{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#15171b}
+.showcase-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) brightness(.72);transition:transform .5s}
+.showcase-media:hover img{transform:scale(1.04)}
+.media-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;display:grid;place-items:center;border:1px solid #ffffff9a;border-radius:50%;background:#090a0caa;color:white;padding-left:3px}
+.media-tag{position:absolute;bottom:13px;left:14px;background:#08090cd9;padding:7px 10px;border-radius:5px;color:#fff;font-size:8px;font-weight:900;letter-spacing:.15em}
+.showcase-copy{padding:19px 20px 21px}
+.showcase-copy h3{font-size:19px;letter-spacing:-.04em;margin:8px 0}
+.showcase-copy p{color:#a4a8af;font-size:12px;line-height:1.8;margin:0}
+.showcase-copy>a{display:inline-block;margin-top:13px;color:#ff7770;font-size:10px;font-weight:850}
+.showcase-card-art{height:170px;position:relative;overflow:hidden;border-bottom:1px solid #2b3038}
+.art-clips{padding:17px;background:radial-gradient(ellipse at 50% 130%,#7a2426,#181216 65%,#0d1015)}
+.art-topline{display:flex;justify-content:space-between;color:#c7cbd1;font-size:8px;font-weight:900;letter-spacing:.14em}
+.art-topline span{color:#ff7972}
+.art-film{position:absolute;left:17px;right:17px;top:68px;height:35px;display:flex;gap:5px;overflow:hidden}
+.art-film i{flex:1;border-radius:4px;background:linear-gradient(145deg,#d18a6b,#2b3840 52%,#111820);border:1px solid #ffffff25}
+.art-caption{position:absolute;bottom:16px;left:18px;font-size:17px;font-weight:950;line-height:1.05;letter-spacing:-.04em}
+.art-caption b{color:#ff7770}
+.art-automation{background:radial-gradient(circle at 50% 50%,#442024,#111319 65%)}
+.automation-orbit{position:absolute;border:1px solid #7e3b3e;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg)}
+.orbit-one{width:210px;height:82px}.orbit-two{width:170px;height:140px;transform:translate(-50%,-50%) rotate(35deg);border-color:#4c555e}
+.automation-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:13px;background:#ed403b;display:grid;place-items:center;color:white;font-size:27px;font-weight:950;box-shadow:0 0 34px #ef3c3c55}
+.automation-core span{position:absolute;font-size:10px;right:5px;bottom:3px}
+.automation-node{position:absolute;background:#191d24;border:1px solid #4a515c;border-radius:6px;padding:6px 8px;color:#d9dce1;font-size:7px;font-weight:900;letter-spacing:.1em}
+.node-a{top:20px;left:22px}.node-b{right:17px;top:77px}.node-c{bottom:17px;left:28px}
+.showcase-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 2px 0;color:#838991;font-size:8px;font-weight:900;letter-spacing:.16em}
+.academy-box{position:relative;overflow:hidden;background:linear-gradient(145deg,#24191b,#101216);border-color:#493033}
+.academy-photo{position:absolute;inset:0;opacity:.22}
+.academy-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.1)}
+.academy-box>*:not(.academy-photo){position:relative;z-index:1}
+.academy-symbol{color:#fff}.academy-box .academy-symbol span{color:#ff7770!important}
+.academy-copy .gradient{background:linear-gradient(95deg,#fff,#ff6c64);-webkit-background-clip:text;background-clip:text;color:transparent}
+.academy-copy .step b{color:#ff7770}
+.card,.person,.step,.founder,.download-panel,.academy-box{background-color:#121419;border-color:#2b3037}
+.card:hover{border-color:#a94343}
+.icon{background:#f044381a;color:#ff7169}
+.btn{border-color:#ffffff2a}.btn.primary,.nav-cta{background:#f1f1f2;color:#111216}
+.clip-now-bar{position:relative;display:block;overflow:hidden;margin-top:35px;background:linear-gradient(100deg,#f7f7f8,#d9d9dc);color:#111216}
+.clip-now-inner{min-height:94px;width:min(1220px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.clip-now-kicker{font-size:9px;font-weight:950;letter-spacing:.2em;color:#686a70}
+.clip-now-inner strong{font-size:clamp(28px,5vw,52px);letter-spacing:-.06em;font-weight:1000}
+.clip-now-arrow{width:43px;height:43px;display:grid;place-items:center;border:1px solid #777980;border-radius:50%;font-size:22px;transition:transform .2s}
+.clip-now-bar:hover .clip-now-arrow{transform:translate(4px,-4px)}
+@media(max-width:900px){.welcome-grid{grid-template-columns:1fr;gap:34px}.welcome-copy{max-width:760px}.welcome-visual{width:min(620px,100%);margin:auto}.showcase-grid{grid-template-columns:1fr 1fr}.showcase-feature{grid-column:1/-1}}
+@media(max-width:760px){.welcome-hero{padding:56px 0 48px}.welcome-copy h1{font-size:clamp(43px,12vw,65px)}.welcome-lead{font-size:14px}.welcome-actions{display:grid;grid-template-columns:1fr}.welcome-actions .btn{width:100%}.welcome-proof{gap:13px}.welcome-visual{padding:20px 7px 24px}.visual-screen{padding:16px;transform:none}.visual-screen-title{font-size:39px;margin:28px 0 22px}.visual-float-one{right:-2px}.visual-float-two{left:0}.showcase-grid{grid-template-columns:1fr}.showcase-feature{grid-column:auto}.showcase-card-art{height:190px}.clip-now-inner{min-height:76px;width:calc(100% - 28px)}.clip-now-kicker{font-size:7px}.clip-now-arrow{width:37px;height:37px}}
+
+</style>
+<style id="velocity-editorial-redesign">
+:root{color-scheme:dark;--bg:#0b0c0e;--panel:#131518;--panel2:#191c20;--line:#30343a;--white:#f4f1eb;--muted:#aaa9a4;--cyan:#f04438;--lime:#f04438;--gold:#d8d0c3;--max:1180px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#0b0c0e;color:#f4f1eb;font-family:Inter,Arial,sans-serif;letter-spacing:-.012em}
+header{background:rgba(11,12,14,.96)!important;border-bottom:1px solid #292c30!important;backdrop-filter:blur(16px)}
+.wrap{width:min(var(--max),calc(100% - 48px))}.brand{font-size:13px;letter-spacing:.14em;font-weight:900}.brand em{color:#f04438;font-style:normal}
+.velocity-mark{background:#f04438!important;box-shadow:none!important;border-radius:10px!important}.links{gap:22px}.links a{font-size:11px;color:#c6c4be;letter-spacing:.04em}.links a:hover{color:#fff}
+.links .nav-cta,.btn.primary{background:#f04438!important;color:#fff!important;border:1px solid #f04438!important;border-radius:7px!important;box-shadow:none!important}
+main{overflow:hidden}.welcome-hero{background:linear-gradient(110deg,#0b0c0e,#111316 62%,#181311)!important}.welcome-grid{gap:56px;padding-top:88px;padding-bottom:88px}
+.pill{border:1px solid #34383e!important;background:#14171a!important;color:#c8c5be!important;box-shadow:none!important}.pill .pulse{background:#f04438!important}
+.eyebrow{color:#f04438!important;letter-spacing:.19em!important}h1,h2,h3{letter-spacing:-.045em}
+.welcome-copy h1{font-size:clamp(48px,6vw,78px)!important;line-height:.99!important;font-weight:760!important;max-width:720px}
+.welcome-copy h1 span,.gradient{background:none!important;color:#f04438!important;-webkit-text-fill-color:#f04438!important}
+.welcome-lead{color:#b8b7b1!important;font-size:16px!important;line-height:1.8!important;max-width:610px}
+.btn{border:1px solid #41454b!important;background:#15181c!important;color:#f4f1eb!important;border-radius:7px!important;box-shadow:none!important}
+.btn:hover,.nav-cta:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.section-head{max-width:720px;margin-bottom:30px}.section-head h2{font-size:clamp(30px,4vw,48px)!important;line-height:1.06}
+.section-head p,.feature-card p,.showcase-card p{color:#aaa9a4!important}
+.feature-card,.showcase-card,.release-card,.team-card,.story-card,.platform-card,.academy-card{background:#131518!important;border:1px solid #30343a!important;border-radius:12px!important;box-shadow:none!important}
+.feature-card:hover,.showcase-card:hover,.team-card:hover{transform:translateY(-3px);border-color:#555b63!important;box-shadow:none!important}
+.feature-card h3,.showcase-card h3{color:#f4f1eb!important}.feature-icon,.showcase-icon{background:#211716!important;color:#ff7167!important;border:1px solid #49302d!important;border-radius:9px!important}
+section[id]{scroll-margin-top:90px}#download{background:#111316!important;border-block:1px solid #2d3035!important}#download h2 span{color:#f04438!important}
+footer{background:#090a0b!important;border-top:1px solid #292c30!important;color:#aaa9a4!important}footer a:hover{color:#fff}
+@media(max-width:760px){.wrap{width:min(100% - 30px,var(--max))}.welcome-grid{padding-top:54px;padding-bottom:54px;gap:28px}.welcome-copy h1{font-size:clamp(42px,12vw,58px)!important}.links{gap:12px}.links a{font-size:10px}}
+
+/* Primary Clip Now action: placed in the hero instead of a persistent bottom bar. */
+.welcome-actions .btn.primary{display:inline-flex;align-items:center;gap:10px}
+.welcome-actions .btn.primary span{font-size:15px;transition:transform .18s ease}
+.welcome-actions .btn.primary:hover span{transform:translate(3px,-3px)}
+@media(max-width:600px){.welcome-actions{display:flex;flex-wrap:wrap;gap:10px}.welcome-actions .btn{min-height:44px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark velocity-mark" aria-label="Velocity X logo"><strong>V</strong><b>×</b></span> VELOCITY <em>STUDIO</em></a><nav class="links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#platform">Explore</a><a href="#updates">Updates</a><a href="#live-team">Live Team</a><a href="#release-history">Releases</a><a href="#academy">Academy</a><a href="#story">Our story</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get the app ↗</a></nav></div></header>
+<section class="welcome-hero" aria-labelledby="welcome-title">
+ <div class="wrap welcome-grid">
+  <div class="welcome-copy">
+   <div class="pill"><i class="pulse"></i> VELOCITY STUDIO / CREATIVE WORKSPACE</div>
+   <div class="eyebrow">WELCOME TO VELOCITY</div>
+   <h1 id="welcome-title">Your ideas deserve <span>momentum.</span></h1>
+   <p class="welcome-lead">Velocity Studio brings video creation, creator automation, and practical learning into one connected creative ecosystem. It is built for people who want to turn raw ideas into organized projects, make better content, and keep improving their skills.</p>
+   <div class="welcome-actions"><a class="btn primary" href="./clipper/">Clip now <span aria-hidden="true">↗</span></a><a class="btn" href="#platform">Explore the platform ↓</a><a class="btn" href="#academy">Discover Velocity Academy</a></div>
+   <div class="welcome-proof"><span><b>CREATE</b> videos and stories</span><span><b>ORGANIZE</b> your projects</span><span><b>LEARN</b> as you build</span></div>
+  </div>
+  <div class="welcome-visual">
+   <div class="visual-label"><span class="live-dot"></span> ONE CREATIVE ECOSYSTEM</div>
+   <div class="visual-screen">
+    <div class="visual-screen-top"><span class="mini-brand"><i>V</i> VELOCITY STUDIO</span><span class="screen-status">YOUR WORKSPACE</span></div>
+    <div class="visual-screen-title">Make the next<br><em>great thing.</em></div>
+    <div class="visual-modules">
+     <div class="visual-module module-red"><b>01</b><span>VIDEO CLIPPING</span><i>↗</i></div>
+     <div class="visual-module"><b>02</b><span>CREATOR AUTOMATION</span><i>↗</i></div>
+     <div class="visual-module"><b>03</b><span>PROJECT WORKSPACE</span><i>↗</i></div>
+     <div class="visual-module"><b>04</b><span>VELOCITY ACADEMY</span><i>↗</i></div>
+    </div>
+    <div class="visual-screen-bottom"><span>IDEA → BUILD → IMPROVE</span><span>VX / 001</span></div>
+   </div>
+   <div class="visual-float visual-float-one">MAKE IT REAL <b>✦</b></div>
+   <div class="visual-float visual-float-two">PROGRESS OVER PERFECTION</div>
+  </div>
+ </div>
+</section>
+<div class="trust"><div class="wrap trust-row"><span><strong>CREATE</strong> with intention</span><span><strong>REFINE</strong> with purpose</span><span><strong>LEARN</strong> by doing</span><span><strong>MOVE</strong> with momentum</span></div></div>
+
+<section id="platform"><div class="wrap"><div class="section-head"><div class="eyebrow">Inside Velocity</div><h2>A workspace for the whole creative process.</h2><p>Move between focused tools without losing sight of the project. Each workspace has a clear job, from finding a moment to organizing the finished work.</p></div><div class="grid">
+<article class="card"><div class="icon">✦</div><div class="tagline">01 / Generate</div><h3>Auto Studio</h3><p>Turn a concept into a video workflow with AI-assisted ideas, scripts, scene planning, narration, and visual styles. Review the result and refine it before exporting.</p></article>
+<article class="card"><div class="icon">⌁</div><div class="tagline">02 / Discover</div><h3>Clipper</h3><p>Work with source footage, identify moments worth developing, shape captions, and prepare clips for export. Source availability and permissions matter.</p></article>
+<article class="card"><div class="icon">▤</div><div class="tagline">03 / Organize</div><h3>Project Vault</h3><p>Keep creative work and saved projects organized in one place, making it easier to return to an idea and continue where you left off.</p></article>
+<article class="card"><div class="icon">✧</div><div class="tagline">04 / Explore</div><h3>Velocity AI</h3><p>A separate AI assistant space for questions, creative brainstorming, and help while you work — without crowding the main editing areas.</p></article>
+<article class="card"><div class="icon">⚙</div><div class="tagline">05 / Personalize</div><h3>Settings & Feedback</h3><p>Find app preferences and share feedback to help shape future improvements to the Velocity experience.</p></article>
+<article class="card"><div class="icon">↗</div><div class="tagline">06 / Improve</div><h3>Always evolving</h3><p>Velocity is a work in progress. Features and workflows may change as the project is tested, improved, and expanded.</p></article>
+</div></div></section>
+<section id="showcase" class="showcase-section"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">A closer look</div><h2>One place for the whole creative journey.</h2><p>Velocity is more than a single video tool. It connects the stages around making content: planning, finding moments, building repeatable workflows, organizing projects, and learning how to improve the next version.</p></div>
+ <div class="showcase-grid">
+  <article class="showcase-feature showcase-video">
+   <a class="showcase-media" href="https://www.pexels.com/video/creative-home-office-with-modern-laptop-setup-32275826/" target="_blank" rel="noopener" aria-label="View creative workspace video on Pexels">
+    <img src="https://images.pexels.com/videos/33228769/ai-closeup-college-colorgrading-33228769.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="Creative desk setup with a laptop and books" loading="lazy">
+    <span class="media-play">▶</span><span class="media-tag">CREATIVE WORKFLOW</span>
+   </a>
+   <div class="showcase-copy"><div class="tagline">THE CREATOR'S PROCESS</div><h3>From a rough idea to a finished project.</h3><p>See the kind of creative environment Velocity is designed to support: focused work, thoughtful editing, repeatable steps, and room to experiment. This is illustrative stock footage, not a recording of the live Velocity interface.</p><a href="https://www.pexels.com/video/creative-home-office-with-modern-laptop-setup-32275826/" target="_blank" rel="noopener">View source video ↗</a></div>
+  </article>
+  <article class="showcase-card"><div class="showcase-card-art art-clips"><div class="art-topline">VELOCITY CUT <span>01 / CLIPS</span></div><div class="art-film"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-caption">FIND THE MOMENT.<br><b>SHAPE THE STORY.</b></div></div><div class="showcase-copy"><div class="tagline">01 / VIDEO CREATION</div><h3>Velocity Cut</h3><p>Review footage, choose the moments worth keeping, refine the edit, prepare captions, and export a share-ready result from supported source files.</p></div></article>
+  <article class="showcase-card"><div class="showcase-card-art art-automation"><div class="automation-orbit orbit-one"></div><div class="automation-orbit orbit-two"></div><div class="automation-core">V<span>×</span></div><div class="automation-node node-a">TRIGGER</div><div class="automation-node node-b">ACTION</div><div class="automation-node node-c">OUTPUT</div></div><div class="showcase-copy"><div class="tagline">02 / CREATOR AUTOMATION</div><h3>Repeatable workflows</h3><p>Build a sequence of steps, define what starts it, add actions and conditions, and make routine creative tasks easier to repeat and manage.</p></div></article>
+  <article class="showcase-feature showcase-video">
+   <a class="showcase-media" href="https://www.pexels.com/video/young-videographer-editing-on-laptop-at-desk-33228769/" target="_blank" rel="noopener" aria-label="View video editing footage on Pexels">
+    <img src="https://images.pexels.com/videos/33228769/ai-closeup-college-colorgrading-33228769.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="A young video editor working on color grading at a laptop" loading="lazy">
+    <span class="media-play">▶</span><span class="media-tag">LEARN BY MAKING</span>
+   </a>
+   <div class="showcase-copy"><div class="tagline">THE LEARNING PROCESS</div><h3>Build skills by working on real projects.</h3><p>Velocity Academy is the learning side of the ecosystem: practice creative skills, understand the tools, review your work, and improve through each project. This stock video illustrates the learning process; it is not footage of an official Velocity class.</p><a href="https://www.pexels.com/video/young-videographer-editing-on-laptop-at-desk-33228769/" target="_blank" rel="noopener">View source video ↗</a></div>
+  </article>
+ </div>
+ <div class="showcase-bottom"><span>BUILT FOR CREATORS, LEARNERS, AND SMALL TEAMS</span><span>PLAN · CREATE · ORGANIZE · IMPROVE</span></div>
+</div></section>
+<section id="academy"><div class="wrap split"><div class="academy-box"><div class="academy-photo"><img src="https://images.pexels.com/videos/32275826/desk-32275826.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="A creative workspace used as an illustration for learning and making projects" loading="lazy"></div><div><div class="eyebrow">The learning side</div><div class="academy-symbol">V<span style="color:var(--cyan)">A.</span></div></div><blockquote>“Learn the craft.<br>Build the confidence.<br>Make the next move.”</blockquote><small>VELOCITY ACADEMY / LEARN BY DOING</small></div><div class="academy-copy"><div class="eyebrow">What is Velocity Academy?</div><h2>Not just tools.<br><span class="gradient">A way to grow.</span></h2><p><strong>Velocity Academy</strong> is the learning and development idea behind the Velocity project. It represents a place and mindset for people who want to build practical creative and digital skills — especially through making real projects, testing ideas, learning from mistakes, and improving step by step.</p><p>It is about progress over perfection. You do not need to know everything before you begin. Start with an idea, learn the tools, make something, review it, and make the next version better.</p><div class="steps"><div class="step"><b>01</b><span><strong>Learn</strong> — understand a skill, tool, or creative technique.</span></div><div class="step"><b>02</b><span><strong>Build</strong> — put what you learned into a real project.</span></div><div class="step"><b>03</b><span><strong>Improve</strong> — use feedback and practice to keep getting better.</span></div></div></div></div></section>
+<section id="how-it-works"><div class="wrap"><div class="section-head"><div class="eyebrow">How Velocity works</div><h2>Clipping, automation, and AI — working together.</h2><p>Three connected parts of the creator workflow: find the moments worth sharing, shape repeatable video projects, and get practical creative help along the way.</p></div><div class="grid">
+<article class="card"><div class="icon">⌁</div><div class="tagline">01 / VIDEO CLIPPING</div><h3>Find the moments that matter.</h3><p>Clipper helps review source footage and identify engaging moments, including gaming highlights, podcast segments, and funny moments. Fine-tune the selected clip, captions, and presentation before export. To render a finished MP4, attach a local MP4/MOV file that you own or have permission to use; a social link alone may be analyzable but is not itself an exportable video file.</p></article>
+<article class="card"><div class="icon">↻</div><div class="tagline">02 / CREATOR AUTOMATION</div><h3>Make repeatable work easier.</h3><p>Auto Studio is designed to help organize a video workflow from an idea through planning and creation. Use AI-assisted concepts, scripts, scene direction, narration planning, and visual approaches, then review and refine the output. Automation supports the creative process; you stay in control of what gets approved and published.</p></article>
+<article class="card"><div class="icon">✦</div><div class="tagline">03 / BUILT-IN VELOCITY AI</div><h3>A creative assistant inside the app.</h3><p>Velocity AI is the built-in creator assistant for brainstorming hooks, captions, content angles, clipping instructions, and workflow questions. It is there to help you think through the next step without leaving the Studio. AI features require a working internet connection and available service access.</p></article>
+</div><div class="steps" style="margin-top:22px"><div class="step"><b>CLIP</b><span>Choose footage you can use and identify the strongest moments.</span></div><div class="step"><b>CREATE</b><span>Shape the edit, captions, and creative direction in the Studio.</span></div><div class="step"><b>ASSIST</b><span>Ask Velocity AI for ideas and improvements as you work.</span></div><div class="step"><b>EXPORT</b><span>Review the result and render your finished video from a supported local source file.</span></div></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">The Velocity method</div><h2>Simple steps. Real progress.</h2><p>A practical loop for turning an idea into something you can share, learn from, and improve.</p></div><div class="workflow"><article class="card"><div class="num">STEP 01</div><h3>Imagine</h3><p>Start with a topic, story, or goal worth exploring.</p></article><article class="card"><div class="num">STEP 02</div><h3>Create</h3><p>Use the tools to shape the idea into a first version.</p></article><article class="card"><div class="num">STEP 03</div><h3>Refine</h3><p>Review the details, make adjustments, and learn from the process.</p></article><article class="card"><div class="num">STEP 04</div><h3>Move forward</h3><p>Export, share where appropriate, and take the next step.</p></article></div></div></section>
+<section id="updates"><div class="wrap">
+ <div class="section-head updates-intro"><div class="eyebrow">The roadmap</div><h2>What’s next for <span class="gradient">Velocity.</span></h2><p>A look at the improvements we’re working toward. Planned timing can shift as features are tested and prepared for release.</p></div>
+ <div class="roadmap-grid">
+  <article class="roadmap-panel">
+   <div class="tagline">UPCOMING · IN DEVELOPMENT</div>
+   <h3>Upcoming updates</h3>
+   <p>These are the next features being developed. Completed work is listed separately in the latest release notes below.</p>
+   <ul class="roadmap-list">
+    <li>Built-in AI focused strictly on clipping and automation</li>
+    <li>New UI designs and a more organized app structure</li>
+    <li>Redesigned animation style wheel with non-overlapping options and smooth drag-to-spin interaction</li>
+    <li>New tabs <strong>(Coming Soon)</strong></li>
+    <li>Further stability improvements and export testing</li>
+   </ul>
+   <div class="roadmap-note">More improvements may be added as development continues. We’re taking it slow and steady, with more updates planned for next month — or sooner.</div>
+  </article>
+  <article class="roadmap-panel">
+   <div class="tagline">FUTURE UPDATES · NO SET DATE</div>
+   <h3>In the works</h3>
+   <p>Ideas on the future roadmap. No release dates have been announced for these yet.</p>
+   <ul class="roadmap-list">
+    <li>True image-to-video motion generation for Automation, pending a supported video-generation service</li>
+    <li>Bug fixes and ongoing stability improvements</li>
+    <li>Smoother animations and transitions</li>
+    <li>Further logo and visual identity refinements</li>
+    <li>A separate Velocity AI app <strong>(50/50 — still under consideration)</strong></li>
+    <li>Launch of the official website</li>
+    <li>A new website URL</li>
+    <li>Automatic video posting, with user approval and platform support</li>
+   </ul>
+   <div class="roadmap-note">This list is a work in progress. More ideas and improvements will be announced as plans develop.</div>
+  </article>
+ </div>
+ <div class="roadmap-feedback"><strong>Your ideas help shape Velocity.</strong><br>We’ll be listening to feedback from our fans and community members when planning future updates. Share your suggestions and stay tuned for what’s next.</div>
+</div></section>
+
+
+<section id="release-history"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Completed releases</div><h2>What’s been <span class="gradient">released.</span></h2><p>Updates move here once they are completed and included in a published release.</p></div>
+ <div class="release-log">
+  <div class="tagline">LATEST PRODUCTION BUILD · 8 DECEMBER 2026</div>
+  <h3 style="font-size:25px;letter-spacing:-.045em;margin:12px 0 8px;color:#24262a">Velocity Studio — Velocity X update</h3>
+  <p class="release-empty" style="margin-bottom:18px">The latest Android release includes the updated launcher identity, Clipper playback and caption improvements, and Automation rendering reliability fixes.</p>
+  <ul class="roadmap-list">
+   <li><strong>New Velocity X launcher icon:</strong> detailed graphite V emblem, layered metallic bevels, engraved accents, and red X signature.</li>
+   <li><strong>YouTube preview:</strong> added playback through YouTube’s official embedded player instead of relying on scraped media streams.</li>
+   <li><strong>Clipper preview:</strong> corrected playback timing when previewing an exported clip.</li>
+   <li><strong>Caption handling:</strong> MP4/MOV attachment can generate a transcript when source captions are unavailable; removed fabricated captions based on video titles.</li>
+   <li><strong>Automation audio:</strong> hardened WAV voiceover processing and preserved encoded audio/video samples while the MP4 muxer starts.</li>
+   <li><strong>Scene movement:</strong> stronger eased camera pan and zoom across generated scenes.</li>
+  </ul>
+  <div class="actions" style="margin-top:20px">
+   <a class="btn primary" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases/download/velocity-latest/velocity-studio.apk" target="_blank" rel="noopener">Download latest Android APK ↗</a>
+   <a class="btn" href="https://github.com/dietherabellanosa5-star/velocity-studio/actions/runs/48036628234" target="_blank" rel="noopener">View build verification ↗</a>
+  </div>
+  <p class="release-empty" style="margin-top:16px">Note: Automation currently improves camera movement on generated scenes; full AI-generated character/object motion is still planned and is not included in this release.</p>
+ </div>
+</div></section>
+
+<section id="live-team"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">The team is moving</div><h2>Live <span class="gradient">development updates.</span></h2><p>Follow what we’re currently building, testing, and improving across Velocity Studio.</p></div>
+ <div class="live-team-grid">
+  <div class="live-feed">
+   <div class="live-feed-head"><h3>Team activity</h3><span class="live-status">LIVE FEED</span></div>
+   <div class="live-update-list" id="live-updates-list"><article class="live-update"><h4>Loading team updates…</h4><p>The latest progress will appear here.</p></article></div>
+   <div class="live-updated-note" id="live-updated-note">Updates sync from the Velocity project feed.</div>
+  </div>
+  <aside class="whop-panel">
+   <div class="eyebrow">Creator monetization</div>
+   <h3>Clipping can create value.</h3>
+   <p>Velocity’s team is exploring short-form clipping as a possible business model. Some paid clipping-reward programs are restricted to adults, so eligibility and payout rules must be checked before anyone participates.</p>
+   
+   <a class="btn primary" href="https://contentrewards.com/c/discover" target="_blank" rel="noopener">Open Whop Clipping ↗</a>
+   <div class="whop-note"><strong>Age and payout notice:</strong> Whop Content Rewards requires participants to be 18 or older. This link is informational; do not join or participate in paid rewards until you meet the program age requirements. Earnings are never guaranteed and depend on eligibility, approval, and campaign rules.</div>
+   
+  </aside>
+ </div>
+</div></section>
+
+<section id="story"><div class="wrap"><div class="section-head"><div class="eyebrow">The story behind the project</div><h2>Built from an idea — led with ambition.</h2><p>Velocity Studio began with a simple belief: creative technology should help people move from thinking about an idea to actually building it.</p></div><div class="founder"><div><div class="eyebrow">Founder & project lead</div><h3>Diether Abellanosa</h3><p>Founder of Velocity Studio and the person leading its direction — bringing together the product vision, creative goals, and the people helping shape the project. The aim is to keep building, keep learning, and make the platform more useful with every iteration.</p></div><div class="signature"><span class="scribble">Diether</span><small>Founder • Velocity Studio</small></div></div></div></section>
+<section id="team"><div class="wrap"><div class="section-head"><div class="eyebrow">The people behind Velocity</div><h2>Built with a team mindset.</h2><p>Different roles, shared effort. The project is shaped by the people who contribute ideas, support, and work along the way.</p></div><div class="team">
+<div class="person"><div class="avatar">D</div><strong>Diether Abellanosa</strong><span>Founder & Team Lead</span></div>
+<div class="person"><div class="avatar">M</div><strong>Morales</strong><span>Assistant</span></div>
+<div class="person"><div class="avatar">V</div><strong>Vergara</strong><span>Team Member</span></div>
+<div class="person"><div class="avatar">K</div><strong>Kedfee</strong><span>Team Member</span></div>
+<div class="person"><div class="avatar">R</div><strong>Rendon</strong><span>Team Member</span></div>
+<div class="person"><div class="avatar">K</div><strong>Kyle</strong><span>Team Member</span></div>
+<div class="person"><div class="avatar">D</div><strong>Diego</strong><span>Team Member</span></div>
+</div></div></section>
+<section id="download"><div class="wrap"><div class="download-panel"><div class="download-content"><div class="eyebrow">Velocity Studio for Android</div><h2>Make room for your next big idea.</h2><p>Get the newest successfully published Android build. The download button below always points to the latest Velocity Studio release. The app opens into a short animated launch sequence and keeps local preview accessible when cloud connectivity is unavailable.</p><div class="download-meta"><span class="meta-chip">ANDROID APK</span><span class="meta-chip">OFFICIAL RELEASE</span><span class="meta-chip">FREE TO DOWNLOAD</span></div><div class="download-actions"><a class="btn primary" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases/latest/download/velocity-studio.apk">⬇ Download Velocity Studio <span>↗</span></a><a class="btn" href="https://github.com/dietherabellanosa5-star/velocity-studio/releases">View release details</a></div><p class="fineprint">This link is kept in sync with the latest published APK. Android may ask you to approve installation from your browser. Only install builds from the official project release page. Some features require an internet connection.</p></div></div></div></section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span class="footer-brand">VELOCITY STUDIO</span><span>© <span id="year"></span> Velocity Studio. Keep moving forward.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Shared live development feed (website + Velocity Android app)
+(async function loadVelocityLiveUpdates(){
+ const list=document.getElementById('live-updates-list');
+ const note=document.getElementById('live-updated-note');
+ if(!list)return;
+ const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ try{
+  const response=await fetch('./live-updates.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Feed unavailable');
+  const data=await response.json();
+  const updates=Array.isArray(data.updates)?data.updates:[];
+  if(!updates.length){list.innerHTML='<article class="live-update"><h4>No updates yet</h4><p>Check back soon.</p></article>';return;}
+  list.innerHTML=updates.map(item=>'<article class="live-update"><div class="live-update-top"><span class="live-update-tag">'+escapeHtml(item.status)+'</span><span class="live-update-date">'+escapeHtml(item.date)+'</span></div><h4>'+escapeHtml(item.title)+'</h4><p>'+escapeHtml(item.description)+'</p></article>').join('');
+  if(note)note.textContent='Last feed update: '+escapeHtml(data.last_updated||'recently')+' · Refresh the page to check again.';
+ }catch(e){
+  list.innerHTML='<article class="live-update"><h4>Updates are temporarily unavailable</h4><p>Please refresh the page in a moment.</p></article>';
+ }
+})();
+
+const motionItems=document.querySelectorAll('.section-head,.card,.step,.founder,.person,.download-panel,.academy-box');
+motionItems.forEach((item)=>item.classList.add('reveal'));
+if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}});
+ },{threshold:.12,rootMargin:'0px 0px -28px 0px'});
+ motionItems.forEach((item)=>observer.observe(item));
+}else{motionItems.forEach((item)=>item.classList.add('is-visible'))}
+</script>
+</body>
+<!-- Velocity X release notes refresh: 2026-12-08 -->
+</html>
