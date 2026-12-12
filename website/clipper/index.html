@@ -255,6 +255,76 @@ input,textarea,select{border-color:#383d43!important}
  .clip-now-bar>span{font-size:8px!important}
  .clip-now-bar strong{font-size:18px!important}
 }
+
+/* Phone-first fit and overflow hardening */
+html{width:100%;min-width:0;overflow-x:clip;scroll-padding-top:130px}
+body{width:100%;min-width:0;overflow-x:clip}
+.app,.velocity-welcome,.layout,main{min-width:0;max-width:100%}
+img,video,canvas,iframe,svg{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+:focus-visible{outline:2px solid #ff8179;outline-offset:3px}
+@supports(height:100dvh){.velocity-welcome{min-height:100dvh}.app{min-height:100dvh}}
+.velocity-welcome{padding-bottom:env(safe-area-inset-bottom)}
+.clip-now-bar{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+main{padding-bottom:max(46px,env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ html,body{overscroll-behavior-x:none}
+ .app{width:100%;overflow-x:clip}
+ .top{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .brand{min-width:0;white-space:nowrap}
+ .brand>span:last-child{overflow:hidden;text-overflow:ellipsis}
+ .product-toolbar{width:100%;min-width:0;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));gap:7px}
+ .product-tool,.product-create{flex:0 0 auto}
+ .product-status{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .product-avatar{flex:0 0 32px}
+ .main-drawer{padding-top:max(17px,env(safe-area-inset-top));padding-bottom:max(17px,env(safe-area-inset-bottom))}
+ main{width:100%;padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}
+ .heading,.heading>div,.sourcebar,.sourcebar>*{min-width:0;max-width:100%}
+ .heading h1{overflow-wrap:anywhere}
+ .sourcebar,.card,.workspace-page .workspace-card{width:100%;min-width:0}
+ .workgrid,.workspace-page .workspace-two-col,.ugc-grid,.caption-layout,.sidecol{grid-template-columns:minmax(0,1fr)!important;min-width:0}
+ .workspace-page,.workspace-page>*{min-width:0;max-width:100%}
+ .workspace-page .workspace-card{padding:clamp(13px,4vw,20px)}
+ .workspace-page .workspace-two-col{gap:13px}
+ .urlbox{min-width:0;width:100%}
+ .urlbox input{min-width:0;width:100%}
+ .caption-row{grid-template-columns:54px 54px minmax(0,1fr) 30px;min-width:0}
+ .caption-row>*{min-width:0}
+ table{display:block;max-width:100%;overflow-x:auto}
+ pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+ .clip-now-bar{position:sticky;bottom:0;z-index:20}
+}
+@media(max-width:420px){
+ .top{gap:6px}
+ .brand{gap:7px}
+ .brand .mark{width:31px;height:31px;font-size:18px}
+ .brand>span:last-child{font-size:10px;letter-spacing:.11em}
+ .product-toolbar{gap:5px}
+ .product-tool{min-width:36px;width:36px;padding:0}
+ .product-status{display:none}
+ .product-tool-spacer{flex:1}
+ .product-create{width:40px;padding:0;justify-content:center}
+ .product-create span{font-size:19px}
+ main{padding-top:18px}
+ .heading h1{font-size:clamp(30px,9vw,36px)}
+ .sourcebar{padding:14px 12px}
+ .workspace-page .workspace-card,.card{border-radius:16px}
+ .caption-row{grid-template-columns:48px 48px minmax(0,1fr) 28px;gap:4px}
+ .welcome-hero h1{font-size:clamp(42px,12vw,53px)}
+ .welcome-top{padding-left:14px;padding-right:14px}
+ .welcome-top-note{max-width:105px;text-align:right;line-height:1.4}
+}
+@media(max-width:350px){
+ .brand>span:last-child{font-size:9px;letter-spacing:.07em}
+ .drawer-trigger{width:32px}
+ .product-toolbar{padding-left:8px;padding-right:8px}
+ .product-tool,.product-create{width:36px;min-width:36px}
+ main{padding-left:10px;padding-right:10px}
+ .caption-row{grid-template-columns:43px 43px minmax(0,1fr) 26px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style></head>
 <body><section class="velocity-welcome" id="velocityWelcome" aria-label="Welcome to Velocity Cut">
 <header class="welcome-top"><a class="welcome-brand" href="#welcomeTop"><span class="welcome-mark">V<span>×</span></span><span>VELOCITY <i>CUT</i></span></a><span class="welcome-top-note">THE CREATOR WORKSPACE</span></header>
