@@ -70,6 +70,13 @@ footer{padding:25px 0;border-top:1px solid var(--line);font-size:9px;color:#858b
 @media(max-width:680px){.moby-robot{transform:translate(69px,-40%) scale(.68)}.moby-caption{top:calc(51% + 72px);transform:translateX(69px);font-size:6px}.moby-label{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.moby-robot,.moby-eye{animation:none}}
 
+
+/* Scroll-linked Moby flight sequence */
+.moby-robot.moby-flight{position:fixed!important;left:0!important;top:0!important;z-index:60;width:112px;height:174px;pointer-events:none;will-change:transform;animation:moby-hover 3.8s ease-in-out infinite;filter:drop-shadow(0 20px 18px #0006)}
+.moby-robot.moby-flight:after{content:"";position:absolute;z-index:-1;left:48%;top:46%;width:145px;height:2px;transform:translateX(-100%) rotate(-16deg);transform-origin:right center;background:linear-gradient(90deg,transparent,#d94b4666,#f0f2ed);filter:blur(2px);opacity:.8}
+.moby-caption.moby-flight-caption{position:fixed!important;left:0!important;top:0!important;z-index:61;pointer-events:none;padding:6px 9px;border:1px solid #ffffff35;border-radius:5px;background:#151a1ceF;color:#f4f5f1;font:7px ui-monospace,monospace;letter-spacing:.12em;box-shadow:0 7px 20px #0004;will-change:transform;white-space:nowrap}
+@media(max-width:680px){.moby-robot.moby-flight{transform-origin:center;width:112px;height:174px}.moby-robot.moby-flight:after{width:95px}.moby-caption.moby-flight-caption{font-size:6px;padding:5px 7px}}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top"><span class="logo">V</span><span>VELOCITY <em>STUDIO</em></span></a><nav class="links" aria-label="Main navigation"><a href="#products">Products</a><a href="#ecosystem">Ecosystem</a><a href="#updates">Updates</a><a href="#team">Team</a><a class="nav-btn" href="#download">Get Velocity X ↗</a></nav></div></header>
@@ -92,6 +99,48 @@ footer{padding:25px 0;border-top:1px solid var(--line);font-size:9px;color:#858b
 </main><footer><div class="wrap foot"><strong>VELOCITY <em>STUDIO</em></strong><span>© <span id="year"></span> Velocity. Creative tools, built to move.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js';
+
+/* Moby travels through the page on a scroll-controlled flight path */
+(()=>{
+ const moby=document.querySelector('.moby-robot');
+ const caption=document.querySelector('.moby-caption');
+ if(!moby||!caption)return;
+ document.body.append(moby,caption);
+ moby.classList.add('moby-flight');
+ caption.classList.add('moby-flight-caption');
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ let queued=false;
+ function updateMoby(){
+  queued=false;
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const p=clamp(scrollY/max,0,1),w=innerWidth,h=innerHeight;
+  const mobile=w<681;
+  const size=mobile?.56:.88;
+  const points=[
+   [.78,.29], [.82,.43], [.67,.59], [.27,.68], [.16,.47], [.42,.29], [.76,.38]
+  ];
+  const scaled=p*(points.length-1),i=Math.min(points.length-2,Math.floor(scaled)),t=scaled-i;
+  const smooth=t*t*(3-2*t),a=points[i],b=points[i+1];
+  const x=(a[0]+(b[0]-a[0])*smooth)*w;
+  const y=(a[1]+(b[1]-a[1])*smooth)*h;
+  const angle=Math.atan2((b[1]-a[1])*h,(b[0]-a[0])*w)*180/Math.PI;
+  const bob=Math.sin(p*Math.PI*12)*5;
+  const scale=size*(.92+.12*Math.sin(p*Math.PI));
+  moby.style.transform='translate3d('+x+'px,'+(y+bob)+'px,0) translate(-50%,-50%) rotate('+clamp(angle,-24,24)+'deg) scale('+scale+')';
+  moby.style.opacity=String(p<.015?1:(p>.985?.72:1));
+  const cx=clamp(x+(mobile?-42:66),8,w-(mobile?150:190));
+  const cy=clamp(y+(mobile?68:82),8,h-35);
+  caption.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
+  caption.textContent=p<.08?'MOBY / READY TO ASSIST':p>.88?'MOBY / END OF FLIGHT PATH':'MOBY / FOLLOWING YOUR WORKFLOW';
+ }
+ function requestUpdate(){if(!queued){queued=true;requestAnimationFrame(updateMoby)}}
+ addEventListener('scroll',requestUpdate,{passive:true});
+ addEventListener('resize',requestUpdate,{passive:true});
+ addEventListener('load',requestUpdate,{once:true});
+ if('ResizeObserver' in window)new ResizeObserver(requestUpdate).observe(document.body);
+ updateMoby();
+})();
+
 const canvas=document.getElementById('velocity-3d'),host=document.getElementById('velocity-scene');
 if(canvas&&host){
  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
