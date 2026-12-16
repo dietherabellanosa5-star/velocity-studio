@@ -23,12 +23,51 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:#858b8f;font-size:1
 @media(max-width:900px){.nav-links{gap:13px}.hero{gap:28px}.hero-art{min-height:340px}.art-track{height:95px}.team-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.wrap{width:min(100% - 30px,var(--max))}.nav{height:65px}.nav-links a:not(.nav-cta){display:none}.brand{font-size:11px}.brand-mark{width:34px;height:34px}.hero{padding:60px 0 48px;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(46px,13vw,66px)}.lead{font-size:14px}.hero-art{min-height:300px}.art-panel{inset:62px 15px 15px;padding:15px}.art-track{height:90px}.section{padding:56px 0}.section-head{display:block}.section-head p{margin-top:12px}.product-grid,.updates,.values{grid-template-columns:1fr}.product-card{min-height:210px}.comparison-wrap{overflow-x:auto}.comparison{min-width:590px}.team-grid{grid-template-columns:repeat(2,1fr)}.download-panel{padding:25px;display:block}.download-panel .button{margin-top:18px}.footer-row{display:block}.footer-row span{display:block;margin:5px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Interactive 3D brand scene */
+.hero{grid-template-columns:1fr 1.02fr;gap:42px;min-height:650px}
+.hero-copy{position:relative;z-index:2}
+.hero-interaction-hint{display:flex;align-items:center;gap:9px;margin-top:30px;font:9px ui-monospace,monospace;letter-spacing:.13em;color:#888e91}
+.interaction-dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #c9363618}
+.scene-wrap{--rx:-8deg;--ry:14deg;min-height:480px;perspective:1100px;transform-style:preserve-3d;background:radial-gradient(ellipse at 50% 48%,#fff 0%,#eeefeb 50%,#e3e4df 100%);border:1px solid #d9dad5;overflow:hidden;isolation:isolate;touch-action:pan-y;cursor:grab}
+.scene-wrap:active{cursor:grabbing}
+.scene-grid{position:absolute;inset:0;opacity:.38;background-image:linear-gradient(#aeb3ae55 1px,transparent 1px),linear-gradient(90deg,#aeb3ae55 1px,transparent 1px);background-size:34px 34px;transform:perspective(600px) rotateX(62deg) scale(1.8) translateY(32%);transform-origin:center bottom;mask-image:linear-gradient(transparent,#000 35%,#000 85%,transparent)}
+.scene-label{position:absolute;z-index:8;left:23px;right:23px;display:flex;justify-content:space-between;font:9px ui-monospace,monospace;letter-spacing:.12em;color:#7a8082}
+.scene-label-top{top:22px}
+.scene-caption{position:absolute;z-index:8;left:23px;right:23px;bottom:20px;display:flex;justify-content:space-between;gap:10px;font:8px ui-monospace,monospace;letter-spacing:.1em;color:#737a7d}
+.scene-core{position:absolute;z-index:4;left:50%;top:49%;width:142px;height:142px;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s ease-out;filter:drop-shadow(22px 28px 16px #252a2d24)}
+.core-face{position:absolute;inset:0;border:1px solid #ffffffa8;background:linear-gradient(145deg,#42474a,#1f2326 60%,#111416);backface-visibility:hidden}
+.core-front{display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateZ(24px);box-shadow:inset 0 0 35px #ffffff0b}
+.core-front:after{content:"";position:absolute;inset:8px;border:1px solid #ffffff20}
+.core-v{font:900 91px/.9 Arial,sans-serif;letter-spacing:-.12em;color:#f8f8f5;text-shadow:0 5px 12px #0008}
+.core-x{position:absolute;top:26px;right:27px;font-size:17px;font-weight:800;color:#df5550}
+.core-front small{font:8px ui-monospace,monospace;letter-spacing:.23em;color:#aeb4b6;margin-top:7px}
+.core-side{width:48px;left:auto;right:-24px;transform:rotateY(90deg);transform-origin:left;background:linear-gradient(90deg,#171a1c,#4b5052)}
+.core-top{height:48px;bottom:auto;transform:rotateX(90deg);transform-origin:top;background:linear-gradient(#666c6e,#292d2f)}
+.scene-orbit{position:absolute;left:50%;top:49%;border:1px solid #9da3a0a0;border-radius:50%;transform-style:preserve-3d;pointer-events:none}
+.orbit-one{width:340px;height:160px;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-20deg)}
+.orbit-two{width:270px;height:300px;transform:translate(-50%,-50%) rotateX(70deg) rotateZ(55deg);border-color:#c9363670}
+.orbit-one:after,.orbit-two:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red);top:50%;left:-4px;box-shadow:0 0 0 5px #c9363618}
+.scene-node{position:absolute;z-index:6;width:112px;min-height:82px;padding:11px 10px;background:#ffffffed;border:1px solid #d8dad5;border-radius:9px;box-shadow:0 13px 28px #20232617;display:flex;flex-direction:column;gap:3px;transition:transform .2s,border-color .2s,box-shadow .2s;backdrop-filter:blur(8px)}
+.scene-node:hover,.scene-node:focus-visible{border-color:var(--red);box-shadow:0 16px 34px #20232625;transform:translateY(-5px) scale(1.035);outline:none}
+.scene-node b{width:25px;height:25px;border-radius:6px;display:grid;place-items:center;background:#25292b;color:#fff;font-size:13px;position:relative}
+.scene-node b:after{content:"";position:absolute;width:5px;height:5px;right:3px;top:3px;background:var(--red);border-radius:1px}
+.scene-node span{font-size:8px;font-weight:850;letter-spacing:.06em;color:#262a2d}
+.scene-node small{font:7px ui-monospace,monospace;color:#81878a;letter-spacing:.06em}
+.node-x{left:8%;top:24%}.node-cut{right:7%;top:25%}.node-lite{left:8%;bottom:21%}.node-xt{right:7%;bottom:20%}
+.scene-base{position:absolute;width:310px;height:76px;left:50%;top:67%;transform:translateX(-50%) rotateX(68deg);border-radius:50%;background:linear-gradient(90deg,#c9cbc5,#fdfdfb,#bfc2bc);border:1px solid #aeb2ac;box-shadow:0 28px 25px #252a2d18}
+.scene-reset{position:absolute;z-index:9;right:18px;top:48px;border:1px solid #d4d6d1;background:#ffffffd9;border-radius:5px;padding:7px 9px;font:8px ui-monospace,monospace;letter-spacing:.07em;color:#60676a;cursor:pointer}
+.scene-reset:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:900px){.hero{min-height:unset;grid-template-columns:1fr 1fr;gap:22px}.scene-wrap{min-height:420px}.scene-node{width:99px}.node-x,.node-lite{left:4%}.node-cut,.node-xt{right:4%}.scene-core{width:120px;height:120px}.core-v{font-size:76px}.scene-orbit{transform-origin:center}}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding:54px 0 42px;gap:24px}.hero-copy{max-width:590px}.hero-interaction-hint{margin-top:20px}.scene-wrap{min-height:390px}.scene-label{left:13px;right:13px;font-size:7px}.scene-caption{left:13px;right:13px;bottom:13px;font-size:6px}.scene-node{width:93px;min-height:72px;padding:8px}.node-x{left:4%;top:22%}.node-cut{right:4%;top:22%}.node-lite{left:4%;bottom:19%}.node-xt{right:4%;bottom:19%}.scene-core{width:112px;height:112px}.core-v{font-size:70px}.core-front small{font-size:6px}.scene-orbit.orbit-one{width:285px;height:130px}.scene-orbit.orbit-two{width:220px;height:260px}.scene-base{width:250px;top:68%}.scene-reset{top:43px;right:12px}}
+@media(prefers-reduced-motion:reduce){.scene-core,.scene-node{transition:none!important}}
+
 </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="#top"><span class="brand-mark">V</span><span>VELOCITY <em>STUDIO</em></span></a><nav class="nav-links" aria-label="Main navigation"><a href="#products">Products</a><a href="#difference">Compare</a><a href="#updates">Updates</a><a href="#team">Team</a><a class="nav-cta" href="#download">Get Velocity X</a></nav></div></header>
 <main id="top">
-<section class="wrap hero"><div><div class="eyebrow">A CREATIVE TECHNOLOGY COMPANY</div><h1>Make ideas.<br><span>Move them forward.</span></h1><p class="lead">Velocity builds practical tools for creators—from focused video editing and clipping to AI-assisted production. Clear workflows, purposeful features, and room to grow.</p><div class="actions"><a class="button button-primary" href="#products">Explore the products <span>↗</span></a><a class="button button-light" href="#story">Our approach</a></div><p class="hero-note">One ecosystem. Distinct tools. Built around the work.</p></div><div class="hero-art" aria-label="Abstract Velocity editing workspace illustration"><div class="art-top"><span>VELOCITY / CREATIVE SYSTEMS</span><span>V — 01</span></div><div class="art-panel"><div class="art-panel-head"><span>PROJECT / WORKSPACE</span><span class="art-mark">V</span></div><div class="art-track"></div><div class="art-timeline"><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:26px"></i><i style="--h:17px"></i><i style="--h:24px"></i><i style="--h:14px"></i><i style="--h:21px"></i><i style="--h:28px"></i><i style="--h:15px"></i><i style="--h:23px"></i></div><div class="art-footer"><span>EDIT / REVIEW / EXPORT</span><span>00:08:24</span></div></div><div class="art-chip">TOOLS FOR THE CREATIVE PROCESS</div></div></section>
+<section class="wrap hero"><div class="hero-copy"><div class="eyebrow">A CREATIVE TECHNOLOGY COMPANY</div><h1>Make ideas.<br><span>Move them forward.</span></h1><p class="lead">A connected family of creative tools for editing, clipping, automation, and AI-assisted production. Designed around real workflows—not noise.</p><div class="actions"><a class="button button-primary" href="#products">Explore the ecosystem <span>↗</span></a><a class="button button-light" href="#story">How we build</a></div><p class="hero-note">One ecosystem. Distinct tools. Built around the work.</p><div class="hero-interaction-hint"><span class="interaction-dot"></span> DRAG THE SCENE · MOVE YOUR POINTER</div></div><div class="hero-art scene-wrap" id="velocity-scene" aria-label="Interactive three-dimensional Velocity product scene"><div class="scene-label scene-label-top"><span>VELOCITY / CREATIVE SYSTEMS</span><span>INTERACTIVE 3D</span></div><div class="scene-grid"></div><div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div><div class="scene-core"><div class="core-face core-front"><span class="core-v">V</span><span class="core-x">×</span><small>VELOCITY</small></div><div class="core-face core-side"></div><div class="core-face core-top"></div></div><a class="scene-node node-x" href="./velocity-x/" aria-label="Explore Velocity X"><b>V</b><span>VELOCITY X</span><small>FULL STUDIO</small></a><a class="scene-node node-cut" href="./clipper/" aria-label="Explore Velocity Cut"><b>C</b><span>VELOCITY CUT</span><small>VIDEO CLIPPING</small></a><a class="scene-node node-lite" href="./velocity-lite/" aria-label="Explore Velocity Lite"><b>V</b><span>VELOCITY LITE</span><small>LIGHT EDITION</small></a><a class="scene-node node-xt" href="./xtension/" aria-label="Explore Xtension"><b>X</b><span>XTENSION</span><small>AI PRODUCTION</small></a><div class="scene-base"></div><div class="scene-caption"><span>01 / PRODUCT ECOSYSTEM</span><span>SELECT A PRODUCT TO EXPLORE ↗</span></div><button class="scene-reset" id="scene-reset" type="button" aria-label="Reset 3D scene">↺ RESET VIEW</button></div></section>
 <div class="proof"><div class="wrap proof-row"><span><b>01</b> VIDEO TOOLS</span><span><b>02</b> CREATOR WORKFLOWS</span><span><b>03</b> AI-ASSISTED PRODUCTION</span><span><b>04</b> LEARN BY BUILDING</span></div></div>
 <section class="section" id="products"><div class="wrap"><div class="section-head"><div><div class="eyebrow">THE VELOCITY ECOSYSTEM</div><h2>Four products. Four clear jobs.</h2></div><p>Choose the tool that fits the work. Each product has its own purpose, interface, and release track.</p></div>
 <div class="product-grid">
@@ -46,6 +85,18 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:#858b8f;font-size:1
 <footer><div class="wrap footer-row"><span class="footer-brand">VELOCITY <span>STUDIO</span></span><span>© <span id="year"></span> Velocity. Built to move ideas forward.</span><span><a href="https://github.com/dietherabellanosa5-star/velocity-studio">GitHub ↗</a></span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const scene=document.getElementById('velocity-scene');
+if(scene&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const core=scene.querySelector('.scene-core');let drag=false,lastX=0,lastY=0,rx=-8,ry=14,targetX=rx,targetY=ry;
+ const paint=()=>{rx+=(targetX-rx)*.12;ry+=(targetY-ry)*.12;core.style.transform='translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg)';requestAnimationFrame(paint)};paint();
+ const point=(x,y)=>{const r=scene.getBoundingClientRect();const px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;targetY=14+px*25;targetX=-8-py*19};
+ scene.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;drag=true;lastX=e.clientX;lastY=e.clientY;scene.setPointerCapture(e.pointerId)});
+ scene.addEventListener('pointermove',e=>{if(drag){targetY+=(e.clientX-lastX)*.42;targetX-=(e.clientY-lastY)*.35;lastX=e.clientX;lastY=e.clientY}else if(e.pointerType==='mouse')point(e.clientX,e.clientY)});
+ const stop=()=>{drag=false};scene.addEventListener('pointerup',stop);scene.addEventListener('pointercancel',stop);scene.addEventListener('pointerleave',()=>{if(!drag){targetX=-8;targetY=14}});
+ const reset=document.getElementById('scene-reset');if(reset)reset.addEventListener('click',()=>{targetX=-8;targetY=14});
+}
+
 (async()=>{const list=document.getElementById('live-updates-list'),note=document.getElementById('live-updated-note');if(!list)return;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));try{const r=await fetch('./live-updates.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json(),items=Array.isArray(d.updates)?d.updates:[];list.innerHTML=items.length?items.slice(0,4).map(x=>'<article class="live-item"><small>'+esc(x.status)+' · '+esc(x.date)+'</small><h4>'+esc(x.title)+'</h4><p>'+esc(x.description)+'</p></article>').join(''):'<div class="live-item"><h4>No updates published yet</h4><p>Check back when the next project update is available.</p></div>';if(note)note.textContent='Last updated: '+esc(d.last_updated||'recently');}catch{list.innerHTML='<div class="live-item"><h4>Project feed temporarily unavailable</h4><p>Release information remains available on GitHub.</p></div>';}})();
 </script>
 </body></html>
