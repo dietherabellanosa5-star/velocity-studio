@@ -82,6 +82,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -119,13 +120,15 @@ import com.example.ui.theme.SurfaceContainerHigh
 import java.io.File
 import java.util.Locale
 
+// Shared clip analysis pipeline; UGC mode applies creator-specific editing instructions.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ClipperScreen(
     viewModel: ClipperViewModel,
     isGuest: Boolean,
     onRequireSignIn: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    ugcMode: Boolean = false
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -169,25 +172,100 @@ fun ClipperScreen(
             contentPadding = PaddingValues(horizontal = if (compactLayout) 12.dp else 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Header Card
+            // Editorial editing workspace header
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = stringResource(R.string.clipper_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = CrispWhite
-                    )
-                    Text(
-                        text = stringResource(R.string.clipper_subtitle),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = CoolMutedGray
-                    )
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F5)),
+                    border = BorderStroke(1.dp, CrispBorder),
+                    shape = RoundedCornerShape(22.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 19.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("VELOCITY / EDIT", style = MaterialTheme.typography.labelSmall, color = ElectricLightBlue, fontWeight = FontWeight.Bold)
+                            Surface(color = Color.White, shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, CrispBorder)) {
+                                Text("02  ·  POST-PRODUCTION", modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall, color = CoolMutedGray)
+                            }
+                        }
+                        Text(
+                            text = if (ugcMode) "UGC Auto Editor" else stringResource(R.string.clipper_title),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = CrispWhite
+                        )
+                        Text(
+                            text = if (ugcMode) {
+                                "Turn product demos, testimonials and creator footage into polished short-form edits."
+                            } else {
+                                stringResource(R.string.clipper_subtitle)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = CoolMutedGray
+                        )
+                    }
+                }
+            }
+
+            if (ugcMode) item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
+                    border = BorderStroke(1.dp, CrispBorder),
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text("CHOOSE YOUR UGC EDIT", style = MaterialTheme.typography.labelLarge, color = CrispWhite)
+                        Text(
+                            "Choose the outcome you want. AI will look for the strongest moments and prepare a captioned cut.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = CoolMutedGray
+                        )
+                        val ugcPresets = listOf(
+                            "Motivational" to "Create a high-energy motivational UGC edit. Prioritize the strongest empowering lines, confident delivery, emotional lift, punchy hook, and a memorable closing statement.",
+                            "Encouraging" to "Create an uplifting encouraging creator edit. Prioritize reassuring lines, positive energy, authentic emotion, clear pacing, and an inspiring final beat.",
+                            "Product Demo" to "Create a persuasive but honest product-demo edit. Prioritize the product reveal, real use, clear benefits, proof shown on camera, and a concise call to action. Do not invent product claims.",
+                            "Testimonial" to "Create an authentic customer testimonial edit. Prioritize the customer's problem, personal experience, specific results they actually state, and a natural recommendation.",
+                            "Unboxing" to "Create an energetic unboxing edit. Prioritize the package reveal, first reactions, product details, close-up moments, and genuine excitement.",
+                            "Problem → Solution" to "Create a clear problem-to-solution UGC edit. Establish the problem quickly, show the product or process solving it, and end with the practical takeaway.",
+                            "Before & After" to "Create a before-and-after UGC edit. Prioritize clear comparison moments and only use changes that are actually visible or stated in the source.",
+                            "Storytelling" to "Create a creator-style storytelling edit with a strong opening hook, natural pacing, expressive reactions, escalation, and a satisfying payoff."
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            ugcPresets.forEach { (label, instruction) ->
+                                val selected = state.clipPreference == instruction
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { viewModel.onClipPreferenceChanged(instruction) },
+                                    label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = DeepCyanContainer,
+                                        selectedLabelColor = IceBlue,
+                                        containerColor = SurfaceContainerHigh,
+                                        labelColor = CoolMutedGray
+                                    ),
+                                    border = BorderStroke(1.dp, if (selected) ElectricLightBlue else CrispBorder)
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
             item {
                 ProcessingQueuePanel(
-                    title = "CLIPPER PROCESSING QUEUE",
+                    title = if (ugcMode) "UGC EDITING QUEUE" else "CLIPPER PROCESSING QUEUE",
                     active = state.isProcessing || state.isExporting,
                     detail = if (state.isExporting) "Exporting your selected clip…" else state.pipelineStepLabel
                 )
@@ -221,7 +299,7 @@ fun ClipperScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Paste a YouTube, TikTok, Instagram, or direct MP4/MOV link",
+                                    text = if (ugcMode) "Add your UGC video source" else "Paste a YouTube, TikTok, Instagram, or direct MP4/MOV link",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = CrispWhite
                                 )
@@ -288,9 +366,14 @@ fun ClipperScreen(
 
                         // AI discovery preferences: this only changes clip analysis instructions.
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("AI CLIP GOAL", style = MaterialTheme.typography.labelLarge, color = CrispWhite)
-                            Text("Tell the AI what kind of moments to look for.", style = MaterialTheme.typography.bodySmall, color = CoolMutedGray)
-                            val clipModes = listOf(
+                            Text(if (ugcMode) "EDIT INSTRUCTIONS" else "AI CLIP GOAL", style = MaterialTheme.typography.labelLarge, color = CrispWhite)
+                            Text(
+                                if (ugcMode) "Fine-tune what the editor should prioritize in your footage."
+                                else "Tell the AI what kind of moments to look for.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = CoolMutedGray
+                            )
+                            val clipModes = if (ugcMode) emptyList() else listOf(
                                 "Find the most hilarious moments",
                                 "Find the most surprising reactions",
                                 "Find the strongest hooks for short-form videos",
@@ -317,8 +400,8 @@ fun ClipperScreen(
                             OutlinedTextField(
                                 value = state.clipPreference,
                                 onValueChange = viewModel::onClipPreferenceChanged,
-                                label = { Text("Custom clipping instructions") },
-                                placeholder = { Text("Example: make a top 5 funniest clips of the guest") },
+                                label = { Text(if (ugcMode) "Custom UGC edit instructions" else "Custom clipping instructions") },
+                                placeholder = { Text(if (ugcMode) "Example: keep the natural creator tone, highlight the product demo, add clean punchy captions" else "Example: make a top 5 funniest clips of the guest") },
                                 minLines = 2,
                                 maxLines = 3,
                                 colors = OutlinedTextFieldDefaults.colors(
