@@ -523,13 +523,74 @@ function renderClips(){let root=$('clips');$('clipCount').textContent=clips.leng
  root.querySelectorAll('[data-export]').forEach(b=>b.onclick=async()=>{let c=clips[+b.dataset.export];start=c.start;end=c.end;update();await exportClip()});
  renderTopFive();
 }
-$('analyze').onclick=async()=>{if(!file)return;if(processing)return toast('Another video task is still running. Wait for it to finish.');processing=true;let btn=$('analyze');btn.disabled=true;$('progress').style.display='block';$('progressFill').style.width='3%';try{let engine=await getEngine();status('Extracting a low-size audio signal…');let ext=(file.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'').toLowerCase();await engine.writeFile('source.'+ext,new Uint8Array(await file.arrayBuffer()));await engine.exec(['-y','-i','source.'+ext,'-vn','-ac','1','-ar','8000','-f','u8','activity.raw']);status('Scanning audio activity for candidate moments…');let raw=await engine.readFile('activity.raw');let data=raw instanceof Uint8Array?raw:new Uint8Array(raw);const sampleRate=8000,windowSize=4000,hop=2000,energy=[];for(let i=0;i+windowSize<data.length;i+=hop){let sum=0;for(let j=0;j<windowSize;j+=4){let x=(data[i+j]-128)/128;sum+=x*x}energy.push({t:i/sampleRate,e:Math.sqrt(sum/(windowSize/4))})}if(!energy.length)throw Error('No audio track was found.');let len=Number($('clipLength').value),count=Number($('clipNumber').value),candidates=[];let maxE=Math.max(...energy.map(x=>x.e))||1;const stride=Math.max(1,Math.floor(len/(hop/sampleRate)));for(let i=0;i<energy.length;i+=Math.max(1,Math.floor(stride/3))){let t=energy[i].t,st=Math.max(0,Math.min(duration-len,t-len/2)),en=Math.min(duration,st+len);if(en-st<len*.45)continue;let a=Math.floor(st/(hop/sampleRate)),z=Math.min(energy.length,Math.floor(en/(hop/sampleRate))),sum=0,n=0,peak=0;for(let j=a;j<z;j++){sum+=energy[j].e;n++;peak=Math.max(peak,energy[j].e)}let avg=n?sum/n:0;const avgRatio=avg/maxE,peakRatio=peak/maxE,goal=$('clipGoal').value;let score=goal==='energy'?peakRatio*100:goal==='speech'?avgRatio*100:goal==='quiet'?(1-avgRatio)*100:(avgRatio*.7+peakRatio*.3)*100;score=Math.round(Math.max(0,Math.min(100,score)));candidates.push({start:st,end:en,score,avgRatio,peakRatio,reason:goal==='energy'?'Peak audio activity · review the moment':goal==='speech'?'Sustained audio activity · review the moment':goal==='quiet'?'Lower audio activity · review the moment':'Balanced audio activity · review the moment'})}if($('activity').checked)candidates.sort((a,b)=>b.score-a.score);else candidates.sort((a,b)=>a.start-b.start);clips=[];for(let c of candidates){if(clips.every(x=>Math.abs(x.start-c.start)>len*.65)){clips.push(c);if(clips.length>=count)break}}clips.sort((a,b)=>a.start-b.start);renderClips();$('progressFill').style.width='100%';status(clips.length?'Analysis complete. Suggestions are ranked by audio activity, not meaning.':'No suitable audio activity windows found.');if(!clips.length)toast('No candidate moments found in this audio.');}catch(e){console.error(e);status('Analysis could not finish: '+(e.message||'unsupported media or low device memory'));toast('Automation failed. Try a smaller MP4 with audio.')}finally{processing=false;btn.disabled=false}};
-function videoOutputArgs(inputName,outputName,from,to){const args=['-y','-ss',String(from),'-i',inputName,'-t',String(to-from),'-map','0:v:0'];if($('audio').checked)args.push('-map','0:a?');else args.push('-an');const aspect=$('aspect').value;if(aspect!=='original'){const vf=aspect==='9:16'?'scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280':aspect==='1:1'?'scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080':'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720';args.push('-vf',vf)}args.push('-c:v','libx264','-preset','ultrafast','-crf',$('quality').value);if($('audio').checked)args.push('-c:a','aac');args.push('-movflags','+faststart',outputName);return args}
+$('analyze').onclick=async()=>{if(!file)return;if(processing)return toast('Another video task is still running. Wait for it to finish.');processing=true;let btn=$('analyze');btn.disabled=true;$('progress').style.display='block';$('progressFill').style.width='3%';try{let engine=await getEngine();status('Extracting a low-size audio signal…');let ext=(file.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'').toLowerCase();await engine.writeFile('source.'+ext,new Uint8Array(await file.arrayBuffer()));await engine.exec(['-y','-i','source.'+ext,'-vn','-ac','1','-ar','8000','-f','u8','activity.raw']);status('Scanning audio activity for candidate moments…');let raw=await engine.readFile('activity.raw');let data=raw instanceof Uint8Array?raw:new Uint8Array(raw);const sampleRate=8000,windowSize=4000,hop=2000,energy=[];for(let i=0;i+windowSize<data.length;i+=hop){let sum=0;for(let j=0;j<windowSize;j+=4){let x=(data[i+j]-128)/128;sum+=x*x}energy.push({t:i/sampleRate,e:Math.sqrt(sum/(windowSize/4))})}if(!energy.length)throw Error('No audio track was found.');let len=Number($('clipLength').value),count=Number($('clipNumber').value),candidates=[];let maxE=Math.max(...energy.map(x=>x.e))||1;const stride=Math.max(1,Math.floor(len/(hop/sampleRate)));for(let i=0;i<energy.length;i+=Math.max(1,Math.floor(stride/3))){let t=energy[i].t,st=Math.max(0,Math.min(duration-len,t-len/2)),en=Math.min(duration,st+len);if(en-st<len*.45)continue;let a=Math.floor(st/(hop/sampleRate)),z=Math.min(energy.length,Math.floor(en/(hop/sampleRate))),sum=0,n=0,peak=0;for(let j=a;j<z;j++){sum+=energy[j].e;n++;peak=Math.max(peak,energy[j].e)}let avg=n?sum/n:0;const avgRatio=avg/maxE,peakRatio=peak/maxE,goal=$('clipGoal').value;let score=goal==='energy'?peakRatio*100:goal==='speech'?avgRatio*100:goal==='quiet'?(1-avgRatio)*100:(avgRatio*.7+peakRatio*.3)*100;score=Math.round(Math.max(0,Math.min(100,score)));candidates.push({start:st,end:en,score,avgRatio,peakRatio,reason:goal==='energy'?'Peak audio activity · review the moment':goal==='speech'?'Sustained audio activity · review the moment':goal==='quiet'?'Lower audio activity · review the moment':'Balanced audio activity · review the moment'})}if($('activity').checked)candidates.sort((a,b)=>b.score-a.score);else candidates.sort((a,b)=>a.start-b.start);clips=[];for(let c of candidates){if(clips.every(x=>Math.abs(x.start-c.start)>len*.65)){clips.push(c);if(clips.length>=count)break}}clips.sort((a,b)=>a.start-b.start);renderClips();$('progressFill').style.width='100%';status(clips.length?'Analysis complete. Suggestions are ranked by audio activity, not meaning.':'No suitable audio activity windows found.');if(!clips.length)toast('No candidate moments found in this audio.');}catch(e){console.error(e);status('Analysis could not finish: '+(e.message||'unsupported media or low device memory'));toast('Automation failed. Try a smaller MP4 with audio.')}finally{if(ffmpeg){const ext=(file.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'').toLowerCase();await removeEngineFiles(ffmpeg,['source.'+ext,'activity.raw'])}processing=false;btn.disabled=false}};
+async function removeEngineFiles(engine,names){if(!engine)return;for(const name of names){if(!name)continue;try{await engine.deleteFile(name)}catch(e){}}}
+function videoOutputArgs(inputName,outputName,from,to){
+ const args=['-y','-ss',String(from),'-i',inputName,'-t',String(to-from),'-map','0:v:0'];
+ if($('audio').checked)args.push('-map','0:a?');else args.push('-an');
+ const aspect=$('aspect').value;
+ if(aspect==='9:16')args.push('-vf','scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280');
+ else if(aspect==='1:1')args.push('-vf','scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080');
+ else if(aspect==='16:9')args.push('-vf','scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720');
+ else args.push('-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2');
+ args.push('-c:v','libx264','-preset','ultrafast','-crf',$('quality').value,'-pix_fmt','yuv420p');
+ if($('audio').checked)args.push('-c:a','aac','-ar','48000');
+ args.push('-movflags','+faststart',outputName);
+ return args;
+}
 async function writeSource(engine){const ext=(file.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'').toLowerCase();const inputName='velocity-source.'+ext;await engine.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));return inputName}
 async function runChecked(engine,args,label){const code=await engine.exec(args);if(typeof code==='number'&&code!==0)throw Error(label+' failed (FFmpeg exit '+code+').')}
 function deliverMp4(bytes,name,linkId){if(!bytes||bytes.length<1000)throw Error('The renderer returned an empty or incomplete MP4.');if(bytes[4]!==0x66||bytes[5]!==0x74||bytes[6]!==0x79||bytes[7]!==0x70)throw Error('The rendered file is not a valid MP4 container.');const blob=new Blob([bytes],{type:'video/mp4'}),u=URL.createObjectURL(blob),a=$(linkId);a.href=u;a.download=name;a.style.display='block';return u}
-async function exportClip(){if(!file)return;if(processing)return toast('Another video task is still running. Wait for it to finish.');processing=true;const btn=$('export');btn.disabled=true;$('exportStatus').textContent='Rendering selected clip…';$('download').style.display='none';try{const engine=await getEngine(),inputName=await writeSource(engine);await runChecked(engine,videoOutputArgs(inputName,'velocity-output.mp4',start,end),'Clip render');const out=await engine.readFile('velocity-output.mp4');if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=deliverMp4(out,'velocity-clip.mp4','download');$('exportStatus').textContent='Clip rendered and checked. Download your MP4.'}catch(e){console.error(e);$('exportStatus').textContent='Export failed: '+(e.message||'unsupported format or low device memory')}finally{processing=false;btn.disabled=!file||end-start<.1;$('exportAll').disabled=!file||clips.length===0}}
-async function exportCombined(){if(!file||!clips.length)return;if(processing)return toast('Another video task is still running. Wait for it to finish.');processing=true;const btn=$('exportAll');btn.disabled=true;$('export').disabled=true;$('downloadAll').style.display='none';$('exportStatus').textContent='Preparing '+clips.length+' highlight segments…';try{const engine=await getEngine(),inputName=await writeSource(engine),ordered=[...clips].filter(c=>Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.end>c.start).sort((a,b)=>a.start-b.start);if(!ordered.length)throw Error('There are no valid clip ranges to combine.');const list=[];for(let i=0;i<ordered.length;i++){const name='velocity-segment-'+String(i).padStart(3,'0')+'.mp4';$('exportStatus').textContent='Rendering highlight '+(i+1)+' of '+ordered.length+'…';await runChecked(engine,videoOutputArgs(inputName,name,ordered[i].start,ordered[i].end),'Highlight '+(i+1));list.push("file '"+name+"'")}await engine.writeFile('velocity-concat.txt',new TextEncoder().encode(list.join('\n')+'\n'));$('exportStatus').textContent='Joining rendered highlights…';await runChecked(engine,['-y','-f','concat','-safe','0','-i','velocity-concat.txt','-c','copy','-movflags','+faststart','velocity-highlights.mp4'],'Combined highlight render');const out=await engine.readFile('velocity-highlights.mp4');if(combinedOutputUrl)URL.revokeObjectURL(combinedOutputUrl);combinedOutputUrl=deliverMp4(out,'velocity-highlights.mp4','downloadAll');$('exportStatus').textContent='Combined highlight video rendered and checked. Download your MP4.'}catch(e){console.error(e);$('exportStatus').textContent='Combined export failed: '+(e.message||'unsupported format or low device memory')}finally{processing=false;btn.disabled=!file||clips.length===0;$('export').disabled=!file||end-start<.1}}
+async function exportClip(){
+ if(!file)return;
+ if(processing)return toast('Another video task is still running. Wait for it to finish.');
+ processing=true;const btn=$('export');btn.disabled=true;$('exportStatus').textContent='Rendering selected clip…';$('download').style.display='none';
+ let engine=null,inputName=null;
+ try{
+  engine=await getEngine();inputName=await writeSource(engine);
+  await runChecked(engine,videoOutputArgs(inputName,'velocity-output.mp4',start,end),'Clip render');
+  const out=await engine.readFile('velocity-output.mp4');
+  if(outputUrl)URL.revokeObjectURL(outputUrl);
+  outputUrl=deliverMp4(out,'velocity-clip.mp4','download');
+  $('exportStatus').textContent='Clip rendered and checked. Download your MP4.';
+ }catch(e){
+  console.error(e);$('exportStatus').textContent='Export failed: '+(e.message||'unsupported format or low device memory');
+ }finally{
+  await removeEngineFiles(engine,[inputName,'velocity-output.mp4']);
+  processing=false;btn.disabled=!file||end-start<.1;$('exportAll').disabled=!file||clips.length===0;
+ }
+}
+async function exportCombined(){
+ if(!file||!clips.length)return;
+ if(processing)return toast('Another video task is still running. Wait for it to finish.');
+ processing=true;const btn=$('exportAll');btn.disabled=true;$('export').disabled=true;$('downloadAll').style.display='none';$('exportStatus').textContent='Preparing '+clips.length+' highlight segments…';
+ let engine=null,inputName=null;const tempFiles=[];
+ try{
+  engine=await getEngine();inputName=await writeSource(engine);
+  const ordered=[...clips].filter(c=>Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.end>c.start).sort((a,b)=>a.start-b.start);
+  if(!ordered.length)throw Error('There are no valid clip ranges to combine.');
+  const list=[];
+  for(let i=0;i<ordered.length;i++){
+   const name='velocity-segment-'+String(i).padStart(3,'0')+'.mp4';tempFiles.push(name);
+   $('exportStatus').textContent='Rendering highlight '+(i+1)+' of '+ordered.length+'…';
+   await runChecked(engine,videoOutputArgs(inputName,name,ordered[i].start,ordered[i].end),'Highlight '+(i+1));
+   list.push("file '"+name+"'");
+  }
+  tempFiles.push('velocity-concat.txt','velocity-highlights.mp4');
+  await engine.writeFile('velocity-concat.txt',new TextEncoder().encode(list.join('\n')+'\n'));
+  $('exportStatus').textContent='Joining rendered highlights…';
+  await runChecked(engine,['-y','-f','concat','-safe','0','-i','velocity-concat.txt','-c','copy','-movflags','+faststart','velocity-highlights.mp4'],'Combined highlight render');
+  const out=await engine.readFile('velocity-highlights.mp4');
+  if(combinedOutputUrl)URL.revokeObjectURL(combinedOutputUrl);
+  combinedOutputUrl=deliverMp4(out,'velocity-highlights.mp4','downloadAll');
+  $('exportStatus').textContent='Combined highlight video rendered and checked. Download your MP4.';
+ }catch(e){
+  console.error(e);$('exportStatus').textContent='Combined export failed: '+(e.message||'unsupported format or low device memory');
+ }finally{
+  await removeEngineFiles(engine,[inputName,...tempFiles]);
+  processing=false;btn.disabled=!file||clips.length===0;$('export').disabled=!file||end-start<.1;
+ }
+}
 $('export').onclick=exportClip;$('exportAll').onclick=exportCombined;
 
 /* Local automation presets */
