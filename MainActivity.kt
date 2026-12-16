@@ -723,7 +723,7 @@ private fun StudioAdaptiveScaffold(
                     StudioWorkspace.entries.forEach { dest ->
                         val selected = dest == activeWorkspace
                         val tabScale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0.975f, animationSpec = tween(180), label = "tab_scale_" + dest.name)
-                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFFF1F1F3) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
+                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFF191B1D) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
                         val label = when (dest) {
                             StudioWorkspace.CLIPPER -> "Clipper"
                             StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
@@ -736,7 +736,7 @@ private fun StudioAdaptiveScaffold(
                             modifier = Modifier.testTag("nav_tab_${dest.name.lowercase()}").graphicsLayer { scaleX = tabScale; scaleY = tabScale },
                             shape = RoundedCornerShape(999.dp),
                             color = tabContainer,
-                            contentColor = if (selected) IceBlue else CoolMutedGray,
+                            contentColor = if (selected) Color.White else CoolMutedGray,
                             border = BorderStroke(
                                 width = 1.dp,
                                 color = if (selected) CrispBorderBright else CrispBorder
@@ -759,7 +759,7 @@ private fun StudioAdaptiveScaffold(
                                     text = label,
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected) CrispWhite else CoolMutedGray
+                                    color = if (selected) Color.White else CoolMutedGray
                                 )
                             }
                         }
