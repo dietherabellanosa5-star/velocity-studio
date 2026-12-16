@@ -1,6 +1,12 @@
 {
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-16",
   "updates": [
+    {
+      "date": "Dec 16, 2026",
+      "status": "IN DEVELOPMENT",
+      "title": "Xtension introduced as a dedicated Velocity product",
+      "description": "A new product page explains Xtension's AI-powered production and automation vision, Moby assistant, production pipeline, creator approval principles, and current development status."
+    },
     {
       "date": "Dec 8, 2026",
       "status": "LIVE",
