@@ -351,7 +351,7 @@ private fun VelocityLaunchOverlay() {
                     letterSpacing = 4.sp
                 )
                 Text(
-                    "STUDIO",
+                    if (com.example.BuildConfig.APPLICATION_ID.contains("velocitylite")) "LITE" else "X",
                     style = MaterialTheme.typography.titleSmall,
                     color = Color(0xFF777980),
                     fontWeight = FontWeight.SemiBold,
