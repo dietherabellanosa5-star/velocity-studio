@@ -82,6 +82,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -171,23 +172,43 @@ fun ClipperScreen(
             contentPadding = PaddingValues(horizontal = if (compactLayout) 12.dp else 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Header Card
+            // Editorial editing workspace header
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = if (ugcMode) "UGC AUTO EDITOR" else stringResource(R.string.clipper_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = CrispWhite
-                    )
-                    Text(
-                        text = if (ugcMode) {
-                            "Turn product demos, testimonials and creator footage into polished short-form edits."
-                        } else {
-                            stringResource(R.string.clipper_subtitle)
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = CoolMutedGray
-                    )
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F5)),
+                    border = BorderStroke(1.dp, CrispBorder),
+                    shape = RoundedCornerShape(22.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 19.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("VELOCITY / EDIT", style = MaterialTheme.typography.labelSmall, color = ElectricLightBlue, fontWeight = FontWeight.Bold)
+                            Surface(color = Color.White, shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, CrispBorder)) {
+                                Text("02  ·  POST-PRODUCTION", modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall, color = CoolMutedGray)
+                            }
+                        }
+                        Text(
+                            text = if (ugcMode) "UGC Auto Editor" else stringResource(R.string.clipper_title),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = CrispWhite
+                        )
+                        Text(
+                            text = if (ugcMode) {
+                                "Turn product demos, testimonials and creator footage into polished short-form edits."
+                            } else {
+                                stringResource(R.string.clipper_subtitle)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = CoolMutedGray
+                        )
+                    }
                 }
             }
 
