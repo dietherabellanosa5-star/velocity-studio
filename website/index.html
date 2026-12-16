@@ -23,6 +23,28 @@ footer{padding:25px 0;border-top:1px solid var(--line);font-size:9px;color:#858b
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:24px;min-height:590px}.scene{height:430px}.product-node{width:100px}.nx,.nl{left:4%}.nc,.nt{right:4%}.team{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.wrap{width:calc(100% - 30px)}.nav{height:64px}.links a:not(.nav-btn){display:none}.brand{font-size:10px}.logo{width:33px;height:33px}.hero{grid-template-columns:1fr;padding:53px 0 42px;min-height:0;gap:24px}.hero h1{font-size:clamp(48px,13vw,67px)}.lead{font-size:14px}.scene{height:390px}.scene-meta{left:12px;right:12px;font-size:7px}.product-node{width:91px;min-height:70px;padding:8px}.nx{left:3%;top:21%}.nc{right:3%;top:21%}.nl{left:3%;bottom:18%}.nt{right:3%;bottom:18%}#velocity-3d{touch-action:pan-y}.platform{width:245px;top:60%}.ring-a{width:280px;height:130px}.ring-b{width:220px;height:260px}.scene-bottom{left:12px;right:12px;bottom:12px;font-size:6px}.reset{top:40px;right:11px}.content{padding:55px 0!important}.section-head{display:block}.section-head p{margin-top:11px}.products,.status-grid,.principles{grid-template-columns:1fr}.card{min-height:205px}.compare{min-width:570px}.team{grid-template-columns:repeat(2,1fr)}.download{display:block;padding:24px}.download .btn{margin-top:18px}.foot{display:block}.foot span{display:block;margin:5px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Immersive motion pass: visible orbital movement and cinematic depth */
+.scene{background:radial-gradient(ellipse at 50% 43%,#343a3c 0%,#1b2022 48%,#0b0e10 100%);border-color:#454c4c;box-shadow:inset 0 0 100px #0008,0 35px 90px #10141625}
+.scene:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff0a 43%,transparent 58%);animation:velocity-light-sweep 7s ease-in-out infinite}
+.scene-grid{opacity:.24;background-image:linear-gradient(#c8ceca38 1px,transparent 1px),linear-gradient(90deg,#c8ceca38 1px,transparent 1px)}
+.scene-meta,.scene-bottom{color:#b8c0bd}
+.stage{animation:velocity-stage-float 5.5s ease-in-out infinite}
+.platform{background:radial-gradient(ellipse,#ffffff35 0%,#aeb7b326 55%,transparent 72%);border-color:#aeb7b255;box-shadow:0 0 50px #e2e8e333}
+.ring{border-color:#c4cbc788;filter:drop-shadow(0 0 8px #d4d9d455)}
+.ring-a{animation:velocity-orbit-a 17s linear infinite}
+.ring-b{animation:velocity-orbit-b 23s linear infinite}
+.product-node{background:#151a1ceF;border-color:#59605f;color:#f2f3ef;box-shadow:0 16px 42px #0007}
+.product-node small{color:#aeb6b3}
+.product-node:hover,.product-node:focus-visible{border-color:#e0524c;box-shadow:0 0 32px #c9363655,0 18px 35px #0008}
+.node-icon{background:#e8e9e4;color:#191c1d}
+.scene-hint{color:#777e7c}
+.scene-hint .dot{background:#d44741;box-shadow:0 0 0 5px #d4474125}
+@keyframes velocity-orbit-a{from{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-20deg)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(340deg)}}
+@keyframes velocity-orbit-b{from{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(54deg)}to{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(-306deg)}}
+@keyframes velocity-stage-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes velocity-light-sweep{0%,100%{transform:translateX(-90%);opacity:0}35%,65%{opacity:1}50%{transform:translateX(90%)}}
+@media(prefers-reduced-motion:reduce){.ring-a,.ring-b,.stage,.scene:before{animation:none}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top"><span class="logo">V</span><span>VELOCITY <em>STUDIO</em></span></a><nav class="links" aria-label="Main navigation"><a href="#products">Products</a><a href="#ecosystem">Ecosystem</a><a href="#updates">Updates</a><a href="#team">Team</a><a class="nav-btn" href="#download">Get Velocity X ↗</a></nav></div></header>
@@ -76,7 +98,7 @@ if(canvas&&host){
  const stop=()=>down=false;canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
  document.getElementById('scene-reset')?.addEventListener('click',()=>{targetX=-.12;targetY=.3});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function animate(t){frame=requestAnimationFrame(animate);if(!reduced&&!down)targetY+=.0018;group.rotation.x+=(targetX-group.rotation.x)*.07;group.rotation.y+=(targetY-group.rotation.y)*.07;group.position.y=Math.sin(t*.0008)*.045;particles.rotation.y=t*.000025;renderer.render(scene,camera)}
+ function animate(t){frame=requestAnimationFrame(animate);if(!down)targetY+=.009;group.rotation.x+=(targetX-group.rotation.x)*.07;group.rotation.y+=(targetY-group.rotation.y)*.07;group.position.y=Math.sin(t*.0012)*.09;group.rotation.z=Math.sin(t*.00055)*.035;particles.rotation.y=t*.00009;renderer.render(scene,camera)}
  animate(0);window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
 }
 </script></body></html>
