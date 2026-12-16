@@ -24,10 +24,10 @@ val SurfaceContainerHighest get() = if (holiday) Color(0xFF294333) else Color(0x
 val CrispBorder get() = if (holiday) Color(0xFF365543) else Color(0xFFE4E4E7)
 val CrispBorderBright get() = if (holiday) Color(0xFF52745D) else Color(0xFFD4D4D8)
 
-val ElectricLightBlue get() = if (holiday) Color(0xFF2E8B57) else Color(0xFF202124)
+val ElectricLightBlue get() = if (holiday) Color(0xFF2E8B57) else Color(0xFFC93636)
 val IceBlue get() = if (holiday) Color(0xFFE7F1E8) else Color(0xFF34363A)
-val DeepCyanContainer get() = if (holiday) Color(0xFF294333) else Color(0xFFF0F0F2)
-val GlowBlue get() = if (holiday) Color(0x553A9A61) else Color(0x12000000)
+val DeepCyanContainer get() = if (holiday) Color(0xFF294333) else Color(0xFFFCEDEF)
+val GlowBlue get() = if (holiday) Color(0x553A9A61) else Color(0x14C93636)
 
 val CrispWhite get() = if (holiday) Color(0xFFF3F7F1) else Color(0xFF17181B)
 val CoolMutedGray get() = if (holiday) Color(0xFFB5C6B8) else Color(0xFF777980)
