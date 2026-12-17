@@ -476,8 +476,22 @@ $('loadUrl').onclick=async()=>{
   box.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px"><strong>YOUTUBE PREVIEW</strong><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer">OPEN ON YOUTUBE ↗</a></div><div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden"><iframe title="YouTube video preview" src="https://www.youtube-nocookie.com/embed/'+id+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p style="margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.6">YouTube preview only. YouTube does not provide this browser editor with the source video file, so this link cannot be rendered here. To edit it, import an MP4/WebM source you own or are authorized to use. No downloader or bypass is used.</p>';
   status('YouTube preview loaded. Upload an authorized source file to enable editing and export.');return;
  }
- try{status('Trying to load direct video URL…');const response=await fetch(parsed.href);if(!response.ok)throw Error('The host did not return a video file.');const blob=await response.blob();if(!blob.type.startsWith('video/'))throw Error('The URL did not return a video.');$('youtubePreview')?.remove();load(new File([blob],'linked-video.'+(blob.type.includes('webm')?'webm':'mp4'),{type:blob.type}))}
- catch(e){status('Could not import this link. The host may block browser access (CORS), or the URL may not point directly to a video file. Upload an MP4 or WebM instead.');toast('Direct link blocked. Try uploading the video file.')}
+ try{
+  status('Importing linked video…');
+  let blob=null, mime='';
+  try{const direct=await fetch(parsed.href,{signal:AbortSignal.timeout(18000)});if(direct.ok){const type=(direct.headers.get('content-type')||'').split(';')[0].toLowerCase();if(type.startsWith('video/')){blob=await direct.blob();mime=blob.type||type}}}catch(_){}
+  if(!blob){
+   status('Using secure link importer…');
+   const endpoint='https://velocity-cut-import-dietherabellanosa5-5607.vercel.app/api/import-video?url='+encodeURIComponent(parsed.href);
+   const imported=await fetch(endpoint,{signal:AbortSignal.timeout(60000)});
+   if(!imported.ok){let message='The link could not be imported.';try{const data=await imported.json();message=data.error||message}catch(_){}throw Error(message)}
+   mime=(imported.headers.get('content-type')||'video/mp4').split(';')[0];blob=await imported.blob();
+  }
+  if(!blob||!blob.size||(!mime.startsWith('video/')&&mime!=='application/octet-stream'))throw Error('The URL did not return a supported video file.');
+  $('youtubePreview')?.remove();const ext=mime.includes('webm')?'webm':mime.includes('quicktime')?'mov':'mp4';
+  load(new File([blob],'linked-video.'+ext,{type:mime.startsWith('video/')?mime:'video/mp4'}));
+  status('Video imported from link. Ready to edit and export.');
+ }catch(e){status(e.message||'Could not import this link. Use a direct video-file link or upload an authorized file.');toast(e.message||'Video link import failed.')}
 }
 $('startRange').oninput=e=>setStart(e.target.value);$('endRange').oninput=e=>setEnd(e.target.value);$('startTime').onchange=e=>setStart(e.target.value);$('endTime').onchange=e=>setEnd(e.target.value);$('fullVideo').onclick=()=>{start=0;end=duration;update()};
 $('playCut').onclick=async()=>{video.currentTime=start;previewing=true;await video.play()};$('pause').onclick=()=>{video.pause();previewing=false};video.ontimeupdate=()=>{if(previewing&&video.currentTime>=end){video.pause();previewing=false}update();updateCaptionPreview()};
