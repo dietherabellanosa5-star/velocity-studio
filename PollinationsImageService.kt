@@ -15,6 +15,9 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 private const val TAG = "PollinationsImage"
+private const val MIN_IMAGE_INTERVAL_MS = 46_000L
+private val rateLimitLock = Any()
+@Volatile private var lastImageRequestAt = 0L
 
 class PollinationsImageService(
     private val client: OkHttpClient = OkHttpClient.Builder()
@@ -51,20 +54,40 @@ class PollinationsImageService(
                 .url(imageUrl)
                 .header("User-Agent", "VelocityStudio-Android/1.0")
                 .build()
-            client.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) {
-                    return@withContext Result.failure(
-                        IllegalStateException("Pollinations returned HTTP ${resp.code}")
-                    )
+            var lastError: Exception? = null
+            repeat(3) { attempt ->
+                // Free classic image generation is rate-limited per IP. Stagger
+                // requests so multi-scene renders do not fail on the first HTTP 429.
+                val waitMs = synchronized(rateLimitLock) {
+                    val now = System.currentTimeMillis()
+                    val wait = (MIN_IMAGE_INTERVAL_MS - (now - lastImageRequestAt)).coerceAtLeast(0L)
+                    lastImageRequestAt = now + wait
+                    wait
                 }
-                val bytes = resp.body?.bytes()
-                    ?: return@withContext Result.failure(IllegalStateException("Empty image response"))
-                if (bytes.size < 1024) {
-                    return@withContext Result.failure(IllegalStateException("Image payload too small"))
+                if (waitMs > 0L) Thread.sleep(waitMs)
+                try {
+                    client.newCall(req).execute().use { resp ->
+                        if (resp.code == 429 || resp.code in 500..599) {
+                            lastError = IllegalStateException("Pollinations temporarily limited or unavailable (HTTP " + resp.code + ").")
+                            if (attempt < 2) Thread.sleep(MIN_IMAGE_INTERVAL_MS)
+                            return@use
+                        }
+                        if (!resp.isSuccessful) throw IllegalStateException("Pollinations returned HTTP " + resp.code)
+                        val contentType = resp.header("Content-Type").orEmpty().lowercase()
+                        if (!contentType.startsWith("image/")) throw IllegalStateException("Pollinations returned a non-image response.")
+                        val bytes = resp.body?.bytes() ?: throw IllegalStateException("Empty image response")
+                        if (bytes.size < 1024) throw IllegalStateException("Image payload too small")
+                        FileOutputStream(outFile).use { it.write(bytes) }
+                        return@withContext Result.success(outFile)
+                    }
+                } catch (e: Exception) {
+                    lastError = e
+                    if (attempt == 2 || (e.message.orEmpty().contains("HTTP 4") && !e.message.orEmpty().contains("429"))) {
+                        return@withContext Result.failure(e)
+                    }
                 }
-                FileOutputStream(outFile).use { it.write(bytes) }
-                Result.success(outFile)
             }
+            Result.failure(lastError ?: IllegalStateException("Pollinations image generation failed."))
         } catch (e: Exception) {
             Log.e(TAG, "Failed downloading Pollinations image", e)
             Result.failure(e)
