@@ -1,6 +1,7 @@
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { Readable } from 'node:stream';
+export const config = { maxDuration: 60 };
 const MAX_BYTES=250*1024*1024;
 function private4(ip){const p=ip.split('.').map(Number);if(p.length!==4||p.some(n=>!Number.isInteger(n)||n<0||n>255))return true;const[a,b]=p;return a===0||a===10||a===127||a>=224||(a===100&&b>=64&&b<=127)||(a===169&&b===254)||(a===172&&b>=16&&b<=31)||(a===192&&(b===0||b===168))||(a===198&&(b===18||b===19))}
 async function publicHost(host){const h=host.replace(/^\[|\]$/g,'');const v=isIP(h);if(v===4&&private4(h))throw Error('Private network URLs are not allowed.');if(v===6&&!h.toLowerCase().startsWith('2'))throw Error('Private network URLs are not allowed.');if(!v){const rs=await lookup(h,{all:true,verbatim:true});if(!rs.length||rs.some(r=>r.family===4?private4(r.address):!r.address.toLowerCase().startsWith('2')))throw Error('This host does not resolve to a public address.')}}
