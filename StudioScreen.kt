@@ -139,8 +139,8 @@ fun StudioScreen(
             // Editorial workspace header
             item {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF7F7)),
-                    border = BorderStroke(1.dp, Color(0xFFF0DCDD)),
+                    colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
+                    border = BorderStroke(1.dp, CrispBorder),
                     shape = RoundedCornerShape(22.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
