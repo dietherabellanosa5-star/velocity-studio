@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.FolderSpecial
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ContentCut
@@ -792,20 +793,33 @@ private fun StudioAdaptiveScaffold(
     onSignOutClick: () -> Unit,
     content: @Composable () -> Unit
 ) {
+    var moreExpanded by rememberSaveable { mutableStateOf(false) }
+    val primaryDestinations = listOf(
+        StudioWorkspace.CLIPPER,
+        StudioWorkspace.UGC_AUTO_EDITOR,
+        StudioWorkspace.AUTOMATION_STUDIO,
+        StudioWorkspace.PROJECT_VAULT
+    )
+    val destinationLabels = mapOf(
+        StudioWorkspace.CLIPPER to "Clipper",
+        StudioWorkspace.UGC_AUTO_EDITOR to "UGC Editor",
+        StudioWorkspace.AUTOMATION_STUDIO to "Auto Studio",
+        StudioWorkspace.PROJECT_VAULT to "Vault",
+        StudioWorkspace.AI_ASSISTANT to "Velocity AI",
+        StudioWorkspace.SETTINGS to "Settings",
+        StudioWorkspace.LIVE_UPDATES to "Updates"
+    )
+
     Scaffold(
         containerColor = ObsidianBg,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(ObsidianBg)
-            ) {
+            Column(Modifier.fillMaxWidth().background(ObsidianBg)) {
                 VelocityTopBar(
                     workspaceTitle = when (activeWorkspace) {
                         StudioWorkspace.UGC_AUTO_EDITOR -> "UGC Auto Editor"
                         StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
-                        StudioWorkspace.SETTINGS -> "Settings & Feedback"
+                        StudioWorkspace.SETTINGS -> "Settings"
                         StudioWorkspace.LIVE_UPDATES -> "Live Updates"
                         else -> stringResource(activeWorkspace.titleRes)
                     },
@@ -816,67 +830,106 @@ private fun StudioAdaptiveScaffold(
                     onSignInClick = onSignInClick,
                     onSignOutClick = onSignOutClick
                 )
-
+                HorizontalDivider(color = CrispBorder, thickness = 1.dp)
+            }
+        },
+        bottomBar = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF101113))
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+            ) {
+                HorizontalDivider(color = CrispBorder, thickness = 1.dp)
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(ObsidianBg)
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 9.dp),
-                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 7.dp, vertical = 7.dp),
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(3.dp),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                 ) {
-                    StudioWorkspace.entries.forEach { dest ->
-                        val selected = dest == activeWorkspace
-                        val tabScale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0.975f, animationSpec = tween(180), label = "tab_scale_" + dest.name)
-                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) ElectricLightBlue else SurfaceContainerHigh, animationSpec = tween(220), label = "tab_color_" + dest.name)
-                        val label = when (dest) {
-                            StudioWorkspace.CLIPPER -> "Clipper"
-                            StudioWorkspace.UGC_AUTO_EDITOR -> "UGC Auto Editor"
-                            StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
-                            StudioWorkspace.PROJECT_VAULT -> "Project Vault"
-                            StudioWorkspace.AI_ASSISTANT -> "Velocity AI"
-                            StudioWorkspace.SETTINGS -> "Settings"
-                            StudioWorkspace.LIVE_UPDATES -> "Live Updates"
-                        }
+                    primaryDestinations.forEach { dest ->
+                        val selected = activeWorkspace == dest
                         Surface(
-                            onClick = { onSelectWorkspace(dest) },
-                            modifier = Modifier.testTag("nav_tab_${dest.name.lowercase()}").graphicsLayer { scaleX = tabScale; scaleY = tabScale },
-                            shape = RoundedCornerShape(999.dp),
-                            color = tabContainer,
-                            contentColor = if (selected) Color.White else CoolMutedGray,
-                            border = BorderStroke(
-                                width = 1.dp,
-                                color = if (selected) ElectricLightBlue.copy(alpha = 0.45f) else CrispBorder
-                            ),
-                            tonalElevation = 0.dp,
-                            shadowElevation = 0.dp
+                            onClick = { moreExpanded = false; onSelectWorkspace(dest) },
+                            modifier = Modifier.weight(1f).height(58.dp)
+                                .testTag("nav_tab_${dest.name.lowercase()}"),
+                            shape = RoundedCornerShape(14.dp),
+                            color = if (selected) Color(0xFF302024) else Color.Transparent,
+                            contentColor = if (selected) Color(0xFFFF5261) else CoolMutedGray
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
-                                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
-                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                            Column(
+                                modifier = Modifier.fillMaxSize().padding(vertical = 6.dp),
+                                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
                             ) {
-                                if (AppUiPreferences.showWorkspaceIcons) Icon(
+                                Icon(
                                     imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                     contentDescription = null,
-                                    tint = if (selected) Color.White else CoolMutedGray,
-                                    modifier = Modifier.height(18.dp)
+                                    modifier = Modifier.height(21.dp),
+                                    tint = if (selected) Color(0xFFFF5261) else CoolMutedGray
                                 )
-                                if (AppUiPreferences.showWorkspaceLabels) Text(
-                                    text = label,
-                                    style = MaterialTheme.typography.labelLarge,
+                                Text(
+                                    destinationLabels[dest].orEmpty(),
+                                    style = MaterialTheme.typography.labelSmall,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected) Color.White else CoolMutedGray
+                                    color = if (selected) Color(0xFFFF6672) else CoolMutedGray,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                    Box(modifier = Modifier.weight(0.82f), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                        Surface(
+                            onClick = { moreExpanded = true },
+                            modifier = Modifier.fillMaxWidth().height(58.dp)
+                                .testTag("nav_more_button"),
+                            shape = RoundedCornerShape(14.dp),
+                            color = if (activeWorkspace !in primaryDestinations) Color(0xFF302024) else Color.Transparent
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxSize().padding(vertical = 6.dp),
+                                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.MoreHoriz,
+                                    contentDescription = "More workspaces",
+                                    tint = if (activeWorkspace !in primaryDestinations) Color(0xFFFF5261) else CoolMutedGray,
+                                    modifier = Modifier.height(21.dp)
+                                )
+                                Text(
+                                    if (activeWorkspace !in primaryDestinations) destinationLabels[activeWorkspace].orEmpty() else "More",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (activeWorkspace !in primaryDestinations) Color(0xFFFF6672) else CoolMutedGray,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                        androidx.compose.material3.DropdownMenu(
+                            expanded = moreExpanded,
+                            onDismissRequest = { moreExpanded = false },
+                            containerColor = ElevatedSlate
+                        ) {
+                            listOf(
+                                StudioWorkspace.AI_ASSISTANT,
+                                StudioWorkspace.LIVE_UPDATES,
+                                StudioWorkspace.SETTINGS
+                            ).forEach { dest ->
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text(destinationLabels[dest].orEmpty(), color = CrispWhite) },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = if (activeWorkspace == dest) dest.selectedIcon else dest.unselectedIcon,
+                                            contentDescription = null,
+                                            tint = if (activeWorkspace == dest) Color(0xFFFF5261) else CoolMutedGray
+                                        )
+                                    },
+                                    onClick = { moreExpanded = false; onSelectWorkspace(dest) },
+                                    modifier = Modifier.testTag("nav_more_${dest.name.lowercase()}")
                                 )
                             }
                         }
                     }
                 }
-                androidx.compose.material3.HorizontalDivider(
-                    color = CrispBorder.copy(alpha = 0.75f),
-                    thickness = 1.dp
-                )
             }
         }
     ) { innerPadding ->
@@ -884,23 +937,19 @@ private fun StudioAdaptiveScaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .windowInsetsPadding(WindowInsets.navigationBars)
         ) {
             androidx.compose.animation.AnimatedContent(
                 targetState = activeWorkspace,
                 transitionSpec = {
                     (androidx.compose.animation.fadeIn(
-                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 230)
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 180)
                     ) + androidx.compose.animation.slideInHorizontally(
-                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 260),
-                        initialOffsetX = { it / 14 }
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 200),
+                        initialOffsetX = { it / 24 }
                     )) togetherWith
-                    (androidx.compose.animation.fadeOut(
-                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 150)
-                    ) + androidx.compose.animation.slideOutHorizontally(
-                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 190),
-                        targetOffsetX = { -it / 20 }
-                    ))
+                    androidx.compose.animation.fadeOut(
+                        animationSpec = androidx.compose.animation.core.tween(if (AppUiPreferences.reduceMotion) 0 else 120)
+                    )
                 },
                 label = "workspace_transition"
             ) { content() }
