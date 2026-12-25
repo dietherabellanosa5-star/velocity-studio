@@ -274,8 +274,8 @@ class MainActivity : ComponentActivity() {
         configureAppCheck(this)
 
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.White.toArgb(), Color.White.toArgb()),
-            navigationBarStyle = SystemBarStyle.light(Color.White.toArgb(), Color.White.toArgb())
+            statusBarStyle = SystemBarStyle.dark(Color(0xFF090B0D).toArgb()),
+            navigationBarStyle = SystemBarStyle.dark(Color(0xFF090B0D).toArgb())
         )
 
         setContent {
