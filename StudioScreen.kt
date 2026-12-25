@@ -154,7 +154,7 @@ fun StudioScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("VELOCITY / CREATE", style = MaterialTheme.typography.labelSmall, color = ElectricLightBlue, fontWeight = FontWeight.Bold)
-                            Surface(color = Color.White, shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, Color(0xFFF0DCDD))) {
+                            Surface(color = SurfaceContainerHigh, shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, CrispBorder)) {
                                 Text("01  ·  GENERATION", modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall, color = CoolMutedGray)
                             }
                         }
