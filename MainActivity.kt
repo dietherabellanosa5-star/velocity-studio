@@ -119,6 +119,7 @@ import com.example.ui.theme.ElectricLightBlue
 import com.example.ui.theme.ElevatedSlate
 import com.example.ui.theme.IceBlue
 import com.example.ui.theme.ObsidianBg
+import com.example.ui.theme.SurfaceContainerHigh
 import com.example.ui.theme.VelocityStudioTheme
 import com.example.ui.theme.VelocityPalette
 import com.example.ui.vault.GuestVaultGateScreen
