@@ -121,7 +121,7 @@ fun StudioScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val compactLayout = AppUiPreferences.compactLayout || LocalConfiguration.current.screenWidthDp < 380
+    val compactLayout = AppUiPreferences.compactLayout
 
     Box(
         modifier = modifier
@@ -133,8 +133,8 @@ fun StudioScreen(
             modifier = Modifier
                 .widthIn(max = 760.dp)
                 .fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = if (compactLayout) 12.dp else 16.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            contentPadding = PaddingValues(horizontal = if (compactLayout) 14.dp else 20.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             // Editorial workspace header
             item {
