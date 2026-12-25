@@ -1,17 +1,16 @@
 package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
 private val ColorOnAccent = Color(0xFFFFFFFF)
 
-private val VelocityLightColorScheme = lightColorScheme(
+private val VelocityDarkColorScheme = darkColorScheme(
     primary = ElectricLightBlue,
     onPrimary = ColorOnAccent,
     primaryContainer = DeepCyanContainer,
@@ -51,7 +50,7 @@ fun VelocityStudioTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = VelocityLightColorScheme,
+        colorScheme = VelocityDarkColorScheme,
         typography = Typography,
         shapes = VelocityShapes,
         content = content
