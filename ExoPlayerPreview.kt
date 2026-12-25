@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import android.net.Uri
 import android.view.ViewGroup
+import android.view.TextureView
 import android.widget.FrameLayout
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
@@ -116,6 +117,9 @@ fun ExoPlayerPreview(
         factory = { ctx ->
             PlayerView(ctx).apply {
                 useController = false
+                // TextureView composites correctly inside Compose clipping and caption overlays.
+                // SurfaceView can punch through Compose layers and appear as a black preview.
+                setVideoTextureView(TextureView(ctx))
                 resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
                 layoutParams = FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
