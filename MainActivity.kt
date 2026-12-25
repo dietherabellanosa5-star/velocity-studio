@@ -723,7 +723,7 @@ private fun StudioAdaptiveScaffold(
                     StudioWorkspace.entries.forEach { dest ->
                         val selected = dest == activeWorkspace
                         val tabScale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0.975f, animationSpec = tween(180), label = "tab_scale_" + dest.name)
-                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) Color(0xFF191B1D) else Color.White, animationSpec = tween(220), label = "tab_color_" + dest.name)
+                        val tabContainer by androidx.compose.animation.animateColorAsState(if (selected) ElectricLightBlue else SurfaceContainerHigh, animationSpec = tween(220), label = "tab_color_" + dest.name)
                         val label = when (dest) {
                             StudioWorkspace.CLIPPER -> "Clipper"
                             StudioWorkspace.AUTOMATION_STUDIO -> "Auto Studio"
@@ -752,7 +752,7 @@ private fun StudioAdaptiveScaffold(
                                 if (AppUiPreferences.showWorkspaceIcons) Icon(
                                     imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                     contentDescription = null,
-                                    tint = if (selected) ElectricLightBlue else CoolMutedGray,
+                                    tint = if (selected) Color.White else CoolMutedGray,
                                     modifier = Modifier.height(18.dp)
                                 )
                                 if (AppUiPreferences.showWorkspaceLabels) Text(
