@@ -175,7 +175,7 @@ fun ClipperScreen(
             // Editorial editing workspace header
             item {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F5)),
+                    colors = CardDefaults.cardColors(containerColor = ElevatedSlate),
                     border = BorderStroke(1.dp, CrispBorder),
                     shape = RoundedCornerShape(22.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -190,7 +190,7 @@ fun ClipperScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("VELOCITY / EDIT", style = MaterialTheme.typography.labelSmall, color = ElectricLightBlue, fontWeight = FontWeight.Bold)
-                            Surface(color = Color.White, shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, CrispBorder)) {
+                            Surface(color = SurfaceContainerHigh, shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, CrispBorder)) {
                                 Text("02  ·  POST-PRODUCTION", modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall, color = CoolMutedGray)
                             }
                         }
