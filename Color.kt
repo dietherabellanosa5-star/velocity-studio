@@ -21,7 +21,7 @@ val DimSlateGray = Color(0xFF77838A)
 
 val EmeraldSuccess = Color(0xFF39B982)
 val AmberWarning = Color(0xFFE2AA52)
-val CrimsonError = Color(0xFFFF6672)
+val CrimsonError = Color(0xFF8FCBFF)
 
 val HormoziYellow = Color(0xFFFACC15)
 val FrostedGlassBg = Color(0xF214181B)
