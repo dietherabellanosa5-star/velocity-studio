@@ -37,8 +37,8 @@ val DimSlateGray get() = if (holiday) Color(0xFF8FA995) else Color(0xFF77838A)
 
 val EmeraldSuccess = Color(0xFF39B982)
 val AmberWarning = Color(0xFFE2AA52)
-val CrimsonError get() = if (holiday) Color(0xFFFF6B72) else Color(0xFFFF6672)
+val CrimsonError get() = if (holiday) Color(0xFFFFB86B) else Color(0xFF8FCBFF)
 
 val HormoziYellow = Color(0xFFFACC15)
 val FrostedGlassBg get() = if (holiday) Color(0xF2192B20) else Color(0xF214181B)
-val KaraokeMagenta get() = if (holiday) Color(0xFFFF6B72) else Color(0xFF20C9FF)
+val KaraokeMagenta get() = if (holiday) Color(0xFF66D69A) else Color(0xFF20C9FF)
