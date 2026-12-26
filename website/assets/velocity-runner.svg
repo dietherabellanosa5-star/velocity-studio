@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20d5ff"/><stop offset=".48" stop-color="#087bff"/><stop offset="1" stop-color="#123be8"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#071a39"/><stop offset=".7" stop-color="#020814"/><stop offset="1" stop-color="#000"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="15" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="92" fill="url(#bg)" stroke="#102d68" stroke-width="3"/>
+<g fill="url(#blue)" filter="url(#glow)">
+ <path d="M32 180 L315 180 L281 202 L32 216 Z"/>
+ <path d="M22 242 L274 242 L218 270 L22 278 Z"/>
+ <path d="M62 322 L302 322 L258 347 L62 356 Z"/>
+ <path d="M70 384 L210 350 L245 370 L105 407 Z"/>
+ <circle cx="365" cy="142" r="48"/>
+ <path d="M326 192 Q348 180 370 194 L400 234 L447 259 Q465 269 453 287 Q441 305 422 294 L365 265 L340 231 L313 256 L278 241 Q265 233 274 215 Z"/>
+ <path d="M324 244 L365 267 L333 318 L293 354 L267 405 Q253 425 234 411 Q216 397 231 378 L268 318 L296 284 Z"/>
+ <path d="M292 314 L333 337 L292 389 L230 407 Q205 413 196 392 Q188 370 212 358 L263 341 Z"/>
+ <path d="M359 211 L391 230 L423 212 Q443 200 455 218 Q466 236 447 250 L406 278 Q390 288 374 273 L342 246 Z"/>
+</g>
+</svg>
