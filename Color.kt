@@ -17,7 +17,7 @@ object VelocityPalette {
 
 private val holiday get() = VelocityPalette.christmas
 
-// Default Lite palette follows the black / white / crimson Velocity identity.
+// Default Lite palette follows the official black / electric-blue / cyan Velocity identity.
 // Seasonal mode remains an optional dark evergreen palette.
 val ObsidianBg get() = if (holiday) Color(0xFF101A16) else Color(0xFF090B0D)
 val ElevatedSlate get() = if (holiday) Color(0xFF192820) else Color(0xFF14181B)
@@ -26,10 +26,10 @@ val SurfaceContainerHighest get() = if (holiday) Color(0xFF294333) else Color(0x
 val CrispBorder get() = if (holiday) Color(0xFF365543) else Color(0xFF30383E)
 val CrispBorderBright get() = if (holiday) Color(0xFF52745D) else Color(0xFF465159)
 
-val ElectricLightBlue get() = if (holiday) Color(0xFF2E8B57) else Color(0xFFE0444F)
+val ElectricLightBlue get() = if (holiday) Color(0xFF2E8B57) else Color(0xFF087BFF)
 val IceBlue get() = if (holiday) Color(0xFFE7F1E8) else Color(0xFFF1F3F4)
-val DeepCyanContainer get() = if (holiday) Color(0xFF294333) else Color(0xFF351B20)
-val GlowBlue get() = if (holiday) Color(0x553A9A61) else Color(0x24E0444F)
+val DeepCyanContainer get() = if (holiday) Color(0xFF294333) else Color(0xFF102B59)
+val GlowBlue get() = if (holiday) Color(0x553A9A61) else Color(0x33087BFF)
 
 val CrispWhite get() = if (holiday) Color(0xFFF3F7F1) else Color(0xFFF3F5F5)
 val CoolMutedGray get() = if (holiday) Color(0xFFB5C6B8) else Color(0xFFA2ACB2)
@@ -41,4 +41,4 @@ val CrimsonError get() = if (holiday) Color(0xFFFF6B72) else Color(0xFFFF6672)
 
 val HormoziYellow = Color(0xFFFACC15)
 val FrostedGlassBg get() = if (holiday) Color(0xF2192B20) else Color(0xF214181B)
-val KaraokeMagenta get() = if (holiday) Color(0xFFFF6B72) else Color(0xFFE0444F)
+val KaraokeMagenta get() = if (holiday) Color(0xFFFF6B72) else Color(0xFF20C9FF)
